@@ -54,13 +54,13 @@ test('four tiers, distance LOD and eight camera presets are rendered', async ({ 
 });
 
 test('regeneration, overlays and latest settings replace resources atomically', async ({ page }) => {
-  await page.setViewportSize({ width: 580, height: 420 });
-  const errors = await start(page, 'Medium');
+  await page.setViewportSize({ width: 480, height: 360 });
+  const errors = await start(page);
   const measure = await page.evaluate(async () => {
     const lab = window.renderLab!;
     const { engine } = lab;
     const scene = engine.scenes.current as ChristmasTreeScene;
-    lab.settings({ quality: 'Medium', bloom: false });
+    lab.settings({ quality: 'Low' });
     await lab.ready();
     const snapshot = () => {
       lab.capture();
@@ -71,8 +71,8 @@ test('regeneration, overlays and latest settings replace resources atomically', 
     const original = scene.statistics!.signature;
     const pending = lab.treeOptions({ seed: 4, snowCoverage: 0, crownProfile: 'Classic' }, true);
     const visibleDuringBuild = scene.statistics!.signature;
+    lab.settings({ quality: 'Medium' });
     lab.settings({ quality: 'Low' });
-    lab.settings({ quality: 'Medium', bloom: false });
     await pending;
     const changed = scene.statistics!;
     const marks = [];
@@ -92,7 +92,7 @@ test('regeneration, overlays and latest settings replace resources atomically', 
     await lab.switchScene('tree');
     return { initial, finish, original, stable, changed, visibleDuringBuild, marks, aborted, labScene, scene: engine.scenes.current!.id };
   });
-  expect(measure.changed).toMatchObject({ seed: 4, quality: 'Medium', snowPatches: 0 });
+  expect(measure.changed).toMatchObject({ seed: 4, quality: 'Low', snowPatches: 0 });
   expect(measure.changed.signature).not.toBe(measure.original);
   expect(measure.visibleDuringBuild).toBe(measure.original);
   expect(measure.stable).toBe(measure.original);
