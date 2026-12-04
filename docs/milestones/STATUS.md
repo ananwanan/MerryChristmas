@@ -8,7 +8,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M1 | Core renderer | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
 | M2 | High-quality procedural Christmas tree | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
 | M3 | Materials, lighting and post-processing | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, Visual Review Passed, CI Passed |
-| M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed. [Branch CI](https://github.com/ananwanan/MerryChristmas/actions?query=branch%3Afeat%2Fm4-particles). |
+| M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed, [CI Passed](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783) |
 | M5 | Winter environment | Pending |
 | M6 | Christmas decorations | Pending |
 | M7 | Animated tuxedo cat | Pending |
@@ -62,4 +62,5 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - **Local Acceptance Passed** with all 37 Playwright tests passing, including the original 29 checks and eight M4 checks.
 - **Hardware Verified** on the RTX 4060 Ti with 16 performance cases, alternating GPU scene-pass probes, a 300-second High orbit, five resource cycles and WebGL context restoration. [Raw measurements](../validation/m4-rtx4060ti.json).
 - **Visual Review Passed** for the fixed camera captures and full-turn clip. The M3 comparison uses the same seed, camera and renderer settings. [M3/M4 comparison](../screenshots/m4-m3-comparison.png) · [Orbit clip](../screenshots/m4-orbit.webp).
+- **CI Passed** for `1f0d2a3` with all 37 tests green. [M4 acceptance CI](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783).
 - Physical mobile devices and non-Chromium engines are **Not Run**.
