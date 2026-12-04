@@ -9,3 +9,5 @@ test-results/
 *.local
 config/christmas.local.json
 .env*
+.m4-results/
+.m4-baseline-dist/

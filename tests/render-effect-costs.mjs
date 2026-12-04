@@ -1,24 +1,25 @@
 import { fixedTime } from './render-evidence-shared.mjs';
 
+const m3Probes = [
+  { name: 'AO', section: 'ao', off: { ambientOcclusion: false } },
+  { name: 'Bloom', section: 'bloom', off: { bloom: false } },
+  { name: 'DOF', section: 'output', camera: 'macro', on: { depthOfField: true, aperture: 0.47, maxBlur: 18 } },
+  { name: 'Color grading', section: 'output', off: { colorGrading: false } },
+  { name: 'Foliage transmission', section: 'scene', camera: 'macro', off: { foliageTransmission: false } },
+  { name: 'Cached shadows', section: 'scene', off: { shadows: false } },
+  { name: 'Shadow refresh', section: 'scene', dirty: true },
+  { name: 'HDR MSAA', section: 'scene', off: { antialiasing: false } },
+];
+
 /** Adjacent alternating A/B frames reduce drift from clock changes and swap-chain scheduling. */
-export async function effectCosts(page, baseSettings) {
+export async function effectCosts(page, baseSettings, tests = m3Probes, pairCount = 16) {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  return page.evaluate(async ({ baseSettings, fixedTime }) => {
+  return page.evaluate(async ({ baseSettings, fixedTime, tests, pairCount }) => {
     const lab = window.renderLab;
     const { renderer, statistics } = lab.engine;
     const { gl, three } = renderer;
     const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     if (!ext) return { status: 'Not Run', reason: 'GPU timer query extension unavailable' };
-    const tests = [
-      { name: 'AO', section: 'ao', off: { ambientOcclusion: false } },
-      { name: 'Bloom', section: 'bloom', off: { bloom: false } },
-      { name: 'DOF', section: 'output', camera: 'macro', on: { depthOfField: true, aperture: 0.47, maxBlur: 18 } },
-      { name: 'Color grading', section: 'output', off: { colorGrading: false } },
-      { name: 'Foliage transmission', section: 'scene', camera: 'macro', off: { foliageTransmission: false } },
-      { name: 'Cached shadows', section: 'scene', off: { shadows: false } },
-      { name: 'Shadow refresh', section: 'scene', dirty: true },
-      { name: 'HDR MSAA', section: 'scene', off: { antialiasing: false } },
-    ];
     const originalRender = three.render;
     const originalBegin = statistics.begin;
     const originalEnd = statistics.end;
@@ -75,7 +76,7 @@ export async function effectCosts(page, baseSettings) {
         for (const patch of [test.on, test.off, test.on]) lab.settings({ ...clean, ...patch });
         await nextFrame();
         const pairs = [];
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < pairCount; i++) {
           const pair = { on: [], off: [] };
           for (const mode of i % 2 ? ['off', 'on'] : ['on', 'off']) {
             lab.settings({ ...clean, ...test[mode] });
@@ -111,6 +112,6 @@ export async function effectCosts(page, baseSettings) {
       statistics.begin = originalBegin;
       statistics.end = originalEnd;
     }
-    return { status: 'Measured', samplesPerVariant: 16, effects: results };
-  }, { baseSettings, fixedTime });
+    return { status: 'Measured', samplesPerVariant: pairCount, effects: results };
+  }, { baseSettings, fixedTime, tests, pairCount });
 }
