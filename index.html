@@ -5,15 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101a30">
     <title>MerryChristmas</title>
+    <link rel="icon" href="data:,">
   </head>
   <body>
     <main>
-      <canvas aria-label="A gold Christmas star rendered in 3D"></canvas>
+      <canvas aria-label="A gold Christmas star and ornaments rendered in 3D"></canvas>
       <header>
+        <p class="eyebrow">Christmas Rendering Lab</p>
         <h1>Merry Christmas</h1>
         <p>A Little Magic for the Winter Night.</p>
       </header>
-      <p id="render-status" role="status" hidden></p>
+      <div class="status">
+        <p id="render-status" role="status" hidden></p>
+        <button id="retry" type="button" hidden>Restart renderer</button>
+      </div>
+      <div class="toolbar">
+        <button id="reset-camera" type="button">Reset view</button>
+        <details id="lab-panel">
+          <summary>Rendering settings</summary>
+          <section aria-label="Rendering settings">
+            <form>
+              <label>Quality <select name="quality">
+                <option>Low</option><option>Medium</option><option>High</option><option>Ultra</option>
+              </select></label>
+              <label>Exposure <input name="exposure" type="range" min="0.25" max="2" step="0.05"></label>
+              <label>Key light <input name="keyIntensity" type="range" min="0" max="6" step="0.1"></label>
+              <label>Post-processing <input name="postProcessing" type="checkbox"></label>
+              <label>Bloom <input name="bloom" type="checkbox"></label>
+              <label>Bloom threshold <input name="threshold" type="range" min="0.5" max="3" step="0.05"></label>
+              <label>Bloom strength <input name="strength" type="range" min="0" max="1" step="0.01"></label>
+              <label>Bloom radius <input name="radius" type="range" min="0" max="1" step="0.01"></label>
+              <label>Show diagnostics <input name="debug" type="checkbox"></label>
+              <button id="reset-settings" type="button">Restore defaults</button>
+            </form>
+            <dl id="statistics" hidden aria-label="Renderer statistics"></dl>
+          </section>
+        </details>
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

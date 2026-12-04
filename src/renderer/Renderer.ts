@@ -1,0 +1,48 @@
+import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, WebGLRenderer } from 'three';
+import { detectCapabilities, type RendererCapabilities } from './RendererCapabilities';
+import type { QualityPreset } from '../settings/QualityPreset';
+
+export class Renderer {
+  readonly gl: WebGL2RenderingContext;
+  readonly three: WebGLRenderer;
+  capabilities: RendererCapabilities;
+  pixelRatio = 1;
+  width = 1;
+  height = 1;
+
+  constructor(readonly canvas: HTMLCanvasElement) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+    if (!gl) throw new Error('WebGL 2 is unavailable');
+    this.gl = gl;
+    this.capabilities = detectCapabilities(gl);
+    this.three = new WebGLRenderer({ canvas, context: gl });
+    this.three.outputColorSpace = SRGBColorSpace;
+    this.three.toneMapping = ACESFilmicToneMapping;
+    this.three.shadowMap.type = PCFShadowMap;
+    this.three.info.autoReset = false;
+  }
+
+  resize(width: number, height: number, preset: QualityPreset) {
+    const gl = this.gl;
+    const [maxWidth, maxHeight] = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;
+    const { maxTextureSize, maxRenderbufferSize } = this.capabilities;
+    const limit = Math.min(maxTextureSize, maxRenderbufferSize);
+    this.pixelRatio = Math.min(
+      Math.min(window.devicePixelRatio, preset.maxPixelRatio) * preset.renderScale,
+      Math.min(limit, maxWidth) / width, Math.min(limit, maxHeight) / height,
+    );
+    this.width = Math.max(1, Math.floor(width * this.pixelRatio));
+    this.height = Math.max(1, Math.floor(height * this.pixelRatio));
+    if (this.canvas.width !== this.width || this.canvas.height !== this.height) {
+      // Keep Three's DPR at 1. Canvas and post targets both use physical pixels.
+      this.three.setSize(this.width, this.height, false);
+    }
+  }
+
+  restore() {
+    this.capabilities = detectCapabilities(this.gl);
+    this.three.resetState();
+  }
+
+  dispose() { this.three.dispose(); }
+}

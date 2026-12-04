@@ -1,18 +1,21 @@
 import './style.css';
-import { startFoundationScene } from './scene/foundation';
 
-const canvas = document.querySelector('canvas')!;
-const status = document.querySelector<HTMLParagraphElement>('#render-status')!;
+let disposed = false;
+let cleanup: (() => void) | undefined;
+import.meta.hot?.dispose(() => {
+  disposed = true;
+  cleanup?.();
+});
 
-try {
-  const dispose = startFoundationScene(canvas);
-  window.addEventListener('pagehide', (event) => {
-    if (!event.persisted) dispose();
-  });
-  import.meta.hot?.dispose(dispose);
-} catch (error) {
-  canvas.hidden = true;
-  status.textContent = 'The 3D scene could not start. Try a browser with WebGL 2 enabled.';
+void import('./app/Application').then(({ Application }) => {
+  if (disposed) return;
+  const app = Application.mount(document.querySelector('main')!);
+  cleanup = () => app.dispose();
+}).catch((error: unknown) => {
+  if (disposed) return;
+  document.querySelector('canvas')!.hidden = true;
+  const status = document.querySelector<HTMLElement>('#render-status')!;
+  status.textContent = 'The 3D scene could not load. Reload the page to try again.';
   status.hidden = false;
-  console.warn('3D scene initialization failed', error);
-}
+  console.warn('Application module could not load', error);
+});
