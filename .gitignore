@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+.playwright/
+dist/
+playwright-report/
+test-results/
+*.local
+config/christmas.local.json
+.env*

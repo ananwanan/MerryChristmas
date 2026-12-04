@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-项目规划阶段，尚未实现渲染应用。
+当前处于 M0 工程基础阶段，已实现用于验证启动和布局的 WebGL 2 实时三维场景。
 
 ## 开发规范
 
@@ -23,3 +23,22 @@
 M0–M1：工程与渲染基础；M2–M3：核心视觉；M4–M6：完整圣诞世界；M7–M8：角色与电影动画；M9–M11：音乐、交互与个性化；M12–M13：质量优化与发布。
 
 许可证及第三方资源授权将在开发阶段确定。私人贺卡配置与公共版本分离。
+
+## 本地开发
+
+需要 Node.js 24、npm 和支持 WebGL 2 的浏览器。在仓库根目录运行：
+
+```sh
+npm ci
+npm run dev
+```
+
+打开 Vite 输出的网址。构建生产包、运行浏览器测试及预览：
+
+```sh
+npx playwright install chromium
+npm test
+npm run preview
+```
+
+静态构建输出在 `dist/`。参见[里程碑记录](docs/milestones/STATUS.md)和[技术选型](docs/architecture/technology-selection.md)。
