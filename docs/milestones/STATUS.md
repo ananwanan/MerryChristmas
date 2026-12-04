@@ -8,7 +8,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M1 | Core renderer | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
 | M2 | High-quality procedural Christmas tree | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
 | M3 | Materials, lighting and post-processing | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, Visual Review Passed, CI Passed |
-| M4 | GPU particle systems | Pending |
+| M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed. [Branch CI](https://github.com/ananwanan/MerryChristmas/actions?query=branch%3Afeat%2Fm4-particles). |
 | M5 | Winter environment | Pending |
 | M6 | Christmas decorations | Pending |
 | M7 | Animated tuxedo cat | Pending |
@@ -54,3 +54,12 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - **Hardware Verified** on the RTX 4060 Ti. The primary 1080p and 1440p High runs reached 147.4 and 146.7 FPS. Resource cycling and context restore returned to the same warmed counts. [GPU measurements](../validation/m3-rtx4060ti.json).
 - **Visual Review Passed** for the recorded shots. Extreme snow close-ups retain recognizable clumps, and very fine distant needles can still shimmer. [Same-camera M2/M3 comparison](../screenshots/m3-m2-comparison.png).
 - **CI Passed** on the [M3 post-merge dev run](https://github.com/ananwanan/MerryChristmas/actions/runs/47406616184) for `85ab5c1`. Physical mobile devices and non-Chromium engines are **Not Run**.
+
+## M4 evidence
+
+[M4 implementation and acceptance](M4.md).
+
+- **Local Acceptance Passed** with all 37 Playwright tests passing, including the original 29 checks and eight M4 checks.
+- **Hardware Verified** on the RTX 4060 Ti with 16 performance cases, alternating GPU scene-pass probes, a 300-second High orbit, five resource cycles and WebGL context restoration. [Raw measurements](../validation/m4-rtx4060ti.json).
+- **Visual Review Passed** for the fixed camera captures and full-turn clip. The M3 comparison uses the same seed, camera and renderer settings. [M3/M4 comparison](../screenshots/m4-m3-comparison.png) · [Orbit clip](../screenshots/m4-orbit.webp).
+- Physical mobile devices and non-Chromium engines are **Not Run**.
