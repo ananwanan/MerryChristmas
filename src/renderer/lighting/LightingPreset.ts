@@ -11,7 +11,7 @@ export const lightingPresets = {
   'Golden Christmas': {
     sky: '#354256', zenith: '#14192b', fill: '#ded7e7', bounce: '#b6a399', fillIntensity: 1.09,
     moon: '#cedfff', moonIntensity: 0.94, moonPosition: [3.8, 7.1, -4.7],
-    key: '#ffd2a2', keyScale: 0.99, rim: '#b6cfff', rimIntensity: 0.61,
+    key: '#ffd2a2', keyScale: 0.99, rim: '#ffd1a1', rimIntensity: 0.61,
     practical: '#ffad5d', practicalIntensity: 43, environment: 'winter',
     grade: { balance: [1.07, 1.01, 0.945], contrast: 1.06, saturation: 1.04, cool: 0.035, warm: 0.09 },
   },

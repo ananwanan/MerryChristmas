@@ -35,6 +35,8 @@ const shots = [
   { name: 'snow-detail', camera: 'snow', baseline: 'snow-detail' },
   { name: 'foliage-transmission-on', camera: 'macro', settings: { lightingPreset: 'Moonlit Forest' } },
   { name: 'foliage-transmission-off', camera: 'macro', settings: { lightingPreset: 'Moonlit Forest', foliageTransmission: false } },
+  { name: 'warm-transmission-on', camera: 'macro', settings: { lightingPreset: 'Golden Christmas' } },
+  { name: 'warm-transmission-off', camera: 'macro', settings: { lightingPreset: 'Golden Christmas', foliageTransmission: false } },
   { name: 'ao-on', camera: 'branch' },
   { name: 'ao-off', camera: 'branch', settings: { ambientOcclusion: false } },
   { name: 'ao-only', camera: 'branch', settings: { renderView: 'ao' } },
