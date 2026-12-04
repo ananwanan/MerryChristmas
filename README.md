@@ -6,13 +6,17 @@ A cinematic, real-time 3D Christmas experience featuring procedural Christmas tr
 
 ## Project status
 
-M0 foundation. The application renders a small real-time WebGL 2 scene for startup and layout validation.
+M1 implements Christmas Rendering Lab, a real-time WebGL 2 still life with the M0 gold star, PBR ornaments, shadows and HDR Bloom. Drag or pinch to orbit, use the wheel to zoom, and select **Reset view** to return to the opening composition. **Rendering settings** contains quality, exposure, lighting and optional diagnostics.
+
+![Christmas Rendering Lab, desktop High](docs/screenshots/m1-desktop-high.png)
+
+See the [M1 acceptance report](docs/milestones/M1.md) and [renderer architecture](docs/architecture/rendering-engine.md).
 
 ## Development specification
 
 Read [PROJECT_PROMPT.md](PROJECT_PROMPT.md) for the full development brief, technology selection criteria, artistic direction, rendering requirements, testing and release acceptance criteria.
 
-The technology stack is deliberately open: choose the approach that produces the best achievable visual quality, reliability and user experience.
+The current stack is TypeScript, Three.js, WebGL 2, Vite, npm and Playwright.
 
 ## Planned modes
 
@@ -41,6 +45,7 @@ Open the URL printed by Vite. For the production build and browser checks:
 
 ```sh
 npx playwright install chromium
+npm run build
 npm test
 npm run preview
 ```
