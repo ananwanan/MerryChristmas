@@ -2,7 +2,10 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  workers: 2,
+  // SwiftShader uses the runner's CPU for WebGL rendering.
+  workers: process.env.CI ? 1 : 2,
+  timeout: process.env.CI ? 60000 : 30000,
+  expect: { timeout: process.env.CI ? 15000 : 5000 },
   globalSetup: './tests/preview.ts',
   use: {
     baseURL: 'http://127.0.0.1:4180',
