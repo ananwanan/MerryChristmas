@@ -15,44 +15,6 @@ async function start(page: Page, quality: 'Low' | 'Medium' = 'Low') {
   return errors;
 }
 
-test('four tiers, distance LOD and eight camera presets are rendered', async ({ page }) => {
-  await page.setViewportSize({ width: 800, height: 500 });
-  const errors = await start(page);
-  const results = await page.evaluate(async () => {
-    const lab = window.renderLab!;
-    const scene = lab.engine.scenes.current as ChristmasTreeScene;
-    const tiers = [];
-    for (const quality of ['Low', 'Medium', 'High', 'Ultra'] as const) {
-      lab.settings({ quality });
-      await lab.ready();
-      lab.capture();
-      tiers.push({ ...scene.statistics!, calls: lab.engine.statistics.snapshot().calls });
-    }
-    const poses = ['front', 'three-quarter', 'back', 'top', 'trunk', 'branch', 'macro', 'snow'].map((preset) => {
-      lab.camera(preset);
-      return lab.engine.camera.state.position.join(',');
-    });
-    lab.camera('macro');
-    const near = scene.statistics!.closeBatches;
-    lab.camera('three-quarter');
-    lab.engine.camera.controls.dollyOut(0.75);
-    lab.capture();
-    return { tiers, poses, near, far: scene.statistics!.farBatches };
-  });
-  expect(new Set(results.poses).size).toBe(8);
-  expect(results.near).toBeGreaterThan(0);
-  expect(results.far).toBeGreaterThan(0);
-  expect(results.tiers.map((tier) => tier.quality)).toEqual(['Low', 'Medium', 'High', 'Ultra']);
-  for (let i = 0; i < results.tiers.length; i++) {
-    const tier = results.tiers[i];
-    expect(tier.calls).toBeGreaterThan(0);
-    expect(tier.renderedNeedles).toBeGreaterThan(0);
-    expect(tier.primary).toBe(results.tiers[0].primary);
-    if (i > 0) expect(tier.generatedNeedles).toBeGreaterThan(results.tiers[i - 1].generatedNeedles);
-  }
-  expect(errors).toEqual([]);
-});
-
 test('regeneration, overlays and latest settings replace resources atomically', async ({ page }) => {
   await page.setViewportSize({ width: 480, height: 360 });
   const errors = await start(page);
@@ -101,6 +63,44 @@ test('regeneration, overlays and latest settings replace resources atomically', 
   expect(measure.aborted).toBe('AbortError');
   expect(measure.labScene).toBe('lab');
   expect(measure.scene).toBe('tree');
+  expect(errors).toEqual([]);
+});
+
+test('four tiers, distance LOD and eight camera presets are rendered', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 500 });
+  const errors = await start(page);
+  const results = await page.evaluate(async () => {
+    const lab = window.renderLab!;
+    const scene = lab.engine.scenes.current as ChristmasTreeScene;
+    const tiers = [];
+    for (const quality of ['Low', 'Medium', 'High', 'Ultra'] as const) {
+      lab.settings({ quality });
+      await lab.ready();
+      lab.capture();
+      tiers.push({ ...scene.statistics!, calls: lab.engine.statistics.snapshot().calls });
+    }
+    const poses = ['front', 'three-quarter', 'back', 'top', 'trunk', 'branch', 'macro', 'snow'].map((preset) => {
+      lab.camera(preset);
+      return lab.engine.camera.state.position.join(',');
+    });
+    lab.camera('macro');
+    const near = scene.statistics!.closeBatches;
+    lab.camera('three-quarter');
+    lab.engine.camera.controls.dollyOut(0.75);
+    lab.capture();
+    return { tiers, poses, near, far: scene.statistics!.farBatches };
+  });
+  expect(new Set(results.poses).size).toBe(8);
+  expect(results.near).toBeGreaterThan(0);
+  expect(results.far).toBeGreaterThan(0);
+  expect(results.tiers.map((tier) => tier.quality)).toEqual(['Low', 'Medium', 'High', 'Ultra']);
+  for (let i = 0; i < results.tiers.length; i++) {
+    const tier = results.tiers[i];
+    expect(tier.calls).toBeGreaterThan(0);
+    expect(tier.renderedNeedles).toBeGreaterThan(0);
+    expect(tier.primary).toBe(results.tiers[0].primary);
+    if (i > 0) expect(tier.generatedNeedles).toBeGreaterThan(results.tiers[i - 1].generatedNeedles);
+  }
   expect(errors).toEqual([]);
 });
 
