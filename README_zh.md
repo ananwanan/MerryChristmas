@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-M2 首页展示一棵由种子生成的冷杉，包含三级枝条、GPU 实例化松针和局部积雪。拖动旋转，使用滚轮或双指手势缩放，或通过相机菜单切换八种远近视角。展开 **Rendering settings** 可调整画质和光照、查看诊断数据。修改种子、树型或积雪后，点击 **Regenerate tree** 生成新树。
+M3 首页展示冬夜中的程序化冷杉。GPU 实例化松针、树皮和枝头积雪采用独立材质，并接入 HDR 环境反射、环境光遮蔽和可选景深。拖动旋转，使用滚轮或双指手势缩放，或通过相机菜单切换八种远近视角。展开 **Rendering settings** 可切换四档画质、四套光照以及高级诊断。修改种子、树型或积雪后，点击 **Regenerate tree** 生成新树。
 
-![程序化冷杉桌面 High 实拍](docs/screenshots/m2-tree-three-quarter.png)
+![冬夜预设桌面 High 实拍](docs/screenshots/m3-tree-three-quarter.png)
 
-使用 `?scene=lab` 可打开原 Christmas Rendering Lab。参见 [M2 实现与验收证据](docs/milestones/M2.md)、[程序化树体架构](docs/architecture/procedural-tree.md)及 [M1 验收报告](docs/milestones/M1.md)。
+使用 `?scene=lab` 可打开 Christmas Rendering Lab 检查材质与光照。参见 [M3 验收报告](docs/milestones/M3.md)、[M2 实现与验收证据](docs/milestones/M2.md)及[程序化树体架构](docs/architecture/procedural-tree.md)。
 
 ## 开发规范
 
@@ -48,4 +48,4 @@ npm run preview
 
 静态构建输出在 `dist/`。参见[里程碑记录](docs/milestones/STATUS.md)和[技术选型](docs/architecture/technology-selection.md)。
 
-`npm run evidence:m2` 从正式构建生成 M2 截图。 `npm run perf:m2` 在已安装的 Microsoft Edge 中测量正式构建，并记录浏览器使用的 WebGL 渲染器和实际绘制分辨率。
+`npm run evidence:m3` 构建并截图。加上 `-- --gpu-captures` 可用已安装的 Microsoft Edge 截图。构建后运行 `npm run perf:m3` 可在 Edge 中测量物理 GPU，并将实际渲染器、绘制分辨率和原始采样写入 `.m3-results/`。M2 基线仍可使用对应的 M2 命令复现。

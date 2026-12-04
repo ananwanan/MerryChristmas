@@ -54,20 +54,24 @@ export function generateSnow(patches: readonly SnowPatch[], segments: number) {
     for (let row = 0; row <= segments; row++) {
       const fraction = row / segments;
       const t = MathUtils.lerp(start, end, fraction);
-      const lobe = 0.037 + 0.963 * Math.sin(fraction * Math.PI) ** 0.69;
-      const undulation = 0.91 + 0.09 * Math.cos(fraction * 12 + branch.id);
+      const lobe = 0.025 + 0.975 * Math.sin(fraction * Math.PI) ** 0.93;
+      const undulation = 0.92 + 0.065 * Math.cos(fraction * 12 + branch.id) +
+        0.045 * Math.sin(fraction * 25 + branch.id * 0.37);
       branch.curve.getPoint(t, center);
       frameAt(branch, t, frame);
       side.set(-frame.tangent.z, 0, frame.tangent.x).normalize();
       center.addScaledVector(side, offset * width * lobe);
-      center.y += radiusAt(branch, t) * 0.32 + width * lobe * 0.20;
+      center.y += radiusAt(branch, t) * 0.24 + width * lobe * 0.13;
       for (let col = 0; col < stride; col++) {
-        const x = width * profile[col] * lobe * undulation * (1 + 0.07 * Math.sin(col * 2 + fraction * 15 + branch.id));
-        const y = surface[col] * depth * lobe * (0.89 + 0.11 * Math.sin(fraction * 18 + col * 0.49 + branch.id));
+        const margin = 1 + 0.10 * Math.sin(col * 1.77 + fraction * 16 + branch.id) +
+          0.085 * Math.cos(fraction * 29 + branch.id * 0.63 + col * 0.43);
+        const x = width * profile[col] * lobe * undulation * margin;
+        const y = surface[col] * depth * lobe * (0.84 + 0.16 * Math.sin(fraction * 18 + col * 0.49 + branch.id));
         positions.push(center.x + side.x * x, center.y + y, center.z + side.z * x);
-        const tint = (surface[col] < 0 ? 0.71 : 0.83) + surface[col] * 0.11 + 0.043 * Math.cos(col * 1.8 + row * 1.7 + branch.id);
+        const edge = MathUtils.smoothstep(surface[col], -0.27, 0.52) * MathUtils.smoothstep(lobe, 0.05, 0.48);
+        const tint = 0.38 + edge * 0.50 + 0.053 * Math.cos(col * 1.8 + fraction * 12 + branch.id);
         colors.push(tint * 0.88, tint * 0.95, tint);
-        uv.push(fraction * branch.length * 5 + branch.id * 0.01, col / stride);
+        uv.push(fraction * branch.length * 12 + branch.id * 0.017, col / stride);
         if (row < segments) {
           const a = first + row * stride + col, b = first + row * stride + (col + 1) % stride;
           indices.push(a, b, a + stride, b, b + stride, a + stride);

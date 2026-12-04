@@ -44,7 +44,7 @@ export class ChristmasTree {
   constructor(data: TreeMeshData, materials: ReturnType<typeof createTreeMaterials>, reuse?: TreeModel) {
     const begin = performance.now();
     const { config } = data;
-    const quality = qualityPresets[config.quality].tree;
+    const { tree: quality, foliageDetail } = qualityPresets[config.quality];
     try {
       const skeleton = data.model ? TreeSkeleton.unpack(data.model.skeleton) : reuse?.skeleton;
       if (!skeleton) throw new Error('Tree generation data is missing its skeleton');
@@ -57,8 +57,8 @@ export class ChristmasTree {
       const far = this.owner.own(createNeedleGeometry(0));
       this.batches = data.foliage.map((batch) => {
         const bounds = new Box3(new Vector3().fromArray(batch.bounds[0]), new Vector3().fromArray(batch.bounds[1]));
-        const first = this.owner.own(new InstancedMesh(close, materials.needles, 0));
-        const distant = this.owner.own(new InstancedMesh(far, materials.needles, 0));
+        const first = this.owner.own(new InstancedMesh(close, materials.needles[foliageDetail], 0));
+        const distant = this.owner.own(new InstancedMesh(far, materials.needles[Math.min(foliageDetail, 1)], 0));
         first.instanceMatrix = distant.instanceMatrix = new InstancedBufferAttribute(batch.matrices, 16);
         first.instanceColor = distant.instanceColor = new InstancedBufferAttribute(batch.colors, 3);
         first.count = batch.matrices.length / 16;
@@ -110,7 +110,7 @@ export class ChristmasTree {
 
   update(camera: PerspectiveCamera) {
     const config = this.model.config;
-    const { lodDistance } = qualityPresets[config.quality].tree;
+    const { lodDistance, foliageShadows } = qualityPresets[config.quality].tree;
     this.group.updateWorldMatrix(true, false);
     camera.updateMatrixWorld();
     this.frustum.setFromProjectionMatrix(this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
@@ -118,9 +118,13 @@ export class ChristmasTree {
     this.localEye.setFromMatrixPosition(camera.matrixWorld);
     this.group.worldToLocal(this.localEye);
     this.visibleBatches = this.closeBatches = this.renderedNeedles = 0;
+    let shadowChanged = false;
     for (const [index, batch] of this.batches.entries()) {
       const distance = batch.bounds.distanceToPoint(this.localEye) / (config.height / 4.5);
-      if (batch.near ? distance > lodDistance * 1.08 : distance < lodDistance * 0.92) batch.near = !batch.near;
+      if (batch.near ? distance > lodDistance * 1.13 : distance < lodDistance * 0.87) {
+        batch.near = !batch.near;
+        shadowChanged ||= foliageShadows && this.debug.needles;
+      }
       batch.close.visible = this.debug.needles && batch.near;
       batch.far.visible = this.debug.needles && !batch.near;
       const mesh = batch.near ? batch.close : batch.far;
@@ -134,6 +138,7 @@ export class ChristmasTree {
         (helper.material as LineBasicMaterial).color.setHex(batch.near ? 0x78dbbc : 0xe8a86c);
       }
     }
+    return shadowChanged;
   }
 
   get statistics() {

@@ -1,15 +1,16 @@
 # Color management
 
-Working color space is Linear-sRGB. Hex colors and sRGB texture inputs are decoded into that space. The procedural snow map is tagged SRGBColorSpace. Data textures such as normals, roughness and metalness use NoColorSpace. The shared texture API takes an explicit color/data flag.
+The renderer works in Linear-sRGB. Three decodes color inputs such as hexadecimal colors and sRGB bark albedo. Bark and snow relief and roughness use NoColorSpace. The procedural winter panorama stores Linear-sRGB radiance in half floats. HDR ranges survive directional lighting, environment reflections, composition and bloom.
 
 ```text
-Scene geometry + PBR + lights + environment
-  -> linear RGBA16F scene target (EffectComposer / RenderPass)
-  -> optional linear luminance threshold, blur and additive bloom
-  -> OutputPass: ACES Filmic with exposure, followed by sRGB encoding
-  -> canvas
+PBR scene and shadows → linear RGBA16F color + resolved depth
+                      ↘ reduced AO field
+                      ↘ reduced HDR bloom
+HDR composition → optional grading → ACES Filmic + exposure → sRGB canvas
 ```
 
-The renderer's tone mapping and output space configure OutputPass on the HDR path. RenderPass writes scene-linear values into a regular offscreen target. Disabling Bloom retains HDR and OutputPass. Disabling post-processing, choosing Low, or failing the HDR framebuffer probe uses the direct path. Three.js applies ACES and sRGB encoding when drawing that path to the canvas.
+Color grading runs on linear HDR color with preset white balance, a luminance pivot around 0.18, saturation, cooler shadows and warmer highlights. Exposure belongs to the final Three.js ACES transform. Encoding to display sRGB happens once, followed by a sub-code-value deterministic dither. Surface and depth visualization use display encoding with the creative transform bypassed.
 
-Capability detection allocates a small RGBA16F texture and checks framebuffer completeness with a depth attachment. The probe also tests device-reported half-float multisample counts before enabling HDR MSAA. Unsupported formats select the direct path. PMREM is generated from the bundled Three.js RoomEnvironment procedural scene on capable devices. It supplies broad neutral reflections for the metallic validation ornaments, with blue rim, cool hemisphere and warm directional and point lighting. On the direct path with missing half-float support, directional, point, spotlight and hemisphere lighting still operate. All validation art and textures originate from geometry or seeded project code. The environment uses Three.js's bundled MIT-licensed addon. There is no external HDRI.
+Capabilities are tested with a small framebuffer and the driver-reported half-float sample counts. The full-size scene target is checked on first use and after changes to its size or sample count. Low, disabled post-processing and an unsupported or failed HDR target draw directly through Three.js with ACES and the same canvas color space. A device without working half-float rendering still gets the configured directional, hemisphere and practical lights.
+
+See [pipeline and effect order](post-processing.md) and [environment radiance](environment-lighting.md).

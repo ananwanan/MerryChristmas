@@ -5,6 +5,7 @@ dist/
 playwright-report/
 test-results/
 .m2-results/
+.m3-results/
 *.local
 config/christmas.local.json
 .env*

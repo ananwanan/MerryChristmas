@@ -6,11 +6,11 @@ A cinematic, real-time 3D Christmas experience featuring procedural Christmas tr
 
 ## Project status
 
-M2 opens on a seeded, procedural fir with a three-level branch skeleton, instanced needles and localized snow. Drag to orbit, pinch or scroll to zoom, and use **Camera view** for eight overview and close-up presets. **Rendering settings** contains quality, lighting and diagnostics. To generate a new tree, set the seed, crown style or snow coverage and select **Regenerate tree**.
+M3 opens on a seeded procedural fir under winter-night lighting. It combines instanced needles, textured bark and localized snow with HDR reflections, ambient occlusion and optional depth of field. Drag to orbit, pinch or scroll to zoom, and use **Camera view** for eight overview and close-up presets. **Rendering settings** exposes four quality tiers, four lighting presets and advanced diagnostics. To generate a new tree, set the seed, crown style or snow coverage and select **Regenerate tree**.
 
-![Procedural fir, desktop High](docs/screenshots/m2-tree-three-quarter.png)
+![Winter Night, desktop High](docs/screenshots/m3-tree-three-quarter.png)
 
-Christmas Rendering Lab remains available at `?scene=lab`. See the [M2 implementation and evidence](docs/milestones/M2.md), [procedural tree architecture](docs/architecture/procedural-tree.md) and [M1 acceptance report](docs/milestones/M1.md).
+Christmas Rendering Lab offers a material and lighting review at `?scene=lab`. See the [M3 acceptance report](docs/milestones/M3.md), [M2 implementation and evidence](docs/milestones/M2.md) and [procedural tree architecture](docs/architecture/procedural-tree.md).
 
 ## Development specification
 
@@ -52,4 +52,4 @@ npm run preview
 
 The build writes static files to `dist/`. See [milestone evidence](docs/milestones/STATUS.md) and the [technology selection](docs/architecture/technology-selection.md).
 
-`npm run evidence:m2` captures the production tree with Playwright. `npm run perf:m2` measures the production preview in installed Microsoft Edge and records its WebGL renderer and drawing buffer dimensions.
+`npm run evidence:m3` builds and captures the production scene with Playwright. Add `-- --gpu-captures` for captures in installed Microsoft Edge. After building, `npm run perf:m3` measures physical-GPU performance in Edge and saves the raw results in `.m3-results/`. The corresponding M2 commands remain available for use at the M2 baseline.

@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "test": "npm run build && playwright test",
     "evidence:m2": "node tests/render-evidence-m2.mjs",
-    "perf:m2": "node tests/render-evidence-m2.mjs --hardware"
+    "perf:m2": "node tests/render-evidence-m2.mjs --hardware",
+    "evidence:m3": "npm run build && node tests/render-evidence-m3.mjs",
+    "perf:m3": "node tests/render-evidence-m3.mjs --hardware"
   },
   "dependencies": {
     "three": "0.187.0"
