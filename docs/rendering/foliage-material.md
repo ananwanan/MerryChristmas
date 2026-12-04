@@ -1,0 +1,11 @@
+# Foliage material
+
+M2's seeded needle instances and shared Near and Far geometries remain the source. Per-instance variation comes from shoot age, height and crown depth. Both shader variants use the same root-to-tip tint, with brighter warmer growth and subdued needle roots. They share the same light inputs and remain double sided. The material changes never allocate one material per blade.
+
+Near High and Ultra recover the blade's crosswise and axial coordinates from the canonical geometry. Screen derivatives approximate blade pixel width. Longitudinal microstructure and midrib highlights fade between approximately 5 and 22 pixels of blade-space coverage, and roughness rises toward 0.76 as detail disappears. The transverse direction calculated from view derivatives adds a small normal perturbation. Medium and Far use a wider roughness lobe without the microstructure calculation. Low uses the same seeded foliage colors with ordinary diffuse and specular lighting.
+
+Transmission adds a bounded direct diffuse term using the rig's actual rim and moon directions, colors and intensity multipliers. A viewer-facing double-sided normal, light incidence from the reverse hemisphere, view-forward scattering, and thinner edges and tips control the contribution. The fragment contribution is tinted by needle albedo and stays inside the PBR lighting flow. This approximation omits shadow-map attenuation for transmitted light on deeply occluded surfaces. Instanced tint and the low maximum contribution constrain the effect there.
+
+Regional near/far hysteresis is ±13% of the tier threshold. Crossing the band changes the visible and shadow-casting representation together. Far coverage still uses M2's interleaved rank prefixes. MSAA preserves physical coverage before the post stack. The fixed orbit supports keeping MSAA enabled, while screen-space FXAA and SMAA would only have access to resolved color. Using footprint-dependent detail and a history-free pipeline keeps idle frames quiet and leaves ordinary depth-tested blending available to future particles.
+
+See the [moonlit transmission](../screenshots/m3-foliage-transmission-on.png), [moonlit control](../screenshots/m3-foliage-transmission-off.png), [warm transmission](../screenshots/m3-warm-transmission-on.png) and [warm control](../screenshots/m3-warm-transmission-off.png).

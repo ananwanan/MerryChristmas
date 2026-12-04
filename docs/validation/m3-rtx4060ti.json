@@ -1,0 +1,5169 @@
+{
+  "date": "2026-12-05",
+  "platform": "win32 10.0.26300",
+  "browser": "158.0.4370.45",
+  "renderer": {
+    "webgl2": true,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "maxTextureSize": 16384,
+    "maxRenderbufferSize": 16384,
+    "maxVertexAttribs": 16,
+    "maxSamples": 8,
+    "hdr": true,
+    "hdrSamples": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "extensions": {
+      "colorFloat": true,
+      "colorHalfFloat": true,
+      "timerQuery": true
+    }
+  },
+  "seed": 20261204,
+  "fixedTime": 1.25,
+  "sampleSeconds": 30,
+  "warmupSeconds": 2,
+  "driver": "621.40",
+  "renderSource": "958208e",
+  "notes": [
+    "The primary 30-second matrix samples the Winter Night preset. Scene and context resource handling and the Golden Christmas rim were finalized afterward. The isolated shadow-off rerun replaces an early row whose default settings re-enabled shadows.",
+    "A repeat High sample on the revised build ran during software browser tests and is retained as a loaded verification sample. The primary 1080p and 1440p rows were sampled before that software load.",
+    "Resource churn and real context restoration were repeated after resolving the program-object warnings seen in the early churn attempt. The final churn, effect probes, orbit comparison, soak and visual captures logged zero renderer errors.",
+    "CPU is app-side setup and submission. A null GPU delta means N/A under this timing method. Geometry and texture counters are registrations, not GPU bytes.",
+    "The fixed orbit metric uses display luma across a central foliage crop. Lighting contrast differs between M2 and M3. The M3 MSAA on/off comparison isolates the anti-aliasing setting.",
+    "Portrait screenshots use device emulation on the RTX. Physical mobile, non-Chromium rendering and M3 GitHub Actions were Not Run."
+  ],
+  "m2Baseline": {
+    "commit": "301e26096d4226d328440d14dc466c24e0bf170a0b3dd13f13416f9a57af80f6",
+    "testsPassed": 21,
+    "ci": "https://github.com/ananwanan/MerryChristmas/actions/runs/47385426356",
+    "hardwareRenderer": {
+      "webgl2": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "maxTextureSize": 16384,
+      "maxRenderbufferSize": 16384,
+      "maxVertexAttribs": 16,
+      "maxSamples": 8,
+      "hdr": true,
+      "hdrSamples": [
+        8,
+        4,
+        2,
+        1
+      ],
+      "extensions": {
+        "colorFloat": true,
+        "colorHalfFloat": true,
+        "timerQuery": true
+      }
+    },
+    "softwareRenderer": {
+      "webgl2": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "maxTextureSize": 8192,
+      "maxRenderbufferSize": 8192,
+      "maxVertexAttribs": 16,
+      "maxSamples": 4,
+      "hdr": true,
+      "hdrSamples": [
+        4
+      ],
+      "extensions": {
+        "colorFloat": true,
+        "colorHalfFloat": true,
+        "timerQuery": true
+      }
+    },
+    "sampleSeconds": 30,
+    "warmupSeconds": 2,
+    "cameraPoses": [
+      {
+        "name": "tree-front",
+        "pose": {
+          "position": [
+            -0.06141466370305572,
+            2.8553911409788815,
+            9.255683935650497
+          ],
+          "target": [
+            -0.06141466370305572,
+            2.349,
+            0.0485722814890277
+          ],
+          "quaternion": [
+            -0.027468865493421472,
+            0,
+            0,
+            0.9996226595213336
+          ]
+        },
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      },
+      {
+        "name": "tree-three-quarter",
+        "pose": {
+          "position": [
+            5.545463036091546,
+            2.890014514892461,
+            8.114606867158455
+          ],
+          "target": [
+            -0.06141466370305572,
+            2.349,
+            0.0485722814890277
+          ],
+          "quaternion": [
+            -0.026246988749440668,
+            0.2989610415190248,
+            0.00822631682486977,
+            0.9538688164244301
+          ]
+        },
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      },
+      {
+        "name": "tree-back",
+        "pose": {
+          "position": [
+            -0.06141466370305459,
+            2.901749341430719,
+            -9.163916742356276
+          ],
+          "target": [
+            -0.06141466370305572,
+            2.349,
+            0.0485722814890277
+          ],
+          "quaternion": [
+            -1.8391061420838822e-18,
+            0.999551110615605,
+            0.02995959390763931,
+            6.135866168703933e-17
+          ]
+        },
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      },
+      {
+        "name": "trunk-detail",
+        "pose": {
+          "position": [
+            0.40617763198894,
+            0.3700306262049896,
+            1.400612524099793
+          ],
+          "target": [
+            0,
+            0.3,
+            0
+          ],
+          "quaternion": [
+            -0.0237514836645853,
+            0.14062021085848186,
+            0.003374449399544527,
+            0.9897729216406645
+          ]
+        },
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      },
+      {
+        "name": "needle-macro",
+        "pose": {
+          "position": [
+            -0.265848347053997,
+            2.1714509866413527,
+            1.512922647098315
+          ],
+          "target": [
+            -0.31271008395295763,
+            2.012552138624225,
+            1.185217026588623
+          ],
+          "quaternion": [
+            -0.22133808880464817,
+            0.06918959672481766,
+            0.0157455298471918,
+            0.9726121161281068
+          ]
+        },
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      },
+      {
+        "name": "snow-detail",
+        "pose": {
+          "position": [
+            1.0866066070892524,
+            2.416480001873217,
+            0.8101064814976111
+          ],
+          "target": [
+            0.7186009721985263,
+            2.1516156634838457,
+            0.6351358127035698
+          ],
+          "quaternion": [
+            -0.24027462907023062,
+            0.5121104631811444,
+            0.1518100605192049,
+            0.8105335783610154
+          ]
+        },
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "Low 1080p",
+        "quality": "Low",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 180.01386260058996,
+          "frameMs": 5.555127730461369,
+          "p95Ms": 5.800000071525574,
+          "p99Ms": 6.200000047683716,
+          "cpuMs": 0.2621876731440466,
+          "gpuMs": 1.5685209576427244,
+          "frame": 5885,
+          "calls": 16,
+          "triangles": 509148,
+          "points": 0,
+          "lines": 0,
+          "geometries": 5,
+          "textures": 5,
+          "width": 1440,
+          "height": 810,
+          "dpr": 0.75,
+          "samples": 5402,
+          "gpuSamples": 1086
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-d3503300",
+          "height": 4.5,
+          "width": 2.9449414783701044,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 56000,
+          "renderedNeedles": 51514,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 116.70000004768372,
+          "assemblyMs": 0.3999999761581421,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "Low"
+        },
+        "drawingBuffer": [
+          1440,
+          810
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": false,
+        "bloom": false,
+        "msaaSamples": 1,
+        "shadows": false
+      },
+      {
+        "name": "Medium 1080p",
+        "quality": "Medium",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 180.01200080005333,
+          "frameMs": 5.555185185185185,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.899999976158142,
+          "cpuMs": 0.3023143857524387,
+          "gpuMs": 1.442452645161289,
+          "frame": 92377,
+          "calls": 30,
+          "triangles": 799154,
+          "points": 0,
+          "lines": 0,
+          "geometries": 6,
+          "textures": 20,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5400,
+          "gpuSamples": 1922
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-9a8c4205",
+          "height": 4.5,
+          "width": 2.9481080362197023,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 110000,
+          "renderedNeedles": 97895,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 171.60000002384186,
+          "assemblyMs": 1.0999999046325684,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "Medium"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 0,
+        "shadows": true
+      },
+      {
+        "name": "High 1080p",
+        "quality": "High",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 180.01140072190265,
+          "frameMs": 5.555203703708119,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6.100000023841858,
+          "cpuMs": 0.36915385974731474,
+          "gpuMs": 5.297701348107106,
+          "frame": 178897,
+          "calls": 30,
+          "triangles": 1274990,
+          "points": 0,
+          "lines": 0,
+          "geometries": 6,
+          "textures": 20,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5400,
+          "gpuSamples": 1083
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 220.60000002384186,
+          "assemblyMs": 0.7000000476837158,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true
+      },
+      {
+        "name": "Ultra 1080p",
+        "quality": "Ultra",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 180.00726426960077,
+          "frameMs": 5.5553313587516024,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6.099999904632568,
+          "cpuMs": 0.364593744520653,
+          "gpuMs": 5.441640103512013,
+          "frame": 265462,
+          "calls": 30,
+          "triangles": 1820638,
+          "points": 0,
+          "lines": 0,
+          "geometries": 6,
+          "textures": 20,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5402,
+          "gpuSamples": 1082
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-47f51838",
+          "height": 4.5,
+          "width": 2.94886053871192,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 290000,
+          "renderedNeedles": 260994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 335.39999997615814,
+          "assemblyMs": 0.7999999523162842,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "Ultra"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 8,
+        "shadows": true
+      },
+      {
+        "name": "High 720p",
+        "width": 1280,
+        "height": 720,
+        "cssViewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "stats": {
+          "fps": 180.01206300812646,
+          "frameMs": 5.555183265439584,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.800000071525574,
+          "cpuMs": 0.4243013134228616,
+          "gpuMs": 5.424795897435904,
+          "frame": 352072,
+          "calls": 30,
+          "triangles": 1274990,
+          "points": 0,
+          "lines": 0,
+          "geometries": 6,
+          "textures": 20,
+          "width": 1280,
+          "height": 720,
+          "dpr": 1.0000000149011612,
+          "samples": 5402,
+          "gpuSamples": 1248
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 257.10000002384186,
+          "assemblyMs": 0.20000004768371582,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1280,
+          720
+        ],
+        "cssCanvas": [
+          1280,
+          720
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true
+      },
+      {
+        "name": "High 1440p",
+        "width": 2560,
+        "height": 1440,
+        "cssViewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "stats": {
+          "fps": 179.8778150691889,
+          "frameMs": 5.559329257003462,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6.100000023841858,
+          "cpuMs": 0.38262319330729216,
+          "gpuMs": 5.3593289578713925,
+          "frame": 438547,
+          "calls": 30,
+          "triangles": 1274990,
+          "points": 0,
+          "lines": 0,
+          "geometries": 6,
+          "textures": 20,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 5397,
+          "gpuSamples": 902
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 257.10000002384186,
+          "assemblyMs": 0.20000004768371582,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "cssCanvas": [
+          2560,
+          1440
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true
+      },
+      {
+        "name": "High macro / regions",
+        "camera": "macro",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 179.7119807987199,
+          "frameMs": 5.564459283991838,
+          "p95Ms": 5.800000071525574,
+          "p99Ms": 6.199999928474426,
+          "cpuMs": 0.4150222555819888,
+          "gpuMs": 5.413948053333343,
+          "frame": 524917,
+          "calls": 27,
+          "triangles": 4407414,
+          "points": 0,
+          "lines": 0,
+          "geometries": 7,
+          "textures": 20,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5391,
+          "gpuSamples": 900
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 191420,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 257.10000002384186,
+          "assemblyMs": 0.20000004768371582,
+          "visibleBatches": 9,
+          "closeBatches": 9,
+          "farBatches": 0,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true
+      },
+      {
+        "name": "High macro / whole tree",
+        "camera": "macro",
+        "foliagePartition": "whole",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 180.00873214051302,
+          "frameMs": 5.555286058119725,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6.100000023841858,
+          "cpuMs": 0.3624768611105757,
+          "gpuMs": 5.375288701754388,
+          "frame": 611482,
+          "calls": 19,
+          "triangles": 4579014,
+          "points": 0,
+          "lines": 0,
+          "geometries": 6,
+          "textures": 20,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 1083
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-ddbc65cc",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 200000,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 259.5,
+          "assemblyMs": 0.5999999046325684,
+          "visibleBatches": 1,
+          "closeBatches": 1,
+          "farBatches": 0,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true
+      },
+      {
+        "name": "High / shadows off",
+        "shadows": false,
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 180.01086329861494,
+          "frameMs": 5.555220288795173,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.800000071525574,
+          "cpuMs": 0.33144549431678166,
+          "gpuMs": 1.8582571564625907,
+          "frame": 698017,
+          "calls": 30,
+          "triangles": 1274990,
+          "points": 0,
+          "lines": 0,
+          "geometries": 7,
+          "textures": 18,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5402,
+          "gpuSamples": 2352
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 232.29999995231628,
+          "assemblyMs": 0.7999999523162842,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4
+      },
+      {
+        "name": "High / orbit",
+        "orbit": true,
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 148.5819749408323,
+          "frameMs": 6.730291479825974,
+          "p95Ms": 7.100000023841858,
+          "p99Ms": 7.5,
+          "cpuMs": 0.3710378842940648,
+          "gpuMs": 4.196713986314767,
+          "frame": 770437,
+          "calls": 30,
+          "triangles": 1274990,
+          "points": 0,
+          "lines": 0,
+          "geometries": 7,
+          "textures": 20,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 4460,
+          "gpuSamples": 4092
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 232.29999995231628,
+          "assemblyMs": 0.7999999523162842,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "Low 1080p",
+      "quality": "Low",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 146.20760479647447,
+        "frameMs": 6.839589509670383,
+        "p95Ms": 7.100000023841858,
+        "p99Ms": 7.5,
+        "cpuMs": 0.26753306095316376,
+        "gpuMs": 2.115196747027285,
+        "frame": 4749,
+        "calls": 16,
+        "triangles": 509148,
+        "points": 0,
+        "lines": 0,
+        "geometries": 5,
+        "textures": 5,
+        "width": 1440,
+        "height": 810,
+        "dpr": 0.75,
+        "samples": 4385,
+        "gpuSamples": 4289
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-d3503300",
+        "height": 4.5,
+        "width": 2.9449414783701044,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 56000,
+        "renderedNeedles": 51514,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 133.39999997615814,
+        "assemblyMs": 0.3999999761581421,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Low"
+      },
+      "drawingBuffer": [
+        1440,
+        810
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": false,
+      "bloom": false,
+      "msaaSamples": 1,
+      "shadows": false,
+      "effects": {
+        "hdr": false,
+        "bloom": false,
+        "ao": false,
+        "dof": false,
+        "samples": 1,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": false,
+        "shadowDirty": true,
+        "shadowUpdates": 1,
+        "shadowSize": 0
+      }
+    },
+    {
+      "name": "Medium 1080p",
+      "quality": "Medium",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.35923061309794,
+        "frameMs": 6.786137494335667,
+        "p95Ms": 7.200000047683716,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3865023745472766,
+        "gpuMs": 3.842466072219547,
+        "frame": 33078,
+        "calls": 21,
+        "triangles": 799150,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4422,
+        "gpuSamples": 4154
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-9a8c4205",
+        "height": 4.5,
+        "width": 2.9481080362197023,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 110000,
+        "renderedNeedles": 97895,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 219.5,
+        "assemblyMs": 1.2000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Medium"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 2,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 2,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 1024
+      }
+    },
+    {
+      "name": "High 1080p",
+      "quality": "High",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.38968272209232,
+        "frameMs": 6.784735413845283,
+        "p95Ms": 7.100000023841858,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3144698192597298,
+        "gpuMs": 2.3406447037539615,
+        "frame": 61428,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4422,
+        "gpuSamples": 4422
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 244.79999995231628,
+        "assemblyMs": 1.2000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 5,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "Ultra 1080p",
+      "quality": "Ultra",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.0073620329412,
+        "frameMs": 6.802380412594041,
+        "p95Ms": 7.200000047683716,
+        "p99Ms": 7.5,
+        "cpuMs": 0.38408884789764286,
+        "gpuMs": 3.699879999999986,
+        "frame": 89700,
+        "calls": 21,
+        "triangles": 1820634,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4411,
+        "gpuSamples": 4168
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 260994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 345.2000000476837,
+        "assemblyMs": 1.5,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Ultra"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 8,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 7,
+        "shadowSize": 4096
+      }
+    },
+    {
+      "name": "High 1440p",
+      "width": 2560,
+      "height": 1440,
+      "cssViewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "stats": {
+        "fps": 146.72257367769708,
+        "frameMs": 6.815583825544681,
+        "p95Ms": 7.200000047683716,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3689756968225535,
+        "gpuMs": 3.01807507518798,
+        "frame": 117924,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 4402,
+        "gpuSamples": 4256
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 277,
+        "assemblyMs": 0.6000000238418579,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "cssCanvas": [
+        2560,
+        1440
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 9,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "Ultra 4K exploration",
+      "quality": "Ultra",
+      "width": 3840,
+      "height": 2160,
+      "cssViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "stats": {
+        "fps": 146.5024417073618,
+        "frameMs": 6.825824800910125,
+        "p95Ms": 7.200000047683716,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3744085542281396,
+        "gpuMs": 5.780484212065822,
+        "frame": 146124,
+        "calls": 21,
+        "triangles": 1820634,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1.0000000149011612,
+        "samples": 4395,
+        "gpuSamples": 2188
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 260994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 346.6999999284744,
+        "assemblyMs": 0.7999999523162842,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Ultra"
+      },
+      "drawingBuffer": [
+        3840,
+        2160
+      ],
+      "cssCanvas": [
+        3840,
+        2160
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 8,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 11,
+        "shadowSize": 4096
+      }
+    },
+    {
+      "name": "High / orbit",
+      "orbit": true,
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 146.03551242413224,
+        "frameMs": 6.847649475120073,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3524754755904406,
+        "gpuMs": 2.4083984365296853,
+        "frame": 174228,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4382,
+        "gpuSamples": 4380
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 13,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / snow close-up",
+      "camera": "snow",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.74761560272418,
+        "frameMs": 6.768298736467473,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3379878206121822,
+        "gpuMs": 3.804513946112405,
+        "frame": 202608,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4432,
+        "gpuSamples": 3897
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 14,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / needle macro",
+      "camera": "macro",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.81658078762823,
+        "frameMs": 6.765140924459111,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3467538310290458,
+        "gpuMs": 3.7857965210420965,
+        "frame": 231042,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4435,
+        "gpuSamples": 3992
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 14,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / AO off",
+      "settings": {
+        "ambientOcclusion": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 148.3584596314211,
+        "frameMs": 6.740431266841006,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 0.31841455190175844,
+        "gpuMs": 3.697172145689253,
+        "frame": 254819,
+        "calls": 20,
+        "triangles": 1274984,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4452,
+        "gpuSamples": 4338
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": false,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 15,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / bloom off",
+      "settings": {
+        "bloom": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.5278176747962,
+        "frameMs": 6.778382651903356,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3228771458527152,
+        "gpuMs": 3.873573413647059,
+        "frame": 269016,
+        "calls": 18,
+        "triangles": 1274980,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4427,
+        "gpuSamples": 4250
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": false,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": false,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 15,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / macro DOF on",
+      "camera": "macro",
+      "settings": {
+        "depthOfField": true,
+        "aperture": 0.47,
+        "maxBlur": 18
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 146.33447308247221,
+        "frameMs": 6.83365975860256,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.799999952316284,
+        "cpuMs": 0.3411202189972275,
+        "gpuMs": 3.880303598796387,
+        "frame": 297165,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4391,
+        "gpuSamples": 3988
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": true,
+        "samples": 4,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 16,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / macro transmission off",
+      "camera": "macro",
+      "settings": {
+        "foliageTransmission": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 146.6373391988269,
+        "frameMs": 6.819545454545454,
+        "p95Ms": 7.100000023841858,
+        "p99Ms": 7.5,
+        "cpuMs": 0.29888661894790697,
+        "gpuMs": 3.4300478947121085,
+        "frame": 325371,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4400,
+        "gpuSamples": 4255
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 16,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / shadows off",
+      "shadows": false,
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 179.97806527732453,
+        "frameMs": 5.556232635677689,
+        "p95Ms": 5.799999952316284,
+        "p99Ms": 6,
+        "cpuMs": 0.3409074068069458,
+        "gpuMs": 4.981954997963339,
+        "frame": 34632,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 10,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5399,
+        "gpuSamples": 982
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 894.3999999761581,
+        "assemblyMs": 34,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": false,
+        "shadowDirty": false,
+        "shadowUpdates": 1,
+        "shadowSize": 0
+      }
+    },
+    {
+      "name": "High / grading off",
+      "settings": {
+        "colorGrading": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.06617477933324,
+        "frameMs": 6.799660095194962,
+        "p95Ms": 7.200000047683716,
+        "p99Ms": 7.5,
+        "cpuMs": 0.3723606708420311,
+        "gpuMs": 3.914244661632151,
+        "frame": 381873,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4413,
+        "gpuSamples": 4105
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 17,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "High / MSAA off",
+      "settings": {
+        "antialiasing": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 167.01336106875277,
+        "frameMs": 5.9875449101844,
+        "p95Ms": 7,
+        "p99Ms": 7.300000071525574,
+        "cpuMs": 0.38950309304271813,
+        "gpuMs": 3.1458583211605813,
+        "frame": 413751,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5010,
+        "gpuSamples": 3998
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 248.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 0,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 0,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 17,
+        "shadowSize": 2048
+      }
+    },
+    {
+      "name": "Ultra / all effects",
+      "quality": "Ultra",
+      "camera": "macro",
+      "settings": {
+        "depthOfField": true
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 150.83363320175084,
+        "frameMs": 6.629821073542848,
+        "p95Ms": 10.799999952316284,
+        "p99Ms": 13.899999976158142,
+        "cpuMs": 0.3558083042081169,
+        "gpuMs": 6.517159198959681,
+        "frame": 442725,
+        "calls": 18,
+        "triangles": 8547806,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4527,
+        "gpuSamples": 769
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 277541,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 396.40000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "Ultra"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 8,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": true,
+        "samples": 8,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 20,
+        "shadowSize": 4096
+      }
+    }
+  ],
+  "verificationWithConcurrentSoftwareTests": {
+    "name": "High 1080p",
+    "quality": "High",
+    "cssViewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "stats": {
+      "fps": 161.54889628833175,
+      "frameMs": 6.190076335868024,
+      "p95Ms": 7.200000047683716,
+      "p99Ms": 21.100000023841858,
+      "cpuMs": 0.5564356451429943,
+      "gpuMs": 2.968691201982653,
+      "frame": 31290,
+      "calls": 21,
+      "triangles": 1274986,
+      "points": 0,
+      "lines": 0,
+      "geometries": 6,
+      "textures": 12,
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1.0000000149011612,
+      "samples": 4847,
+      "gpuSamples": 3228
+    },
+    "tree": {
+      "seed": 20261204,
+      "signature": "m2.1-79dcfe06",
+      "height": 4.5,
+      "width": 2.9556014843638847,
+      "primary": 126,
+      "secondary": 1500,
+      "tertiary": 9799,
+      "logicalNeedles": 680175,
+      "generatedNeedles": 200000,
+      "renderedNeedles": 173994,
+      "snowPatches": 326,
+      "attachments": 61,
+      "generationMs": 1679.6000000238419,
+      "assemblyMs": 39.39999997615814,
+      "visibleBatches": 12,
+      "closeBatches": 0,
+      "farBatches": 12,
+      "quality": "High"
+    },
+    "drawingBuffer": [
+      1920,
+      1080
+    ],
+    "cssCanvas": [
+      1920,
+      1080
+    ],
+    "hdr": true,
+    "bloom": true,
+    "msaaSamples": 4,
+    "shadows": true,
+    "effects": {
+      "hdr": true,
+      "bloom": true,
+      "ao": true,
+      "dof": false,
+      "samples": 4,
+      "aoSamples": 8,
+      "focusDistance": 1,
+      "fallback": false
+    },
+    "lights": {
+      "preset": "Winter Night",
+      "environment": "Winter sky PMREM",
+      "shadows": true,
+      "shadowDirty": false,
+      "shadowUpdates": 1,
+      "shadowSize": 2048
+    }
+  },
+  "fullRunnerSmoke": {
+    "sampleSeconds": 0.5,
+    "scenariosCompleted": 17,
+    "errors": []
+  },
+  "effectCosts": {
+    "status": "Measured",
+    "samplesPerVariant": 16,
+    "effects": [
+      {
+        "name": "AO",
+        "section": "ao",
+        "pairs": 16,
+        "onMedianMs": 0.045056,
+        "offMedianMs": 0,
+        "pairedDeltaMedianMs": 0.045056,
+        "nonnegativePairs": 16,
+        "reliableApproximateDeltaMs": 0.045056
+      },
+      {
+        "name": "Bloom",
+        "section": "bloom",
+        "pairs": 16,
+        "onMedianMs": 0.045056,
+        "offMedianMs": 0,
+        "pairedDeltaMedianMs": 0.045056,
+        "nonnegativePairs": 16,
+        "reliableApproximateDeltaMs": 0.045056
+      },
+      {
+        "name": "DOF",
+        "section": "output",
+        "pairs": 16,
+        "onMedianMs": 0.325632,
+        "offMedianMs": 0.11264,
+        "pairedDeltaMedianMs": 0.21504,
+        "nonnegativePairs": 16,
+        "reliableApproximateDeltaMs": 0.21504
+      },
+      {
+        "name": "Color grading",
+        "section": "output",
+        "pairs": 16,
+        "onMedianMs": 0.093184,
+        "offMedianMs": 0.094208,
+        "pairedDeltaMedianMs": -0.001024000000000011,
+        "nonnegativePairs": 6,
+        "reliableApproximateDeltaMs": null
+      },
+      {
+        "name": "Foliage transmission",
+        "section": "scene",
+        "pairs": 16,
+        "onMedianMs": 2.874368,
+        "offMedianMs": 3.053568,
+        "pairedDeltaMedianMs": -0.007167999999999619,
+        "nonnegativePairs": 7,
+        "reliableApproximateDeltaMs": null
+      },
+      {
+        "name": "Cached shadows",
+        "section": "scene",
+        "pairs": 16,
+        "onMedianMs": 1.353728,
+        "offMedianMs": 0.836608,
+        "pairedDeltaMedianMs": 0.46284800000000004,
+        "nonnegativePairs": 15,
+        "reliableApproximateDeltaMs": 0.46284800000000004
+      },
+      {
+        "name": "Shadow refresh",
+        "section": "scene",
+        "pairs": 16,
+        "onMedianMs": 1.497088,
+        "offMedianMs": 0.945152,
+        "pairedDeltaMedianMs": 0.5447679999999999,
+        "nonnegativePairs": 16,
+        "reliableApproximateDeltaMs": 0.5447679999999999
+      },
+      {
+        "name": "HDR MSAA",
+        "section": "scene",
+        "pairs": 16,
+        "onMedianMs": 0.92672,
+        "offMedianMs": 0.513024,
+        "pairedDeltaMedianMs": 0.41472,
+        "nonnegativePairs": 16,
+        "reliableApproximateDeltaMs": 0.41472
+      }
+    ]
+  },
+  "stress": {
+    "baseline": {
+      "geometries": 6,
+      "textures": 13,
+      "scene": "tree",
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 2048
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      }
+    },
+    "cycles": [
+      {
+        "geometries": 6,
+        "textures": 13,
+        "scene": "tree",
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        }
+      },
+      {
+        "geometries": 6,
+        "textures": 13,
+        "scene": "tree",
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        }
+      },
+      {
+        "geometries": 6,
+        "textures": 13,
+        "scene": "tree",
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        }
+      },
+      {
+        "geometries": 6,
+        "textures": 13,
+        "scene": "tree",
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        }
+      },
+      {
+        "geometries": 6,
+        "textures": 13,
+        "scene": "tree",
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        }
+      }
+    ],
+    "restored": {
+      "status": "Passed",
+      "recovered": {
+        "geometries": 6,
+        "textures": 13,
+        "scene": "tree",
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 7,
+          "shadowSize": 2048
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        }
+      }
+    }
+  },
+  "soak": {
+    "sampleSeconds": 300,
+    "scenario": {
+      "name": "High 1080p soak / orbit",
+      "orbit": true,
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 176.92767164782654,
+        "frameMs": 5.652027128862544,
+        "p95Ms": 5.799999952316284,
+        "p99Ms": 7.399999976158142,
+        "cpuMs": 0.3891430077193737,
+        "gpuMs": 2.646835787600318,
+        "frame": 320622,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 53080,
+        "gpuSamples": 24049
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 19623.5,
+        "assemblyMs": 114.30000007152557,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 1,
+        "shadowSize": 2048
+      }
+    }
+  },
+  "fixedOrbit": {
+    "m2": {
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "series": 40,
+      "stepRadians": 0.0025,
+      "crop": [
+        307,
+        702
+      ],
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "msaa": 4,
+      "meanFrameLumaDelta": 0.025226567209571223,
+      "meanTemporalSecondDifference": 0.04071827294704171,
+      "meanSpatialLumaEdge": 0.04939079739672551,
+      "temporalToSpatialRatio": 0.8244101147016759
+    },
+    "m3": {
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "series": 40,
+      "stepRadians": 0.0025,
+      "crop": [
+        307,
+        702
+      ],
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "msaa": 4,
+      "meanFrameLumaDelta": 0.019936298241583248,
+      "meanTemporalSecondDifference": 0.03209346777199076,
+      "meanSpatialLumaEdge": 0.03796039848487025,
+      "temporalToSpatialRatio": 0.8454460188235944
+    },
+    "m3WithoutMsaa": {
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "series": 40,
+      "stepRadians": 0.0025,
+      "crop": [
+        307,
+        702
+      ],
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "msaa": 0,
+      "meanFrameLumaDelta": 0.027871824104221423,
+      "meanTemporalSecondDifference": 0.05016242482207113,
+      "meanSpatialLumaEdge": 0.056196296503874865,
+      "temporalToSpatialRatio": 0.8926286595881334
+    }
+  },
+  "captures": [
+    {
+      "name": "tree-front",
+      "camera": "front",
+      "baseline": "tree-front",
+      "comparedTo": "tree-front",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.06141466370305572,
+          2.855391140978882,
+          9.255683935650504
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.027468865493421476,
+          0,
+          0,
+          0.9996226595213336
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 2,
+        "gpuMs": 866.711552,
+        "frame": 78,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 1,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-tree-front.png"
+    },
+    {
+      "name": "tree-three-quarter",
+      "baseline": "tree-three-quarter",
+      "comparedTo": "tree-three-quarter",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1,
+        "gpuMs": 6.746112,
+        "frame": 108,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 1,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-tree-three-quarter.png"
+    },
+    {
+      "name": "tree-back",
+      "camera": "back",
+      "baseline": "tree-back",
+      "comparedTo": "tree-back",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.06141466370305459,
+          2.901749341430719,
+          -9.163916742356276
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -1.8391061420838822e-18,
+          0.999551110615605,
+          0.02995959390763931,
+          6.135866168703933e-17
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.6000000238418579,
+        "gpuMs": 5.774336,
+        "frame": 138,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 1,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-tree-back.png"
+    },
+    {
+      "name": "needle-macro",
+      "camera": "macro",
+      "baseline": "needle-macro",
+      "comparedTo": "needle-macro",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1.6999999284744263,
+        "gpuMs": 6.089728,
+        "frame": 168,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 4,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-needle-macro.png"
+    },
+    {
+      "name": "bark-detail",
+      "camera": "trunk",
+      "baseline": "trunk-detail",
+      "comparedTo": "trunk-detail",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          0.40617763198894,
+          0.3700306262049896,
+          1.400612524099793
+        ],
+        "target": [
+          0,
+          0.3,
+          0
+        ],
+        "quaternion": [
+          -0.0237514836645853,
+          0.14062021085848186,
+          0.003374449399544527,
+          0.9897729216406645
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.5,
+        "gpuMs": 12.505088,
+        "frame": 198,
+        "calls": 15,
+        "triangles": 3277530,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 134926,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 6,
+        "closeBatches": 6,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 6,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-bark-detail.png"
+    },
+    {
+      "name": "snow-detail",
+      "camera": "snow",
+      "baseline": "snow-detail",
+      "comparedTo": "snow-detail",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          1.0866066070892524,
+          2.416480001873217,
+          0.8101064814976111
+        ],
+        "target": [
+          0.7186009721985263,
+          2.1516156634838457,
+          0.6351358127035698
+        ],
+        "quaternion": [
+          -0.24027462907023062,
+          0.5121104631811444,
+          0.1518100605192049,
+          0.8105335783610154
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.40000009536743164,
+        "gpuMs": 2.089984,
+        "frame": 228,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 8,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-snow-detail.png"
+    },
+    {
+      "name": "foliage-transmission-on",
+      "camera": "macro",
+      "settings": {
+        "lightingPreset": "Moonlit Forest"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.6000000238418579,
+        "gpuMs": 1.135616,
+        "frame": 258,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Moonlit Forest",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 11,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-foliage-transmission-on.png"
+    },
+    {
+      "name": "foliage-transmission-off",
+      "camera": "macro",
+      "settings": {
+        "lightingPreset": "Moonlit Forest",
+        "foliageTransmission": false
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.8999999761581421,
+        "gpuMs": 3.825664,
+        "frame": 288,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Moonlit Forest",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 13,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-foliage-transmission-off.png"
+    },
+    {
+      "name": "warm-transmission-on",
+      "camera": "macro",
+      "settings": {
+        "lightingPreset": "Golden Christmas"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.5,
+        "gpuMs": 2.234368,
+        "frame": 318,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Golden Christmas",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 16,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-warm-transmission-on.png"
+    },
+    {
+      "name": "warm-transmission-off",
+      "camera": "macro",
+      "settings": {
+        "lightingPreset": "Golden Christmas",
+        "foliageTransmission": false
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.2999999523162842,
+        "gpuMs": 3.388416,
+        "frame": 348,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Golden Christmas",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 18,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-warm-transmission-off.png"
+    },
+    {
+      "name": "ao-on",
+      "camera": "branch",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -1.380793929278465,
+          2.1710534154513423,
+          1.5630363174949937
+        ],
+        "target": [
+          -0.29196844968574137,
+          1.7839044296096356,
+          0.790589078033674
+        ],
+        "quaternion": [
+          -0.12496709852709512,
+          -0.4544496727416896,
+          -0.06456512136094282,
+          0.8795965349717662
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.2999999523162842,
+        "gpuMs": 6.792192,
+        "frame": 378,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 21,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-ao-on.png"
+    },
+    {
+      "name": "ao-off",
+      "camera": "branch",
+      "settings": {
+        "ambientOcclusion": false
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -1.380793929278465,
+          2.1710534154513423,
+          1.5630363174949937
+        ],
+        "target": [
+          -0.29196844968574137,
+          1.7839044296096356,
+          0.790589078033674
+        ],
+        "quaternion": [
+          -0.12496709852709512,
+          -0.4544496727416896,
+          -0.06456512136094282,
+          0.8795965349717662
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1.4000000953674316,
+        "gpuMs": 8.016896,
+        "frame": 403,
+        "calls": 17,
+        "triangles": 4407408,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": false,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 0,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 23,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-ao-off.png"
+    },
+    {
+      "name": "ao-only",
+      "camera": "branch",
+      "settings": {
+        "renderView": "ao"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -1.380793929278465,
+          2.1710534154513423,
+          1.5630363174949937
+        ],
+        "target": [
+          -0.29196844968574137,
+          1.7839044296096356,
+          0.790589078033674
+        ],
+        "quaternion": [
+          -0.12496709852709512,
+          -0.4544496727416896,
+          -0.06456512136094282,
+          0.8795965349717662
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.6999999284744263,
+        "gpuMs": 6.321152,
+        "frame": 418,
+        "calls": 15,
+        "triangles": 4407404,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": false,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 25,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-ao-only.png"
+    },
+    {
+      "name": "depth",
+      "settings": {
+        "renderView": "depth"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.30000007152557373,
+        "gpuMs": 7.49056,
+        "frame": 428,
+        "calls": 17,
+        "triangles": 1274978,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": false,
+        "ao": false,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 0,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 26,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-depth.png"
+    },
+    {
+      "name": "shadow",
+      "settings": {
+        "renderView": "shadow"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.7000000476837158,
+        "gpuMs": 7.708672,
+        "frame": 438,
+        "calls": 17,
+        "triangles": 1274978,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": false,
+        "ao": false,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 0,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 26,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-shadow.png"
+    },
+    {
+      "name": "dof-on",
+      "camera": "macro",
+      "settings": {
+        "depthOfField": true,
+        "aperture": 0.47,
+        "maxBlur": 18
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.3999999761581421,
+        "gpuMs": 2.195456,
+        "frame": 468,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": true,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 29,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-dof-on.png"
+    },
+    {
+      "name": "dof-off",
+      "camera": "macro",
+      "settings": {
+        "aperture": 0.47,
+        "maxBlur": 18
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          -0.265848347053997,
+          2.1714509866413527,
+          1.512922647098315
+        ],
+        "target": [
+          -0.31271008395295763,
+          2.012552138624225,
+          1.185217026588623
+        ],
+        "quaternion": [
+          -0.22133808880464817,
+          0.06918959672481766,
+          0.0157455298471918,
+          0.9726121161281068
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.7999999523162842,
+        "gpuMs": 2.911232,
+        "frame": 498,
+        "calls": 18,
+        "triangles": 4407410,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 31,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-dof-off.png"
+    },
+    {
+      "name": "lighting-winter-night",
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.8999999761581421,
+        "gpuMs": 9.709568,
+        "frame": 528,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 32,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-lighting-winter-night.png"
+    },
+    {
+      "name": "lighting-golden-christmas",
+      "settings": {
+        "lightingPreset": "Golden Christmas"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.40000009536743164,
+        "gpuMs": 11.311104,
+        "frame": 558,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Golden Christmas",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 33,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-lighting-golden-christmas.png"
+    },
+    {
+      "name": "lighting-moonlit-forest",
+      "settings": {
+        "lightingPreset": "Moonlit Forest"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.2999999523162842,
+        "gpuMs": 4.96128,
+        "frame": 588,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 2073.899999976158,
+        "assemblyMs": 59.10000002384186,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 0.3671999999999999,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Moonlit Forest",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 34,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-lighting-moonlit-forest.png"
+    },
+    {
+      "name": "low",
+      "settings": {
+        "quality": "Low"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.8999999761581421,
+        "gpuMs": 7.512064,
+        "frame": 594,
+        "calls": 16,
+        "triangles": 509148,
+        "points": 0,
+        "lines": 0,
+        "geometries": 5,
+        "textures": 5,
+        "width": 960,
+        "height": 540,
+        "dpr": 0.75
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-d3503300",
+        "height": 4.5,
+        "width": 2.9449414783701044,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 56000,
+        "renderedNeedles": 51514,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 421.2999999523163,
+        "assemblyMs": 5.399999976158142,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Low"
+      },
+      "effects": {
+        "hdr": false,
+        "bloom": false,
+        "ao": false,
+        "dof": false,
+        "samples": 1,
+        "aoSamples": 0,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": false,
+        "shadowDirty": true,
+        "shadowUpdates": 34,
+        "shadowSize": 0
+      },
+      "drawingBuffer": [
+        960,
+        540
+      ],
+      "file": "docs/screenshots/m3-low.png"
+    },
+    {
+      "name": "medium",
+      "settings": {
+        "quality": "Medium"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 0.2999999523162842,
+        "gpuMs": 5.31456,
+        "frame": 630,
+        "calls": 21,
+        "triangles": 799150,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-9a8c4205",
+        "height": 4.5,
+        "width": 2.9481080362197023,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 110000,
+        "renderedNeedles": 97895,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 607.3999999761581,
+        "assemblyMs": 0.7999999523162842,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Medium"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 2,
+        "aoSamples": 6,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 36,
+        "shadowSize": 1024
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-medium.png"
+    },
+    {
+      "name": "high",
+      "settings": {
+        "quality": "High"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 5.399999976158142,
+        "gpuMs": 14.860288,
+        "frame": 666,
+        "calls": 21,
+        "triangles": 1274986,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 711,
+        "assemblyMs": 16.5,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 38,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-high.png"
+    },
+    {
+      "name": "ultra",
+      "settings": {
+        "quality": "Ultra"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "pose": {
+        "position": [
+          5.545463036091546,
+          2.890014514892461,
+          8.114606867158455
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440668,
+          0.2989610415190248,
+          0.00822631682486977,
+          0.9538688164244301
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1.899999976158142,
+        "gpuMs": 34.998272,
+        "frame": 702,
+        "calls": 21,
+        "triangles": 1820634,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 260994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 856,
+        "assemblyMs": 8.799999952316284,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Ultra"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 8,
+        "aoSamples": 12,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 40,
+        "shadowSize": 4096
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "file": "docs/screenshots/m3-ultra.png"
+    },
+    {
+      "name": "mobile",
+      "mobile": true,
+      "settings": {
+        "quality": "Medium"
+      },
+      "cssViewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pose": {
+        "position": [
+          8.772624911869965,
+          3.201407327467571,
+          12.757190618278287
+        ],
+        "target": [
+          -0.06141466370305572,
+          2.349,
+          0.0485722814890277
+        ],
+        "quaternion": [
+          -0.026246988749440658,
+          0.2989610415190247,
+          0.008226316824869767,
+          0.9538688164244303
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1,
+        "gpuMs": 102.67648,
+        "frame": 84,
+        "calls": 21,
+        "triangles": 799150,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 12,
+        "width": 585,
+        "height": 1266,
+        "dpr": 1.5
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-9a8c4205",
+        "height": 4.5,
+        "width": 2.9481080362197023,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 110000,
+        "renderedNeedles": 97895,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 449.10000002384186,
+        "assemblyMs": 0.6999999284744263,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Medium"
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 2,
+        "aoSamples": 6,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 1024
+      },
+      "drawingBuffer": [
+        585,
+        1266
+      ],
+      "file": "docs/screenshots/m3-mobile.png"
+    },
+    {
+      "name": "material-review",
+      "lab": true,
+      "settings": {
+        "lightingPreset": "Neutral Material Review"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "pose": {
+        "position": [
+          0,
+          4.219653048420378,
+          8.905165776313682
+        ],
+        "target": [
+          0,
+          1.37,
+          0
+        ],
+        "quaternion": [
+          -0.15423335048016656,
+          0,
+          0,
+          0.9880344496016634
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1.600000023841858,
+        "gpuMs": 715.380736,
+        "frame": 138,
+        "calls": 44,
+        "triangles": 71306,
+        "points": 170,
+        "lines": 0,
+        "geometries": 13,
+        "textures": 13,
+        "width": 1280,
+        "height": 657,
+        "dpr": 1.0000000149011612
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Neutral Material Review",
+        "environment": "Room PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        657
+      ],
+      "file": "docs/screenshots/m3-material-review.png"
+    },
+    {
+      "name": "bloom-on",
+      "lab": true,
+      "settings": {
+        "lightingPreset": "Golden Christmas"
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "pose": {
+        "position": [
+          0,
+          4.219653048420378,
+          8.905165776313682
+        ],
+        "target": [
+          0,
+          1.37,
+          0
+        ],
+        "quaternion": [
+          -0.15423335048016656,
+          0,
+          0,
+          0.9880344496016634
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1.3000000715255737,
+        "gpuMs": 63.282176,
+        "frame": 84,
+        "calls": 44,
+        "triangles": 71306,
+        "points": 170,
+        "lines": 0,
+        "geometries": 13,
+        "textures": 12,
+        "width": 1280,
+        "height": 657,
+        "dpr": 1.0000000149011612
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Golden Christmas",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        657
+      ],
+      "file": "docs/screenshots/m3-bloom-on.png"
+    },
+    {
+      "name": "bloom-off",
+      "lab": true,
+      "settings": {
+        "lightingPreset": "Golden Christmas",
+        "bloom": false
+      },
+      "cssViewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "pose": {
+        "position": [
+          0,
+          4.219653048420378,
+          8.905165776313682
+        ],
+        "target": [
+          0,
+          1.37,
+          0
+        ],
+        "quaternion": [
+          -0.15423335048016656,
+          0,
+          0,
+          0.9880344496016634
+        ]
+      },
+      "stats": {
+        "fps": null,
+        "frameMs": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "cpuMs": 1.2000000476837158,
+        "gpuMs": 73.245696,
+        "frame": 72,
+        "calls": 41,
+        "triangles": 71300,
+        "points": 170,
+        "lines": 0,
+        "geometries": 13,
+        "textures": 12,
+        "width": 1280,
+        "height": 657,
+        "dpr": 1.0000000149011612
+      },
+      "effects": {
+        "hdr": true,
+        "bloom": false,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Golden Christmas",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 2048
+      },
+      "drawingBuffer": [
+        1280,
+        657
+      ],
+      "file": "docs/screenshots/m3-bloom-off.png"
+    }
+  ],
+  "comparison": "docs/screenshots/m3-m2-comparison.png"
+}
