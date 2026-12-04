@@ -22,6 +22,7 @@ type Build = Pick<TreeBuildRequest, 'config' | 'force'>;
 
 export class ChristmasTreeScene implements SceneModule {
   readonly id = 'tree';
+  readonly continuous = false;
   readonly scene = new Scene();
   private readonly owner = new ResourceManager();
   private readonly lighting: Lighting;
@@ -114,6 +115,7 @@ export class ChristmasTreeScene implements SceneModule {
       if (!this.worker) {
         this.worker = new Worker(new URL('./tree.worker.ts', import.meta.url), { type: 'module' });
         this.worker.onmessage = ({ data }: MessageEvent<TreeBuildResult>) => {
+          if (this.disposed) return;
           this.building = undefined;
           if (this.queued) {
             this.startBuild();
@@ -131,6 +133,7 @@ export class ChristmasTreeScene implements SceneModule {
           } catch (error) { this.failBuild(error); }
         };
         this.worker.onerror = (event) => {
+          if (this.disposed) return;
           this.worker?.terminate();
           this.worker = undefined;
           this.failBuild(new Error(event.message || 'Tree generation worker stopped'));
@@ -200,6 +203,8 @@ export class ChristmasTreeScene implements SceneModule {
     this.lighting.rebuildEnvironment();
     this.lighting.key.shadow.needsUpdate = true;
   }
+
+  releaseGraphics() { this.lighting.releaseGraphics(); }
 
   dispose() {
     if (this.disposed) return;

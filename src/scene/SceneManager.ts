@@ -1,4 +1,4 @@
-import type { Box3, PerspectiveCamera, Scene } from 'three';
+import { InstancedMesh, Line, Material, Mesh, Points, Texture, type Box3, type PerspectiveCamera, type Scene } from 'three';
 import type { CameraProfile } from '../camera/CameraManager';
 import type { Renderer } from '../renderer/Renderer';
 import type { Settings } from '../settings/SettingsManager';
@@ -11,10 +11,12 @@ export interface SceneModule {
   readonly bounds?: Box3;
   readonly cameraProfile?: CameraProfile;
   readonly ready?: boolean;
+  readonly continuous?: boolean;
   initialize(settings?: Readonly<Settings>): void;
   configure?(settings: Readonly<Settings>): void;
   diagnostics?(): DiagnosticRow[];
   update(delta: number, elapsed: number, camera?: PerspectiveCamera): void;
+  releaseGraphics?(): void;
   restore(): void;
   dispose(): void;
 }
@@ -62,6 +64,28 @@ export class SceneManager {
 
   update(delta: number, elapsed: number, camera: PerspectiveCamera) { this.active?.update(delta, elapsed, camera); }
   restore() { this.active?.restore(); }
+
+  releaseGraphics() {
+    const current = this.active;
+    if (!current) return;
+    // Release old renderer registrations while the old context is lost. The CPU-side
+    // attributes and textures stay with the scene for Three's lazy upload on restore.
+    const resources = new Set<{ dispose(): void }>();
+    current.scene.traverse((object) => {
+      if (!(object instanceof Mesh || object instanceof Line || object instanceof Points)) return;
+      if (object instanceof InstancedMesh) resources.add(object);
+      resources.add(object.geometry);
+      for (const material of [object.material].flat()) {
+        if (!(material instanceof Material)) continue;
+        if (!resources.has(material)) {
+          for (const value of Object.values(material)) if (value instanceof Texture) resources.add(value);
+        }
+        resources.add(material);
+      }
+    });
+    for (const resource of resources) resource.dispose();
+    current.releaseGraphics?.();
+  }
 
   dispose() {
     const scene = this.active;

@@ -15,6 +15,10 @@ export class Renderer {
     if (!gl) throw new Error('WebGL 2 is unavailable');
     this.gl = gl;
     this.capabilities = detectCapabilities(gl);
+    // A remount may reuse a context whose previous renderer uploaded a flipped canvas texture.
+    // Three initializes its empty 3D textures before setting unpack flags for its own uploads.
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     this.three = new WebGLRenderer({ canvas, context: gl });
     this.three.outputColorSpace = SRGBColorSpace;
     this.three.toneMapping = ACESFilmicToneMapping;

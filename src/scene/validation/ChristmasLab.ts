@@ -143,6 +143,7 @@ export class ChristmasLab implements SceneModule {
     this.lighting.configure(preset, settings.keyIntensity, settings.shadows);
   }
 
+  releaseGraphics() { this.lighting.releaseGraphics(); }
   restore() { this.lighting.rebuildEnvironment(); }
 
   dispose() {

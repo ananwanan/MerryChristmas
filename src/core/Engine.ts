@@ -23,6 +23,7 @@ export class Engine {
   private height = 0;
   private dpr = 0;
   private captureTime?: number;
+  private needsDraw = true;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -31,17 +32,21 @@ export class Engine {
     private readonly report: () => void,
     factories: SceneFactories,
     initialScene: string,
+    private readonly renderContinuously = false,
   ) {
     const owner = this.owner;
     try {
       this.renderer = owner.own(new Renderer(canvas));
       this.camera = owner.own(new CameraManager(canvas));
+      const moved = () => { this.needsDraw = true; };
+      this.camera.controls.addEventListener('change', moved);
+      owner.defer(() => this.camera.controls.removeEventListener('change', moved));
       this.scenes = owner.own(new SceneManager());
       this.pipeline = owner.own(new RenderPipeline(this.renderer));
       this.statistics = owner.own(new RenderStatistics(this.renderer));
       this.loop = owner.own(new FrameLoop((time) => {
         if (window.devicePixelRatio !== this.dpr) this.resize();
-        this.draw(time.deltaTime, time.elapsedTime);
+        this.draw(time.deltaTime, time.elapsedTime, this.loop.time.paused);
       }));
       const events: SceneEvents = {
         changed: (scene, refitCamera) => {
@@ -64,6 +69,9 @@ export class Engine {
         canvas.removeEventListener('webglcontextrestored', this.onRestored);
       });
       const observer = new ResizeObserver(() => this.resize());
+      const windowResized = () => this.resize();
+      window.addEventListener('resize', windowResized);
+      owner.defer(() => window.removeEventListener('resize', windowResized));
       owner.defer(() => observer.disconnect());
       observer.observe(canvas);
     } catch (error) {
@@ -119,6 +127,7 @@ export class Engine {
 
   refreshSceneCamera(preservePose: boolean) {
     this.camera.setProfile(this.scenes.current?.cameraProfile, preservePose);
+    this.needsDraw = true;
     if (this.loop.time.paused) this.drawCurrent();
   }
 
@@ -150,23 +159,26 @@ export class Engine {
     this.width = width;
     this.height = height;
     this.dpr = window.devicePixelRatio;
+    this.needsDraw = true;
     if (!redraw) return;
     this.pipeline.resize(preset);
     if (this.loop.time.paused) this.drawCurrent();
   }
 
-  private drawCurrent() { this.draw(0, this.captureTime ?? this.loop.time.elapsedTime); }
+  private drawCurrent() { this.draw(0, this.captureTime ?? this.loop.time.elapsedTime, true); }
 
-  private draw(delta: number, elapsed: number) {
-    if (this.contextLost || this.disposed || !this.width || !this.height) return;
+  private draw(delta: number, elapsed: number, force: boolean) {
+    const current = this.scenes.current;
+    if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false) return;
     const now = performance.now();
+    this.camera.update(delta);
+    if (!force && !this.renderContinuously && !this.settings.debug && current?.continuous === false && !this.needsDraw) return;
+    this.needsDraw = false;
     this.statistics.begin(now);
     try {
-      this.camera.update(delta);
       this.scenes.update(delta, elapsed, this.camera.camera);
-      const scene = this.scenes.current?.scene;
-      if (scene) this.pipeline.render(scene, this.camera.camera, delta);
-      if (!this.canvas.dataset.rendered && this.scenes.current?.ready !== false) this.canvas.dataset.rendered = 'true';
+      if (current) this.pipeline.render(current.scene, this.camera.camera, delta);
+      if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';
     } finally { this.statistics.end(now); }
     this.report();
   }
@@ -176,6 +188,9 @@ export class Engine {
     this.contextLost = true;
     this.pause('context');
     delete this.canvas.dataset.rendered;
+    this.statistics.contextLost();
+    this.pipeline.dispose();
+    this.scenes.releaseGraphics();
     this.status('Graphics connection lost. Waiting for WebGL 2 to recover.');
   };
 
@@ -184,7 +199,6 @@ export class Engine {
       // The Three renderer's listener runs first and recreates its internal GL state.
       this.renderer.restore();
       this.statistics.restore();
-      this.pipeline.dispose();
       this.scenes.restore();
       this.contextLost = false;
       this.camera.setProfile(this.scenes.current?.cameraProfile, true);

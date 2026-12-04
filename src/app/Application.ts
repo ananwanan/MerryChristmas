@@ -44,6 +44,8 @@ export class Application {
     const requested = this.params.get('scene');
     this.sceneId = requested === 'lab' || (this.captureMode && requested !== 'tree') ? 'lab' : 'tree';
     this.settings = new SettingsManager(!this.captureMode);
+    const captureQuality = this.params.get('quality');
+    if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
     this.form = root.querySelector('form')!;
     this.panel = root.querySelector('#lab-panel')!;
     this.message = root.querySelector('#render-status')!;
@@ -119,7 +121,7 @@ export class Application {
     try {
       const engine = new Engine(canvas, this.settings.current, (message, failed) => {
         this.showStatus(message, failed);
-      }, () => this.refreshDebug(), scenes, this.sceneId);
+      }, () => this.refreshDebug(), scenes, this.sceneId, this.captureMode);
       this.engine = engine;
       this.updateSceneUI();
       if (this.sceneId === 'tree') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});

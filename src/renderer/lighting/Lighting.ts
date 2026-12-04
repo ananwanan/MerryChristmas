@@ -57,11 +57,17 @@ export class Lighting {
     } finally { generator.dispose(); }
   }
 
-  dispose() {
+  releaseGraphics() {
     this.scene.environment = null;
     this.environment?.dispose();
     this.environment = undefined;
-    this.key.shadow.dispose();
+    const { shadow } = this.key;
+    shadow.dispose();
+    shadow.map = shadow.mapPass = null;
+  }
+
+  dispose() {
+    this.releaseGraphics();
     this.group.removeFromParent();
   }
 }
