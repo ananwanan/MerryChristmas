@@ -6,8 +6,8 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 |---|---|---|
 | M0 | Foundation and technology selection | Local Acceptance Passed, merged to dev |
 | M1 | Core renderer | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
-| M2 | High-quality procedural Christmas tree | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, M2 CI Not Run |
-| M3 | Materials, lighting and post-processing | Pending |
+| M2 | High-quality procedural Christmas tree | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
+| M3 | Materials, lighting and post-processing | In Progress |
 | M4 | GPU particle systems | Pending |
 | M5 | Winter environment | Pending |
 | M6 | Christmas decorations | Pending |
@@ -43,4 +43,4 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - **Implementation Complete** covers scene registration, seeded branch generation, instanced needle LOD, bark and localized snow, attachment and crown queries, camera presets and worker-managed geometry.
 - **Local Acceptance Passed** covers the production build and the 21-test Playwright suite, including the 13 M0/M1 tests. Fixed captures cover the four tiers, portrait framing, two debug overlays and all eight camera presets.
 - **Hardware Verified** covers the RTX 4060 Ti with ten 30-second Edge scenarios, including actual 1080p and 1440p High, macro, shadows, orbit and the region/whole-tree comparison. Repeated quality and seed changes returned to stable resource counts. Physical mobile hardware, 4K and long-duration soak are **Not Run**.
-- **CI Not Run** for M2. The existing workflow and SHA-256-compatible checkout pin are unchanged.
+- **CI Passed** on [PR #3](https://github.com/ananwanan/MerryChristmas/pull/3) and on the [post-merge dev run](https://github.com/ananwanan/MerryChristmas/actions/runs/47385426356) for `301e260`. The existing workflow and SHA-256-compatible checkout pin are unchanged.
