@@ -31,7 +31,10 @@ export class Renderer {
 
   resize(width: number, height: number, preset: QualityPreset) {
     const gl = this.gl;
-    const [maxWidth, maxHeight] = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;
+    // The context can be lost between a layout notification and the loss event.
+    const viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array | null;
+    if (!viewport) return;
+    const [maxWidth, maxHeight] = viewport;
     const { maxTextureSize, maxRenderbufferSize } = this.capabilities;
     const limit = Math.min(maxTextureSize, maxRenderbufferSize);
     this.pixelRatio = Math.min(

@@ -86,7 +86,7 @@ export class Engine {
   step() { if (!this.contextLost) this.loop.step(); }
 
   configure(settings: Readonly<Settings>) {
-    if (this.contextLost || this.disposed) {
+    if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) {
       this.settings = settings;
       return;
     }
@@ -111,7 +111,7 @@ export class Engine {
   }
 
   switchScene(id: string, preserveCamera = false) {
-    if (this.contextLost || this.disposed) return;
+    if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) return;
     // Submit the old scene before initialization starts compiling and releasing scene-local programs.
     if (this.scenes.current) this.renderer.gl.flush();
     this.scenes.load(id, this.settings);
@@ -152,7 +152,7 @@ export class Engine {
   }
 
   private resize(redraw = true) {
-    if (this.disposed || this.contextLost) return;
+    if (this.disposed || this.contextLost || this.renderer.gl.isContextLost()) return;
     const { clientWidth: width, clientHeight: height } = this.canvas;
     if (!width || !height) return;
     const preset = qualityPresets[this.settings.quality];
@@ -171,7 +171,7 @@ export class Engine {
 
   private draw(delta: number, elapsed: number, force: boolean) {
     const current = this.scenes.current;
-    if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false) return;
+    if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false || this.renderer.gl.isContextLost()) return;
     const now = performance.now();
     this.camera.update(delta);
     const focusing = this.pipeline.updateFocus(this.camera.focusDistance, delta);

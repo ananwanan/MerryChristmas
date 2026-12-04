@@ -7,7 +7,7 @@ test.setTimeout(90_000);
 
 async function open(page: Page, scene = 'lab', quality = 'High') {
   const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.stack ?? error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || /shader error|GL_INVALID|WebGL:\s*INVALID/i.test(message.text())) errors.push(message.text());
   });
@@ -152,6 +152,7 @@ test('active depth effects survive DPR, scene replacement and real context loss 
     if (!extension) throw new Error('WEBGL_lose_context required');
     engine.renderer.canvas.addEventListener('webglcontextlost', () => setTimeout(() => extension.restoreContext(), 500), { once: true });
     extension.loseContext();
+    window.dispatchEvent(new Event('resize'));
     return { initial, finish };
   });
   expect(result.finish).toEqual(result.initial);
