@@ -24,6 +24,7 @@ export class DebugPanel {
       ['Pipeline', settings.quality + ' · ' + (engine.pipeline.hdr ? 'HDR' : 'Direct') +
         (engine.pipeline.bloomEnabled ? ' · Bloom' : '')],
       ['WebGL renderer', capabilities.gpu],
+      ...(engine.scenes.current?.diagnostics?.() ?? []),
     ];
     this.output.replaceChildren(...rows.flatMap(([name, value]) => {
       const label = document.createElement('dt');

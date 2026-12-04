@@ -24,12 +24,12 @@ export interface CameraProfile {
   readonly far: number;
 }
 
-const labCamera: CameraProfile = {
+const fallbackCamera: CameraProfile = {
   defaultPreset: 'default',
   presets: {
     default: {
-      target: new Vector3(0, 1.37, 0), direction: new Vector3(0, 3.2, 10).normalize(),
-      distance: (aspect) => Math.max(9.35, 8.8 / Math.max(0.4, aspect)),
+      target: new Vector3(), direction: new Vector3(0, 0.3, 1).normalize(),
+      distance: () => 10,
     },
   },
   minDistance: 4.5, maxDistance: 24, minPolarAngle: 0.35,
@@ -39,8 +39,8 @@ const labCamera: CameraProfile = {
 export class CameraManager {
   readonly camera = new PerspectiveCamera(35, 1, 0.1, 60);
   readonly controls: OrbitControls;
-  private profile = labCamera;
-  private preset = labCamera.defaultPreset;
+  private profile = fallbackCamera;
+  private preset = fallbackCamera.defaultPreset;
   private fittedDistance = 0;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -52,7 +52,7 @@ export class CameraManager {
 
   get presetName() { return this.preset; }
 
-  setProfile(profile = labCamera, preservePose = false) {
+  setProfile(profile = fallbackCamera, preservePose = false) {
     this.profile = profile;
     Object.assign(this.controls, {
       minDistance: profile.minDistance, maxDistance: profile.maxDistance,

@@ -1,9 +1,10 @@
+import type { Scene } from 'three';
 import { CameraManager } from '../camera/CameraManager';
 import { Renderer } from '../renderer/Renderer';
 import { RenderPipeline } from '../renderer/RenderPipeline';
 import { RenderStatistics } from '../renderer/RenderStatistics';
 import { ResourceManager } from '../resources/ResourceManager';
-import { SceneManager, type SceneFactories } from '../scene/SceneManager';
+import { SceneManager, type SceneEvents, type SceneFactories } from '../scene/SceneManager';
 import { qualityPresets } from '../settings/QualityPreset';
 import type { Settings } from '../settings/SettingsManager';
 import { FrameLoop } from './FrameLoop';
@@ -42,7 +43,19 @@ export class Engine {
         if (window.devicePixelRatio !== this.dpr) this.resize();
         this.draw(time.deltaTime, time.elapsedTime);
       }));
-      for (const [id, create] of Object.entries(factories)) this.scenes.register(id, () => create(this.renderer));
+      const events: SceneEvents = {
+        changed: (scene, refitCamera) => {
+          if (this.scenes.current !== scene || this.disposed || this.contextLost) return;
+          this.refreshSceneCamera(!refitCamera);
+          this.status('');
+        },
+        failed: (scene, error) => {
+          if (this.scenes.current !== scene || this.disposed || this.contextLost) return;
+          this.status('The scene could not finish building. Restart the renderer to try again.', true);
+          console.warn('Scene generation failed', error);
+        },
+      };
+      for (const [id, create] of Object.entries(factories)) this.scenes.register(id, () => create(this.renderer, events));
       this.switchScene(initialScene);
       canvas.addEventListener('webglcontextlost', this.onLost);
       canvas.addEventListener('webglcontextrestored', this.onRestored);
@@ -72,14 +85,12 @@ export class Engine {
     }
     const active = this.scenes.current;
     if (!active) return;
-    const previousProfile = active.cameraProfile;
     active.configure?.(settings);
     this.settings = settings;
-    if (active.cameraProfile !== previousProfile) this.camera.setProfile(active.cameraProfile);
     this.configurePipeline(active.scene);
   }
 
-  private configurePipeline(scene: NonNullable<SceneManager['current']>['scene']) {
+  private configurePipeline(scene: Scene) {
     const settings = this.settings;
     const preset = qualityPresets[settings.quality];
     this.resize(false);
@@ -96,12 +107,18 @@ export class Engine {
     if (this.contextLost || this.disposed) return;
     this.scenes.load(id, this.settings);
     const current = this.scenes.current!;
+    if (current.ready === false) delete this.canvas.dataset.rendered;
     this.camera.setProfile(current.cameraProfile, preserveCamera);
     this.configurePipeline(current.scene);
   }
 
   setCameraPreset(name: string) {
     this.camera.selectPreset(name);
+    if (this.loop.time.paused) this.drawCurrent();
+  }
+
+  refreshSceneCamera(preservePose: boolean) {
+    this.camera.setProfile(this.scenes.current?.cameraProfile, preservePose);
     if (this.loop.time.paused) this.drawCurrent();
   }
 
@@ -149,7 +166,7 @@ export class Engine {
       this.scenes.update(delta, elapsed, this.camera.camera);
       const scene = this.scenes.current?.scene;
       if (scene) this.pipeline.render(scene, this.camera.camera, delta);
-      if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';
+      if (!this.canvas.dataset.rendered && this.scenes.current?.ready !== false) this.canvas.dataset.rendered = 'true';
     } finally { this.statistics.end(now); }
     this.report();
   }
@@ -170,6 +187,7 @@ export class Engine {
       this.pipeline.dispose();
       this.scenes.restore();
       this.contextLost = false;
+      this.camera.setProfile(this.scenes.current?.cameraProfile, true);
       this.configure(this.settings);
       this.status('');
       this.resume('context');

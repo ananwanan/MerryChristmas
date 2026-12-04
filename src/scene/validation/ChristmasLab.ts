@@ -4,6 +4,7 @@ import {
   type BufferGeometry as Geometry, type Material,
 } from 'three';
 import { Lighting } from '../../renderer/lighting/Lighting';
+import type { CameraProfile } from '../../camera/CameraManager';
 import { MaterialLibrary } from '../../renderer/materials/MaterialLibrary';
 import type { Renderer } from '../../renderer/Renderer';
 import { ResourceManager } from '../../resources/ResourceManager';
@@ -13,6 +14,17 @@ import { qualityPresets } from '../../settings/QualityPreset';
 import type { Settings } from '../../settings/SettingsManager';
 
 const night = '#0d1729';
+const cameraProfile: CameraProfile = {
+  defaultPreset: 'default',
+  presets: {
+    default: {
+      target: new Vector3(0, 1.37, 0), direction: new Vector3(0, 3.2, 10).normalize(),
+      distance: (aspect) => Math.max(9.35, 8.8 / Math.max(0.4, aspect)),
+    },
+  },
+  minDistance: 4.5, maxDistance: 24, minPolarAngle: 0.35,
+  maxPolarAngle: Math.PI / 2 - 0.04, near: 0.1, far: 60,
+};
 
 function randomGenerator() {
   let seed = 20261204;
@@ -25,6 +37,7 @@ function randomGenerator() {
 export class ChristmasLab implements SceneModule {
   readonly id = 'lab';
   readonly scene = new Scene();
+  readonly cameraProfile = cameraProfile;
   readonly bounds = new Box3(new Vector3(-2.59, -0.27, -2.59), new Vector3(2.59, 3.2, 2.59));
   private readonly lighting: Lighting;
   private readonly owner = new ResourceManager();

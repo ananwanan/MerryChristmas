@@ -106,3 +106,53 @@ dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   header { padding-bottom: 1.35rem; }
   .toolbar { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+main[data-scene="tree"] {
+  display: block;
+  background: #17283f;
+}
+main[data-scene="tree"] canvas {
+  height: 100%;
+  mask-image: none;
+}
+main[data-scene="tree"] header {
+  position: absolute;
+  inset: max(1.25rem, env(safe-area-inset-top)) auto auto 0;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+main[data-scene="tree"] h1 {
+  color: #eee6d5;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  text-shadow: 0 2px 20px #0c1525;
+}
+main[data-scene="tree"] .toolbar {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  padding: 0 .5rem;
+}
+details a {
+  display: inline-block;
+  margin-top: .85rem;
+  color: #e8c58b;
+}
+fieldset {
+  display: grid;
+  gap: .6rem;
+  margin: .8rem 0 0;
+  border: 1px solid #685844;
+  border-radius: .3rem;
+}
+fieldset input[type="number"] { width: 8rem; }
+@media (max-width: 600px) {
+  main[data-scene="tree"] header { inset-inline: 0; }
+  main[data-scene="tree"] select, main[data-scene="tree"] summary, main[data-scene="tree"] button { padding-inline: .47rem; }
+}

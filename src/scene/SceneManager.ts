@@ -10,6 +10,7 @@ export interface SceneModule {
   readonly scene: Scene;
   readonly bounds?: Box3;
   readonly cameraProfile?: CameraProfile;
+  readonly ready?: boolean;
   initialize(settings?: Readonly<Settings>): void;
   configure?(settings: Readonly<Settings>): void;
   diagnostics?(): DiagnosticRow[];
@@ -18,7 +19,12 @@ export interface SceneModule {
   dispose(): void;
 }
 
-export type SceneFactories = Readonly<Record<string, (renderer: Renderer) => SceneModule>>;
+export interface SceneEvents {
+  changed(scene: SceneModule, refitCamera: boolean): void;
+  failed(scene: SceneModule, error: unknown): void;
+}
+
+export type SceneFactories = Readonly<Record<string, (renderer: Renderer, events: SceneEvents) => SceneModule>>;
 
 export class SceneManager {
   private active?: SceneModule;
