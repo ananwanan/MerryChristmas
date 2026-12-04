@@ -13,6 +13,7 @@ export class DebugPanel {
     const info = engine.statistics.snapshot();
     const number = (value: number | null, suffix = '') => value === null ? 'N/A' : value.toFixed(1) + suffix;
     const { capabilities } = engine.renderer;
+    const effects = engine.pipeline.diagnostics;
     const rows = [
       ['Frame rate', number(info.fps, ' FPS')],
       ['Average / P95', number(info.frameMs, ' ms') + ' / ' + number(info.p95Ms, ' ms')],
@@ -22,7 +23,9 @@ export class DebugPanel {
       ['Geometry / textures', info.geometries + ' / ' + info.textures],
       ['Resolution / DPR', info.width + ' × ' + info.height + ' / ' + info.dpr.toFixed(2)],
       ['Pipeline', settings.quality + ' · ' + (engine.pipeline.hdr ? 'HDR' : 'Direct') +
-        (engine.pipeline.bloomEnabled ? ' · Bloom' : '')],
+        (effects.ao ? ' · AO' : '') + (effects.dof ? ' · DOF' : '') + (effects.bloom ? ' · Bloom' : '')],
+      ['Lighting / environment', settings.lightingPreset + ' / ' + (engine.scenes.current?.scene.environment?.name || 'Direct lights')],
+      ['Anti-aliasing / focus', effects.samples + ' samples / ' + (effects.dof ? effects.focusDistance.toFixed(2) + ' m' : 'off')],
       ['WebGL renderer', capabilities.gpu],
       ...(engine.scenes.current?.diagnostics?.() ?? []),
     ];

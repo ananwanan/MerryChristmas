@@ -3,7 +3,9 @@ import {
 } from 'three';
 import type { CameraProfile } from '../../camera/CameraManager';
 import { Lighting } from '../../renderer/lighting/Lighting';
+import { lightingPresets, type LightingPreset } from '../../renderer/lighting/LightingPreset';
 import { MaterialLibrary } from '../../renderer/materials/MaterialLibrary';
+import { snowMaterial } from '../../renderer/materials/SnowMaterial';
 import type { Renderer } from '../../renderer/Renderer';
 import { ResourceManager } from '../../resources/ResourceManager';
 import { qualityPresets } from '../../settings/QualityPreset';
@@ -17,7 +19,7 @@ import { createTreeMaterials } from './TreeMaterials';
 import type { TreeMeshData } from './TreeMeshData';
 import type { TreeBuildRequest, TreeBuildResult } from './tree.worker';
 
-const night = '#203448';
+const night = lightingPresets['Winter Night'].sky;
 type Build = Pick<TreeBuildRequest, 'config' | 'force'>;
 
 export class ChristmasTreeScene implements SceneModule {
@@ -25,7 +27,10 @@ export class ChristmasTreeScene implements SceneModule {
   readonly continuous = false;
   readonly scene = new Scene();
   private readonly owner = new ResourceManager();
-  private readonly lighting: Lighting;
+  readonly lighting: Lighting;
+  private readonly surfaces: MaterialLibrary;
+  private sky?: SphereGeometry;
+  private lightStyle?: LightingPreset;
   private tree?: ChristmasTree;
   private materials?: ReturnType<typeof createTreeMaterials>;
   private profile?: CameraProfile;
@@ -39,6 +44,7 @@ export class ChristmasTreeScene implements SceneModule {
 
   constructor(renderer: Renderer, private readonly events: SceneEvents) {
     this.lighting = this.owner.own(new Lighting(renderer, this.scene));
+    this.surfaces = new MaterialLibrary(this.owner, renderer.three.capabilities.getMaxAnisotropy());
   }
 
   get bounds() { return this.tree?.model.bounds; }
@@ -50,27 +56,8 @@ export class ChristmasTreeScene implements SceneModule {
   initialize() {
     this.scene.background = new Color(night);
     this.scene.fog = new FogExp2(night, 0.049);
-    const { lighting } = this;
-    lighting.ambient.color.set('#d0dfee');
-    lighting.ambient.groundColor.set('#87909b');
-    lighting.ambient.intensity = 1.37;
-    lighting.key.color.set('#edf3fe');
-    lighting.key.position.set(-4.7, 7.9, 4.35);
-    lighting.key.target.position.set(0, 1.9, 0);
-    lighting.key.shadow.normalBias = 0.004;
-    lighting.key.shadow.bias = -0.00019;
-    lighting.key.shadow.autoUpdate = false;
-    lighting.rim.position.set(1.1, 6.45, -3.8);
-    lighting.rim.target.position.set(-0.15, 2.1, 0);
-    lighting.rim.intensity = 64;
-    lighting.rim.color.set('#bdd7ff');
-    lighting.practical.position.set(3.9, 2.65, 2.7);
-    lighting.practical.intensity = 30;
-    lighting.practical.distance = 16;
-    lighting.practical.color.set('#ffca8e');
-    this.scene.environmentIntensity = 0.29;
-    lighting.rebuildEnvironment();
-    this.materials = createTreeMaterials(this.owner);
+    this.materials = createTreeMaterials(this.surfaces);
+    this.lighting.useFoliage(this.materials.foliage);
     this.makeGround();
     this.makeSky();
   }
@@ -80,9 +67,9 @@ export class ChristmasTreeScene implements SceneModule {
     if ((!this.tree && !this.building) || settings.quality !== upcoming.quality) {
       void this.regenerate({ quality: settings.quality });
     }
-    const hadShadow = this.lighting.key.castShadow;
-    this.lighting.configure(qualityPresets[settings.quality], settings.keyIntensity, settings.shadows);
-    if (!hadShadow || !this.lighting.key.shadow.map) this.lighting.key.shadow.needsUpdate = true;
+    this.lighting.configure(settings, qualityPresets[settings.quality]);
+    this.surfaces.setView(settings.renderView);
+    this.updateSky(settings.lightingPreset);
   }
 
   regenerate(patch: Partial<TreeConfig>, force = false) {
@@ -169,19 +156,20 @@ export class ChristmasTreeScene implements SceneModule {
       throw error;
     }
     previous?.dispose();
-    if (!sameShape) this.fitShadow();
-    this.lighting.key.shadow.needsUpdate = true;
+    if (refit) this.lighting.fit(next.model.bounds);
+    this.lighting.invalidateShadows();
     this.events.changed(this, refit);
   }
 
   setDebug(patch: Partial<TreeDebugOptions>) {
     this.debug = { ...this.debug, ...patch };
     this.tree?.configureDebug(this.debug);
-    this.lighting.key.shadow.needsUpdate = true;
+    this.lighting.invalidateShadows();
   }
 
   update(_delta: number, _elapsed: number, camera?: PerspectiveCamera) {
-    if (camera) this.tree?.update(camera);
+    if (camera && this.tree?.update(camera)) this.lighting.invalidateShadows();
+    this.lighting.updateShadowCount();
   }
 
   diagnostics(): DiagnosticRow[] {
@@ -200,8 +188,7 @@ export class ChristmasTreeScene implements SceneModule {
   }
 
   restore() {
-    this.lighting.rebuildEnvironment();
-    this.lighting.key.shadow.needsUpdate = true;
+    this.lighting.invalidateShadows();
   }
 
   releaseGraphics() { this.lighting.releaseGraphics(); }
@@ -219,23 +206,14 @@ export class ChristmasTreeScene implements SceneModule {
     this.owner.dispose();
   }
 
-  private fitShadow() {
-    const { config } = this;
-    const span = Math.max(config.height * 0.73, config.crownWidth * 1.15);
-    const light = this.lighting.key;
-    light.target.position.y = config.height * 0.45;
-    light.position.set(-config.height * 1.05, config.height * 1.76, config.height * 0.97);
-    Object.assign(light.shadow.camera, { left: -span, right: span, top: span, bottom: -span, far: config.height * 4.7 });
-    light.shadow.camera.updateProjectionMatrix();
-  }
-
   private makeGround() {
     const geometry = this.owner.own(new PlaneGeometry(96, 96, 148, 148));
     geometry.rotateX(-Math.PI / 2);
     const position = geometry.getAttribute('position');
+    const uv = geometry.getAttribute('uv');
     const colors: number[] = [];
-    const base = new Color('#6d89a6');
-    const pool = new Color('#9eb7cf');
+    const base = new Color('#7186a0');
+    const pool = new Color('#a1b4c7');
     const color = new Color();
     for (let i = 0; i < position.count; i++) {
       const x = position.getX(i), z = position.getZ(i);
@@ -244,6 +222,7 @@ export class ChristmasTreeScene implements SceneModule {
       const rolling = Math.cos(x * 0.46 - z * 0.20) * Math.sin(z * 0.49 + x * 0.27);
       const ground = -0.023 + (1 - Math.exp(-distance * 0.56)) * (noise * 0.028 + rolling * 0.09);
       position.setY(i, ground);
+      uv.setXY(i, x * 1.16, z * 1.16);
       const illumination = Math.exp(-(x * x * 0.62 + z * z * 0.32) * 0.14);
       const contact = 0.18 * Math.exp(-distance * distance * 1.8) + 0.17 * Math.exp(-distance * distance * 0.26);
       color.copy(base).lerp(pool, illumination).multiplyScalar(1 - contact + noise * 0.065);
@@ -251,27 +230,37 @@ export class ChristmasTreeScene implements SceneModule {
     }
     geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
     geometry.computeVertexNormals();
-    const material = new MaterialLibrary(this.owner).standard({ roughness: 0.93, vertexColors: true });
+    const material = snowMaterial(this.surfaces, 'ground');
     const ground = new Mesh(geometry, material);
     ground.receiveShadow = true;
     this.scene.add(ground);
   }
 
   private makeSky() {
-    const geometry = this.owner.own(new SphereGeometry(142, 32, 32));
-    const positions = geometry.getAttribute('position');
-    const colors: number[] = [];
-    const horizon = new Color(night);
-    const zenith = new Color('#0b1327');
+    const geometry = this.sky = this.owner.own(new SphereGeometry(142, 32, 32));
+    geometry.setAttribute('color', new Float32BufferAttribute(new Float32Array(geometry.getAttribute('position').count * 3), 3));
+    this.scene.add(new Mesh(geometry, this.surfaces.basic({
+      vertexColors: true, side: BackSide, fog: false, toneMapped: false, depthWrite: false,
+    })));
+    this.updateSky('Winter Night');
+  }
+
+  private updateSky(style: LightingPreset) {
+    if (!this.sky || this.lightStyle === style) return;
+    this.lightStyle = style;
+    const preset = lightingPresets[style];
+    const horizon = new Color(preset.sky);
+    const zenith = new Color(preset.zenith);
+    (this.scene.background as Color).copy(horizon);
+    this.scene.fog!.color.copy(horizon);
+    const positions = this.sky.getAttribute('position');
+    const colors = this.sky.getAttribute('color');
     const color = new Color();
     for (let i = 0; i < positions.count; i++) {
       const height = positions.getY(i) / 142;
       color.copy(horizon).lerp(zenith, MathUtils.smoothstep(height, -0.07, 0.63));
-      colors.push(color.r, color.g, color.b);
+      colors.setXYZ(i, color.r, color.g, color.b);
     }
-    geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
-    this.scene.add(new Mesh(geometry, new MaterialLibrary(this.owner).basic({
-      vertexColors: true, side: BackSide, fog: false, toneMapped: false,
-    })));
+    colors.needsUpdate = true;
   }
 }

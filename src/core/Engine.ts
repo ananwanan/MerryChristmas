@@ -1,4 +1,3 @@
-import type { Scene } from 'three';
 import { CameraManager } from '../camera/CameraManager';
 import { Renderer } from '../renderer/Renderer';
 import { RenderPipeline } from '../renderer/RenderPipeline';
@@ -95,14 +94,14 @@ export class Engine {
     if (!active) return;
     active.configure?.(settings);
     this.settings = settings;
-    this.configurePipeline(active.scene);
+    this.configurePipeline();
   }
 
-  private configurePipeline(scene: Scene) {
+  private configurePipeline() {
     const settings = this.settings;
     const preset = qualityPresets[settings.quality];
     this.resize(false);
-    this.pipeline.configure(settings, preset, scene, this.camera.camera);
+    this.pipeline.configure(settings, preset);
     if (this.loop.time.paused) this.drawCurrent();
   }
 
@@ -113,11 +112,14 @@ export class Engine {
 
   switchScene(id: string, preserveCamera = false) {
     if (this.contextLost || this.disposed) return;
+    // Submit the old scene before initialization starts compiling and releasing scene-local programs.
+    if (this.scenes.current) this.renderer.gl.flush();
     this.scenes.load(id, this.settings);
     const current = this.scenes.current!;
     if (current.ready === false) delete this.canvas.dataset.rendered;
     this.camera.setProfile(current.cameraProfile, preserveCamera);
-    this.configurePipeline(current.scene);
+    this.pipeline.resetFocus();
+    this.configurePipeline();
   }
 
   setCameraPreset(name: string) {
@@ -172,12 +174,13 @@ export class Engine {
     if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false) return;
     const now = performance.now();
     this.camera.update(delta);
-    if (!force && !this.renderContinuously && !this.settings.debug && current?.continuous === false && !this.needsDraw) return;
+    const focusing = this.pipeline.updateFocus(this.camera.focusDistance, delta);
+    if (!force && !this.renderContinuously && !this.settings.debug && current?.continuous === false && !this.needsDraw && !focusing) return;
     this.needsDraw = false;
     this.statistics.begin(now);
     try {
       this.scenes.update(delta, elapsed, this.camera.camera);
-      if (current) this.pipeline.render(current.scene, this.camera.camera, delta);
+      if (current) this.pipeline.render(current.scene, this.camera.camera, this.camera.focusScale, this.renderer.pixelRatio);
       if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';
     } finally { this.statistics.end(now); }
     this.report();
@@ -191,6 +194,7 @@ export class Engine {
     this.statistics.contextLost();
     this.pipeline.dispose();
     this.scenes.releaseGraphics();
+    this.renderer.releaseGraphics();
     this.status('Graphics connection lost. Waiting for WebGL 2 to recover.');
   };
 

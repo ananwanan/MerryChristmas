@@ -29,14 +29,38 @@
               <label>Quality <select name="quality">
                 <option>Low</option><option>Medium</option><option>High</option><option>Ultra</option>
               </select></label>
+              <label>Lighting <select name="lightingPreset"></select></label>
               <label>Exposure <input name="exposure" type="range" min="0.25" max="2" step="0.05"></label>
-              <label>Key light <input name="keyIntensity" type="range" min="0" max="6" step="0.1"></label>
-              <label>Shadows <input name="shadows" type="checkbox"></label>
-              <label>Post-processing <input name="postProcessing" type="checkbox"></label>
-              <label>Bloom <input name="bloom" type="checkbox"></label>
-              <label>Bloom threshold <input name="threshold" type="range" min="0.5" max="3" step="0.05"></label>
-              <label>Bloom strength <input name="strength" type="range" min="0" max="1" step="0.01"></label>
-              <label>Bloom radius <input name="radius" type="range" min="0" max="1" step="0.01"></label>
+              <label>Depth of field <input name="depthOfField" type="checkbox"></label>
+              <details class="advanced">
+                <summary>Advanced rendering</summary>
+                <div>
+                  <label>Key light <input name="keyIntensity" type="range" min="0" max="6" step="0.1"></label>
+                  <label>Environment intensity <input name="environmentIntensity" type="range" min="0" max="2" step="0.01"></label>
+                  <label>Shadows <input name="shadows" type="checkbox"></label>
+                  <label>Needle transmission <input name="foliageTransmission" type="checkbox"></label>
+                  <label>Post-processing <input name="postProcessing" type="checkbox"></label>
+                  <label>Ambient occlusion <input name="ambientOcclusion" type="checkbox"></label>
+                  <label>AO strength <input name="aoStrength" type="range" min="0" max="1" step="0.01"></label>
+                  <label>AO radius <input name="aoRadius" type="range" min="0.06" max="0.8" step="0.01"></label>
+                  <label>AO detail <select name="aoDetail"><option>Preset</option><option>Low</option><option>High</option></select></label>
+                  <label>Bloom <input name="bloom" type="checkbox"></label>
+                  <label>Bloom threshold <input name="threshold" type="range" min="0.5" max="3" step="0.05"></label>
+                  <label>Bloom strength <input name="strength" type="range" min="0" max="1" step="0.01"></label>
+                  <label>Bloom radius <input name="radius" type="range" min="0" max="1" step="0.01"></label>
+                  <label>Auto focus <input name="autoFocus" type="checkbox"></label>
+                  <label>Focus distance (m) <input name="focusDistance" type="number" min="0.08" max="100" step="0.01"></label>
+                  <label>Aperture <input name="aperture" type="range" min="0" max="1" step="0.01"></label>
+                  <label>Maximum blur (px) <input name="maxBlur" type="number" min="0" max="22" step="1"></label>
+                  <label>Color grading <input name="colorGrading" type="checkbox"></label>
+                  <label>HDR anti-aliasing <input name="antialiasing" type="checkbox"></label>
+                  <label>Render view <select name="renderView">
+                    <option value="beauty">Beauty</option><option value="base-color">Base color</option>
+                    <option value="world-normal">World normal</option><option value="roughness">Roughness</option>
+                    <option value="depth">Depth</option><option value="ao">AO only</option><option value="shadow">Shadow map influence</option>
+                  </select></label>
+                </div>
+              </details>
               <label>Show diagnostics <input name="debug" type="checkbox"></label>
               <button id="reset-settings" type="button">Restore defaults</button>
             </form>

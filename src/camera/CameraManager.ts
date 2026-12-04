@@ -10,6 +10,7 @@ export interface CameraState {
 export interface CameraPose {
   readonly target: Vector3;
   readonly direction: Vector3;
+  readonly focusScale?: number;
   distance(aspect: number): number;
 }
 
@@ -51,6 +52,8 @@ export class CameraManager {
   }
 
   get presetName() { return this.preset; }
+  get focusDistance() { return this.camera.position.distanceTo(this.controls.target); }
+  get focusScale() { return this.profile.presets[this.preset].focusScale ?? 0.35; }
 
   setProfile(profile = fallbackCamera, preservePose = false) {
     this.profile = profile;

@@ -89,6 +89,8 @@ form { display: grid; gap: .6rem; }
 form label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 input { accent-color: #dab273; }
 input[type="range"] { width: 6.5rem; }
+.advanced > div { display: grid; gap: .6rem; padding: .65rem .25rem .25rem; }
+.advanced input[type="number"] { width: 5.25rem; }
 #statistics { display: grid; grid-template-columns: auto 1fr; gap: .35rem .65rem; padding-top: .7rem; border-top: 1px solid #685844; }
 dt { color: #b6c5d8; }
 dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }

@@ -38,7 +38,7 @@ export function createTreeCamera(tree: ChristmasTree): CameraProfile {
   };
 
   function detail(focus: Vector3, offset: Vector3, distance: number): CameraPose {
-    return { target: focus, direction: offset.normalize(), distance: (aspect) => distance * Math.max(1, 0.59 / aspect) };
+    return { target: focus, direction: offset.normalize(), focusScale: 1, distance: (aspect) => distance * Math.max(1, 0.59 / aspect) };
   }
   const outerScore = (point: Vector3) => Math.hypot(point.x, point.z) /
     Math.max(0.1, model.crownRadius(point.y, Math.atan2(point.z, point.x))) + point.z * 0.14 -

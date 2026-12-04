@@ -1,17 +1,22 @@
 import {
-  Box3, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, FogExp2, Group, Vector3,
+  Box3, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, FogExp2, Group, InstancedMesh, Object3D, Vector3,
   Mesh, Points, PointsMaterial, RingGeometry, Scene, SphereGeometry, TorusGeometry,
   type BufferGeometry as Geometry, type Material,
 } from 'three';
 import { Lighting } from '../../renderer/lighting/Lighting';
+import { lightingPresets } from '../../renderer/lighting/LightingPreset';
 import type { CameraProfile } from '../../camera/CameraManager';
 import { MaterialLibrary } from '../../renderer/materials/MaterialLibrary';
+import { barkMaterial } from '../../renderer/materials/BarkMaterial';
+import { snowMaterial } from '../../renderer/materials/SnowMaterial';
+import { FoliageLighting, foliageMaterial } from '../../renderer/materials/FoliageMaterial';
 import type { Renderer } from '../../renderer/Renderer';
 import { ResourceManager } from '../../resources/ResourceManager';
 import { createStarGeometry } from '../foundation';
 import type { SceneModule } from '../SceneManager';
 import { qualityPresets } from '../../settings/QualityPreset';
 import type { Settings } from '../../settings/SettingsManager';
+import { createNeedleGeometry } from '../tree/NeedleGeometry';
 
 const night = '#0d1729';
 const cameraProfile: CameraProfile = {
@@ -39,13 +44,16 @@ export class ChristmasLab implements SceneModule {
   readonly scene = new Scene();
   readonly cameraProfile = cameraProfile;
   readonly bounds = new Box3(new Vector3(-2.59, -0.27, -2.59), new Vector3(2.59, 3.2, 2.59));
-  private readonly lighting: Lighting;
+  readonly lighting: Lighting;
   private readonly owner = new ResourceManager();
+  private readonly materials: MaterialLibrary;
   private readonly stillLife = new Group();
   private readonly star = new Group();
+  private elapsed = -1;
 
   constructor(renderer: Renderer) {
-    this.lighting = this.owner.own(new Lighting(renderer, this.scene));
+    this.lighting = this.owner.own(new Lighting(renderer, this.scene, this.bounds, true));
+    this.materials = new MaterialLibrary(this.owner, renderer.three.capabilities.getMaxAnisotropy());
   }
 
   initialize() {
@@ -53,21 +61,20 @@ export class ChristmasLab implements SceneModule {
     this.scene.background = new Color(night);
     this.scene.fog = new FogExp2(night, 0.034);
     this.scene.add(this.stillLife);
-    this.lighting.rebuildEnvironment();
-
-    const materials = new MaterialLibrary(owner);
-    const gold = materials.standard({ color: '#e0a34a', roughness: 0.24, metalness: 0.83 });
+    const materials = this.materials;
+    const gold = materials.standard({ color: '#e0a34a', roughness: 0.48, metalness: 0.94 }, 'Brushed gold');
     const starGold = materials.standard({
       color: '#e5ab4f', roughness: 0.26, metalness: 0.67, emissive: '#e49632', emissiveIntensity: 0.19,
     });
-    const silver = materials.standard({ color: '#d7e4ee', roughness: 0.18, metalness: 0.88 });
+    const silver = materials.standard({ color: '#d7e4ee', roughness: 0.12, metalness: 0.96 }, 'Polished silver');
     const red = materials.physical({ color: '#78152e', roughness: 0.25, metalness: 0.27, clearcoat: 0.9, clearcoatRoughness: 0.16 });
     const green = materials.standard({ color: '#13463e', roughness: 0.84 });
     const plinth = materials.standard({ color: '#202a3c', roughness: 0.43, metalness: 0.38 });
     const lamp = materials.standard({
       color: '#ffe4a6', emissive: '#ffd18a', emissiveIntensity: 5.2, roughness: 0.46,
     });
-    const snow = materials.standard({ color: '#b6c7dc', roughness: 0.91, map: this.snowTexture() });
+    const snow = snowMaterial(materials, 'swatch');
+    const bark = barkMaterial(materials);
 
     const mesh = (geometry: Geometry, material: Material, x: number, y: number, z: number, shadow = true) => {
       const object = new Mesh(geometry, material);
@@ -113,6 +120,31 @@ export class ChristmasLab implements SceneModule {
     }
 
     const random = randomGenerator();
+    const branch = mesh(owner.own(new CylinderGeometry(0.075, 0.105, 0.8, 20, 5)), bark, -1.53, 0.21, 0.98);
+    branch.rotation.z = -1.37;
+    branch.rotation.x = -0.42;
+    branch.name = 'Fir bark swatch';
+    const powder = mesh(ball, snow, 1.2, 0.15, 1.18);
+    powder.name = 'Snow powder swatch';
+    powder.scale.set(0.35, 0.14, 0.27);
+    const foliage = new FoliageLighting();
+    this.lighting.useFoliage(foliage);
+    const pine = owner.own(new InstancedMesh(owner.own(createNeedleGeometry(3)), foliageMaterial(materials, foliage, 2), 65));
+    pine.name = 'Fir needle swatch';
+    pine.castShadow = pine.receiveShadow = true;
+    const blade = new Object3D();
+    const tint = new Color();
+    for (let i = 0; i < pine.count; i++) {
+      const t = i / pine.count;
+      blade.position.set(-1.82 + t * 0.58, 0.23 + 0.09 * t, 0.93 - t * 0.10);
+      blade.rotation.set((i % 2 ? -1 : 1) * (0.48 + random() * 0.92), 0, -0.56 + random() * 0.46);
+      blade.scale.set(0.013, 0.15 + random() * 0.13, 0.22);
+      blade.updateMatrix();
+      pine.setMatrixAt(i, blade.matrix);
+      tint.set('#4e7245').multiplyScalar(0.75 + random() * 0.38);
+      pine.setColorAt(i, tint);
+    }
+    this.stillLife.add(pine);
     for (let index = 0; index < 17; index++) {
       const angle = 0.10 + index * 0.244;
       const radius = 1.86 + 0.20 * random();
@@ -134,35 +166,28 @@ export class ChristmasLab implements SceneModule {
   }
 
   update(_delta: number, elapsed: number) {
+    if (this.elapsed !== elapsed) this.lighting.invalidateShadows();
+    this.elapsed = elapsed;
     this.star.position.y = 2.29 + Math.sin(elapsed * 0.75) * 0.12;
     this.star.rotation.set(-0.12, -0.23 + 0.34 * Math.sin(elapsed * 0.43), -0.09 + 0.07 * Math.sin(elapsed * 0.61));
+    this.lighting.updateShadowCount();
   }
 
   configure(settings: Readonly<Settings>) {
     const preset = qualityPresets[settings.quality];
-    this.lighting.configure(preset, settings.keyIntensity, settings.shadows);
+    this.lighting.configure(settings, preset);
+    this.materials.setView(settings.renderView);
+    const style = lightingPresets[settings.lightingPreset];
+    (this.scene.background as Color).set(style.zenith);
+    this.scene.fog!.color.set(style.zenith);
   }
 
   releaseGraphics() { this.lighting.releaseGraphics(); }
-  restore() { this.lighting.rebuildEnvironment(); }
+  restore() { this.lighting.invalidateShadows(); }
 
   dispose() {
     this.scene.clear();
     this.owner.dispose();
   }
 
-  private snowTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 128;
-    const context = canvas.getContext('2d')!;
-    context.fillStyle = '#eeeeee';
-    context.fillRect(0, 0, 128, 128);
-    const random = randomGenerator();
-    for (let index = 0; index < 2600; index++) {
-      const shade = Math.round(207 + random() * 48);
-      context.fillStyle = 'rgb(' + [shade, shade, shade].join(',') + ')';
-      context.fillRect(random() * 128, random() * 128, 1, 1);
-    }
-    return this.owner.canvasTexture(canvas, true);
-  }
 }

@@ -1,10 +1,12 @@
 import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, WebGLRenderer } from 'three';
 import { detectCapabilities, type RendererCapabilities } from './RendererCapabilities';
+import { EnvironmentLighting } from './lighting/EnvironmentLighting';
 import type { QualityPreset } from '../settings/QualityPreset';
 
 export class Renderer {
   readonly gl: WebGL2RenderingContext;
   readonly three: WebGLRenderer;
+  readonly environment: EnvironmentLighting;
   capabilities: RendererCapabilities;
   pixelRatio = 1;
   width = 1;
@@ -24,6 +26,7 @@ export class Renderer {
     this.three.toneMapping = ACESFilmicToneMapping;
     this.three.shadowMap.type = PCFShadowMap;
     this.three.info.autoReset = false;
+    this.environment = new EnvironmentLighting(this);
   }
 
   resize(width: number, height: number, preset: QualityPreset) {
@@ -48,5 +51,10 @@ export class Renderer {
     this.three.resetState();
   }
 
-  dispose() { this.three.dispose(); }
+  releaseGraphics() { this.environment.dispose(); }
+
+  dispose() {
+    this.releaseGraphics();
+    this.three.dispose();
+  }
 }

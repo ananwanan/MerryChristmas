@@ -1,9 +1,15 @@
 import { qualityPresets, type Quality } from './QualityPreset';
+import { lightingPresets, type LightingPreset } from '../renderer/lighting/LightingPreset';
+import { renderViews, type RenderView } from '../renderer/RenderView';
 
 const key = 'merrychristmas.settings';
 const defaults = {
   version: 1, quality: 'High' as Quality, exposure: 1, postProcessing: true, bloom: true,
-  threshold: 1.8, strength: 0.19, radius: 0.36, debug: false, keyIntensity: 2.15, shadows: true,
+  threshold: 1.65, strength: 0.15, radius: 0.28, debug: false, keyIntensity: 2.15, shadows: true,
+  lightingPreset: 'Winter Night' as LightingPreset, environmentIntensity: 0.34, foliageTransmission: true,
+  ambientOcclusion: true, aoStrength: 0.62, aoRadius: 0.28, aoDetail: 'Preset' as 'Preset' | 'Low' | 'High',
+  depthOfField: false, autoFocus: true, focusDistance: 1, aperture: 0.26, maxBlur: 10,
+  colorGrading: true, antialiasing: true, renderView: 'beauty' as RenderView,
 };
 export type Settings = typeof defaults;
 
@@ -16,6 +22,10 @@ export function validateSettings(value: unknown): Settings {
     return typeof candidate === 'number' && Number.isFinite(candidate)
       ? Math.min(max, Math.max(min, candidate)) : defaults[field] as number;
   }
+  function toggle(field: keyof Settings) {
+    const candidate = data[field];
+    return typeof candidate === 'boolean' ? candidate : Boolean(defaults[field]);
+  }
   return {
     version: 1,
     quality: typeof data.quality === 'string' && Object.hasOwn(qualityPresets, data.quality)
@@ -25,10 +35,19 @@ export function validateSettings(value: unknown): Settings {
     strength: numeric('strength', 0, 1),
     radius: numeric('radius', 0, 1),
     keyIntensity: numeric('keyIntensity', 0, 6),
-    postProcessing: typeof data.postProcessing === 'boolean' ? data.postProcessing : defaults.postProcessing,
-    bloom: typeof data.bloom === 'boolean' ? data.bloom : defaults.bloom,
-    debug: typeof data.debug === 'boolean' ? data.debug : defaults.debug,
-    shadows: typeof data.shadows === 'boolean' ? data.shadows : defaults.shadows,
+    postProcessing: toggle('postProcessing'), bloom: toggle('bloom'), debug: toggle('debug'), shadows: toggle('shadows'),
+    lightingPreset: typeof data.lightingPreset === 'string' && Object.hasOwn(lightingPresets, data.lightingPreset)
+      ? data.lightingPreset as LightingPreset : defaults.lightingPreset,
+    environmentIntensity: numeric('environmentIntensity', 0, 2),
+    foliageTransmission: toggle('foliageTransmission'),
+    ambientOcclusion: toggle('ambientOcclusion'), aoStrength: numeric('aoStrength', 0, 1),
+    aoRadius: numeric('aoRadius', 0.06, 0.8),
+    aoDetail: data.aoDetail === 'Low' || data.aoDetail === 'High' ? data.aoDetail : defaults.aoDetail,
+    depthOfField: toggle('depthOfField'), autoFocus: toggle('autoFocus'),
+    focusDistance: numeric('focusDistance', 0.08, 100), aperture: numeric('aperture', 0, 1),
+    maxBlur: numeric('maxBlur', 0, 22),
+    colorGrading: toggle('colorGrading'), antialiasing: toggle('antialiasing'),
+    renderView: renderViews.find((view) => view === data.renderView) ?? defaults.renderView,
   };
 }
 

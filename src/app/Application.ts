@@ -1,4 +1,5 @@
 import { Engine } from '../core/Engine';
+import { lightingPresets } from '../renderer/lighting/LightingPreset';
 import type { SceneFactories } from '../scene/SceneManager';
 import { ChristmasTreeScene } from '../scene/tree/ChristmasTreeScene';
 import { treeCameraPresets } from '../scene/tree/TreeCamera';
@@ -47,6 +48,9 @@ export class Application {
     const captureQuality = this.params.get('quality');
     if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
     this.form = root.querySelector('form')!;
+    this.form.querySelector('select[name="lightingPreset"]')!.replaceChildren(
+      ...Object.keys(lightingPresets).map((preset) => new Option(preset)),
+    );
     this.panel = root.querySelector('#lab-panel')!;
     this.message = root.querySelector('#render-status')!;
     this.retry = root.querySelector('#retry')!;
@@ -67,8 +71,8 @@ export class Application {
     this.retry.addEventListener('click', () => this.initialize(true), options);
     this.form.addEventListener('input', (event) => {
       const input = event.target as HTMLInputElement | HTMLSelectElement;
-      const patch = input instanceof HTMLSelectElement ? { quality: input.value as Settings['quality'] }
-        : { [input.name]: input.type === 'checkbox' ? input.checked : input.valueAsNumber };
+      const value = input instanceof HTMLSelectElement ? input.value : input.type === 'checkbox' ? input.checked : input.valueAsNumber;
+      const patch = { [input.name]: value };
       this.settings.update(patch);
       this.apply();
     }, options);
