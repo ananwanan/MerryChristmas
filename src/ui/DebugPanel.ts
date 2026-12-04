@@ -1,0 +1,36 @@
+import type { Engine } from '../core/Engine';
+import type { Settings } from '../settings/SettingsManager';
+
+export class DebugPanel {
+  private nextUpdate = 0;
+
+  constructor(private readonly output: HTMLElement) {}
+
+  update(engine: Engine, settings: Readonly<Settings>, force = false) {
+    const now = performance.now();
+    if (!settings.debug || (!force && now < this.nextUpdate)) return;
+    this.nextUpdate = now + 400;
+    const info = engine.statistics.snapshot();
+    const number = (value: number | null, suffix = '') => value === null ? 'N/A' : value.toFixed(1) + suffix;
+    const { capabilities } = engine.renderer;
+    const rows = [
+      ['Frame rate', number(info.fps, ' FPS')],
+      ['Average / P95', number(info.frameMs, ' ms') + ' / ' + number(info.p95Ms, ' ms')],
+      ['CPU / GPU', number(info.cpuMs, ' ms') + ' / ' + number(info.gpuMs, ' ms')],
+      ['Draws / triangles', info.calls + ' / ' + info.triangles.toLocaleString('en-US')],
+      ['Points / lines', info.points + ' / ' + info.lines],
+      ['Geometry / textures', info.geometries + ' / ' + info.textures],
+      ['Resolution / DPR', info.width + ' × ' + info.height + ' / ' + info.dpr.toFixed(2)],
+      ['Pipeline', settings.quality + ' · ' + (engine.pipeline.hdr ? 'HDR' : 'Direct') +
+        (engine.pipeline.bloomEnabled ? ' · Bloom' : '')],
+      ['WebGL renderer', capabilities.gpu],
+    ];
+    this.output.replaceChildren(...rows.flatMap(([name, value]) => {
+      const label = document.createElement('dt');
+      label.textContent = name;
+      const detail = document.createElement('dd');
+      detail.textContent = value;
+      return [label, detail];
+    }));
+  }
+}

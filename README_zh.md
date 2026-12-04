@@ -6,11 +6,15 @@
 
 ## 当前状态
 
-当前处于 M0 工程基础阶段，已实现用于验证启动和布局的 WebGL 2 实时三维场景。
+M1 已实现 Christmas Rendering Lab。实时 WebGL 2 场景包含 M0 金色五角星、PBR 装饰球、阴影和 HDR Bloom。拖动可旋转视角，滚轮或双指手势可缩放。使用 **Reset view** 恢复初始构图，在 **Rendering settings** 中调整画质、曝光、主光及调试面板。
+
+![Christmas Rendering Lab 桌面 High 实拍](docs/screenshots/m1-desktop-high.png)
+
+参见 [M1 验收报告](docs/milestones/M1.md)和[渲染架构](docs/architecture/rendering-engine.md)。
 
 ## 开发规范
 
-[完整项目开发提示词](PROJECT_PROMPT.md) 包含技术选型、艺术设计、渲染系统、性能目标、测试要求、M0–M13 里程碑及验收标准。技术栈不限，以最终实际画质和体验为先。
+[完整项目开发提示词](PROJECT_PROMPT.md) 包含技术选型、艺术设计、渲染系统、性能目标、测试要求、M0–M13 里程碑及验收标准。当前技术栈为 TypeScript、Three.js、WebGL 2、Vite、npm 和 Playwright。
 
 ## 三种模式
 
@@ -37,6 +41,7 @@ npm run dev
 
 ```sh
 npx playwright install chromium
+npm run build
 npm test
 npm run preview
 ```

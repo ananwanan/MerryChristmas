@@ -1,0 +1,145 @@
+import {
+  BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, FogExp2, Group,
+  Mesh, Points, PointsMaterial, RingGeometry, Scene, SphereGeometry, TorusGeometry,
+  type BufferGeometry as Geometry, type Material,
+} from 'three';
+import { Lighting } from '../../renderer/lighting/Lighting';
+import { MaterialLibrary } from '../../renderer/materials/MaterialLibrary';
+import type { Renderer } from '../../renderer/Renderer';
+import { ResourceManager } from '../../resources/ResourceManager';
+import { createStarGeometry } from '../foundation';
+import type { SceneModule } from '../SceneManager';
+
+const night = '#0d1729';
+
+function randomGenerator() {
+  let seed = 20261204;
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+export class ChristmasLab implements SceneModule {
+  readonly scene = new Scene();
+  readonly lighting: Lighting;
+  private readonly owner = new ResourceManager();
+  private readonly stillLife = new Group();
+  private readonly star = new Group();
+
+  constructor(renderer: Renderer) {
+    this.lighting = this.owner.own(new Lighting(renderer, this.scene));
+  }
+
+  initialize() {
+    const owner = this.owner;
+    this.scene.background = new Color(night);
+    this.scene.fog = new FogExp2(night, 0.034);
+    this.scene.add(this.stillLife);
+    this.lighting.rebuildEnvironment();
+
+    const materials = new MaterialLibrary(owner);
+    const gold = materials.standard({ color: '#e0a34a', roughness: 0.24, metalness: 0.83 });
+    const starGold = materials.standard({
+      color: '#e5ab4f', roughness: 0.26, metalness: 0.67, emissive: '#e49632', emissiveIntensity: 0.19,
+    });
+    const silver = materials.standard({ color: '#d7e4ee', roughness: 0.18, metalness: 0.88 });
+    const red = materials.physical({ color: '#78152e', roughness: 0.25, metalness: 0.27, clearcoat: 0.9, clearcoatRoughness: 0.16 });
+    const green = materials.standard({ color: '#13463e', roughness: 0.84 });
+    const plinth = materials.standard({ color: '#202a3c', roughness: 0.43, metalness: 0.38 });
+    const lamp = materials.standard({
+      color: '#ffe4a6', emissive: '#ffd18a', emissiveIntensity: 5.2, roughness: 0.46,
+    });
+    const snow = materials.standard({ color: '#b6c7dc', roughness: 0.91, map: this.snowTexture() });
+
+    const mesh = (geometry: Geometry, material: Material, x: number, y: number, z: number, shadow = true) => {
+      const object = new Mesh(geometry, material);
+      object.position.set(x, y, z);
+      object.castShadow = shadow;
+      object.receiveShadow = true;
+      this.stillLife.add(object);
+      return object;
+    };
+
+    const base = mesh(owner.own(new CylinderGeometry(2.58, 2.46, 0.24, 96)), plinth, 0, -0.15, 0);
+    base.receiveShadow = false;
+    mesh(owner.own(new CylinderGeometry(2.54, 2.58, 0.11, 96)), snow, 0, 0.015, 0);
+    const inlay = mesh(owner.own(new TorusGeometry(2.515, 0.018, 8, 96)), gold, 0, -0.11, 0, false);
+    inlay.rotation.x = Math.PI / 2;
+    const raised = mesh(owner.own(new CylinderGeometry(0.56, 0.65, 0.38, 48)), green, 0.05, 0.25, -0.28);
+    raised.rotation.y = 0.3;
+    const seal = mesh(owner.own(new RingGeometry(0.49, 0.51, 48)), materials.basic({ color: '#b28b56' }), 0.05, 0.442, -0.28, false);
+    seal.rotation.x = -Math.PI / 2;
+
+    const starMesh = mesh(owner.own(createStarGeometry()), starGold, 0, 0, 0);
+    this.star.add(starMesh);
+    this.star.position.set(0.05, 2.34, -0.28);
+    this.stillLife.add(this.star);
+
+    const ball = owner.own(new SphereGeometry(1, 48, 32));
+    const cap = owner.own(new CylinderGeometry(0.10, 0.115, 0.10, 16));
+    const loop = owner.own(new TorusGeometry(0.063, 0.014, 8, 20));
+    const ornaments = [
+      { x: -1.14, z: 0.05, radius: 0.66, material: red, tilt: 0.27 },
+      { x: 1.1, z: 0.04, radius: 0.60, material: gold, tilt: -0.28 },
+      { x: 0.35, z: 1.15, radius: 0.39, material: silver, tilt: 0.34 },
+      { x: -0.6, z: 1.22, radius: 0.28, material: green, tilt: -0.32 },
+    ];
+    for (const { x, z, radius, material, tilt } of ornaments) {
+      const ornament = mesh(ball, material, x, radius + 0.065, z);
+      ornament.scale.setScalar(radius);
+      const joint = new Group();
+      joint.position.copy(ornament.position);
+      joint.rotation.z = tilt;
+      joint.add(mesh(cap, gold, 0, radius + 0.025, 0), mesh(loop, gold, 0, radius + 0.115, 0));
+      this.stillLife.add(joint);
+    }
+
+    const random = randomGenerator();
+    for (let index = 0; index < 17; index++) {
+      const angle = 0.10 + index * 0.244;
+      const radius = 1.86 + 0.20 * random();
+      const light = mesh(ball, lamp, Math.cos(angle) * radius, 0.11, Math.sin(angle) * radius, false);
+      light.scale.setScalar(0.031 + random() * 0.026);
+    }
+
+    const stars: number[] = [];
+    for (let index = 0; index < 170; index++) {
+      stars.push((random() - 0.5) * 29, (random() - 0.27) * 13, -6 - random() * 10);
+    }
+    const sky = owner.own(new BufferGeometry());
+    sky.setAttribute('position', new Float32BufferAttribute(stars, 3));
+    const pinpoints = owner.own(new PointsMaterial({
+      color: '#99b2d2', size: 0.038, opacity: 0.74, transparent: true, depthWrite: false,
+    }));
+    this.scene.add(new Points(sky, pinpoints));
+    this.update(0, 0);
+  }
+
+  update(_delta: number, elapsed: number) {
+    this.star.position.y = 2.29 + Math.sin(elapsed * 0.75) * 0.12;
+    this.star.rotation.set(-0.12, -0.23 + 0.34 * Math.sin(elapsed * 0.43), -0.09 + 0.07 * Math.sin(elapsed * 0.61));
+  }
+
+  restore() { this.lighting.rebuildEnvironment(); }
+
+  dispose() {
+    this.scene.clear();
+    this.owner.dispose();
+  }
+
+  private snowTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 128;
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = '#eeeeee';
+    context.fillRect(0, 0, 128, 128);
+    const random = randomGenerator();
+    for (let index = 0; index < 2600; index++) {
+      const shade = Math.round(207 + random() * 48);
+      context.fillStyle = 'rgb(' + [shade, shade, shade].join(',') + ')';
+      context.fillRect(random() * 128, random() * 128, 1, 1);
+    }
+    return this.owner.canvasTexture(canvas, true);
+  }
+}
