@@ -1,7 +1,5 @@
-import { chromium } from 'playwright';
-import { preview } from 'vite';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { release } from 'node:os';
+import { measure, requireHardware, warmupSeconds, withEvidence } from './render-evidence-shared.mjs';
 
 const hardware = process.argv.includes('--hardware');
 const gpuCaptures = process.argv.includes('--gpu-captures');
@@ -12,25 +10,6 @@ if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 300) throw new Error(
 const output = '.m2-results';
 const screenshots = draft ? output + '/draft' : 'docs/screenshots';
 const hardwarePath = output + '/hardware' + (scenarioFilter ? '-filtered' : '') + '.json';
-const server = await preview({ preview: { host: '127.0.0.1', port: 4182, strictPort: true } });
-let browser;
-const errors = [];
-const url = 'http://127.0.0.1:4182/?capture&scene=tree';
-
-async function open(viewport, mobile = false) {
-  const context = await browser.newContext({
-    viewport, deviceScaleFactor: mobile ? 3 : 1, isMobile: mobile, hasTouch: mobile,
-  });
-  const page = await context.newPage();
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error' || /shader error|GL_INVALID|WebGL:\s*INVALID/i.test(message.text())) errors.push(message.text());
-  });
-  await page.goto(url);
-  await page.waitForFunction(() => window.renderLab && document.querySelector('canvas').dataset.rendered);
-  return { page, context };
-}
-
 async function capture(page, name, camera, settings = {}, options = {}, debug = {}) {
   const metrics = await page.evaluate(async ({ camera, settings, options, debug }) => {
     const lab = window.renderLab;
@@ -52,7 +31,7 @@ async function capture(page, name, camera, settings = {}, options = {}, debug = 
   return { name, cssViewport: page.viewportSize(), camera, settings, options, debug, ...metrics };
 }
 
-async function evidence(page) {
+async function evidence(page, open) {
   await mkdir(screenshots, { recursive: true });
   const shots = [];
   for (const [name, camera] of Object.entries({
@@ -71,38 +50,6 @@ async function evidence(page) {
   try { shots.push(await capture(mobile, 'mobile', 'three-quarter', { quality: 'Medium' })); }
   finally { await context.close(); }
   return shots;
-}
-
-async function measure(page, scenario) {
-  await page.setViewportSize({ width: scenario.width ?? 1920, height: scenario.height ?? 1080 });
-  await page.evaluate(async ({ quality = 'High', camera = 'three-quarter', shadows = true, orbit = false, foliagePartition = 'regions' }) => {
-    const lab = window.renderLab;
-    lab.capture(1.25);
-    const pending = lab.treeOptions({ foliagePartition });
-    lab.settings({ quality, shadows, debug: false, postProcessing: true, bloom: true, exposure: 1 });
-    await pending;
-    await lab.ready();
-    lab.camera(camera);
-    lab.engine.camera.controls.autoRotate = orbit;
-    lab.engine.camera.controls.autoRotateSpeed = 1.85;
-    lab.engine.resume('capture');
-  }, scenario);
-  await page.waitForTimeout(2000);
-  await page.evaluate(() => window.renderLab.engine.statistics.beginSample());
-  await page.waitForTimeout(seconds * 1000);
-  const result = await page.evaluate(() => {
-    const { engine } = window.renderLab;
-    const { gl, canvas } = engine.renderer;
-    return {
-      stats: engine.statistics.endSample(), tree: engine.scenes.current.statistics,
-      drawingBuffer: [gl.drawingBufferWidth, gl.drawingBufferHeight],
-      cssCanvas: [canvas.clientWidth, canvas.clientHeight],
-      hdr: engine.pipeline.hdr, bloom: engine.pipeline.bloomEnabled, msaaSamples: engine.pipeline.samples,
-      shadows: engine.renderer.three.shadowMap.enabled,
-    };
-  });
-  if (!result.stats.samples) throw new Error('No frames sampled: ' + scenario.name);
-  return { ...scenario, cssViewport: page.viewportSize(), ...result };
 }
 
 async function exercise(page) {
@@ -136,20 +83,15 @@ async function exercise(page) {
   });
 }
 
-try {
-  browser = await chromium.launch(hardware || gpuCaptures
-    ? { channel: 'msedge', headless: false }
-    : { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+await withEvidence({ port: 4182, gpu: hardware || gpuCaptures, run: async ({ browser, open, errors, platform }) => {
   const { page, context } = await open({ width: 1280, height: 720 });
   const renderer = await page.evaluate(() => window.renderLab.engine.renderer.capabilities);
-  const report = { platform: process.platform + ' ' + release(), browser: browser.version(), renderer, errors };
+  const report = { platform, browser: browser.version(), renderer, errors };
   await mkdir(output, { recursive: true });
   if (hardware) {
-    if (renderer.gpu === 'N/A' || /swiftshader|software|basic render|llvmpipe|warp/i.test(renderer.gpu)) {
-      throw new Error('Hardware run requires a verified physical WebGL renderer. Reported: ' + renderer.gpu);
-    }
+    requireHardware(renderer);
     report.sampleSeconds = seconds;
-    report.warmupSeconds = 2;
+    report.warmupSeconds = warmupSeconds;
     report.scenarios = [];
     report.churn = [];
     const scenarios = [
@@ -163,18 +105,14 @@ try {
     ].filter((scenario) => !scenarioFilter || scenario.name === scenarioFilter);
     if (!scenarios.length) throw new Error('Unknown M2_SCENARIO: ' + scenarioFilter);
     for (const scenario of scenarios) {
-      const result = await measure(page, scenario);
+      const result = await measure(page, scenario, seconds);
       report.scenarios.push(result);
       console.log(JSON.stringify(result));
       await writeFile(hardwarePath, JSON.stringify(report, null, 2));
     }
     await page.evaluate(() => { window.renderLab.engine.camera.controls.autoRotate = false; });
     if (!scenarioFilter) report.churn = await exercise(page);
-  } else report.screenshots = await evidence(page);
+  } else report.screenshots = await evidence(page, open);
   await writeFile(hardware ? hardwarePath : output + '/' + (draft ? 'draft' : 'render') + '.json', JSON.stringify(report, null, 2));
   await context.close();
-  if (errors.length) throw new Error(errors.join('\n'));
-} finally {
-  await browser?.close();
-  await server.close();
-}
+}});
