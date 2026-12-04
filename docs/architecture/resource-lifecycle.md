@@ -6,7 +6,8 @@ A ResourceManager owns disposables by object identity and releases them in rever
 |---|---|
 | Application | Page and UI listeners, active Engine |
 | Engine | Frame loop, resize observer, context listeners, controls, WebGL renderer, scene and pipeline managers, timer queries |
-| Scene module | Object tree, material library, geometry, textures, lights, directional shadow map and filtered environment |
+| Scene module | Object tree, material library, geometry, textures, lights, directional shadow map, filtered environment and tree worker |
+| Tree generation | Wood and snow geometries, near and far blade geometry, region instance attributes and an optional debug overlay |
 | RenderPipeline | Composer with its pair of targets, render pass, Bloom pass and its mip targets, and output pass |
 | Temporary environment build | RoomEnvironment source meshes and PMREMGenerator scratch resources |
 
@@ -15,3 +16,5 @@ SceneManager releases a failed candidate and retains its existing scene. The lab
 The lab uploads a seeded CanvasTexture as its snow color map. ResourceManager also accepts local texture URLs through TextureLoader. An unfinished browser image request can complete after the owner closes. The resulting texture is disposed on arrival and the awaiting caller receives AbortError. A later glTF or HDRI loader should use the same closed-owner check and register its owned graph and GPU products before publishing them. Caller-owned or shared-cache assets need a lifetime that covers every borrowing scene.
 
 Development reload, non-persisted pagehide and explicit remount all dispose the previous Application and Engine. A persisted pagehide keeps the owners live and pauses the frame loop. A context loss leaves CPU scene sources intact and recreates GPU-only results after restoration.
+
+A tree scene owns one worker and up to one pending replacement request in addition to the build in progress. Rapid settings changes replace the pending request. Superseded results are discarded and the current model stays visible until the latest result is ready. Disposal terminates the worker and cancels unresolved requests. Generated arrays transfer into geometry attributes and become the CPU source for WebGL context restoration. The scene owns the shared bark, needle and snow materials and textures. Each generation owns its meshes and geometry, and both foliage representations borrow the same instance attributes until disposal. Debug overlays have a separate owner and can be replaced independently.

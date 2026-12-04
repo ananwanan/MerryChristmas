@@ -8,18 +8,19 @@
     <link rel="icon" href="data:,">
   </head>
   <body>
-    <main>
-      <canvas aria-label="A gold Christmas star and ornaments rendered in 3D"></canvas>
+    <main data-scene="tree">
+      <canvas aria-label="A procedural fir tree rendered in 3D"></canvas>
       <header>
-        <p class="eyebrow">Christmas Rendering Lab</p>
+        <p class="eyebrow" data-lab hidden>Christmas Rendering Lab</p>
         <h1>Merry Christmas</h1>
-        <p>A Little Magic for the Winter Night.</p>
+        <p data-lab hidden>A Little Magic for the Winter Night.</p>
       </header>
       <div class="status">
         <p id="render-status" role="status" hidden></p>
         <button id="retry" type="button" hidden>Restart renderer</button>
       </div>
       <div class="toolbar">
+        <label data-tree class="view"><span class="visually-hidden">Camera view</span><select id="tree-camera"></select></label>
         <button id="reset-camera" type="button">Reset view</button>
         <details id="lab-panel">
           <summary>Rendering settings</summary>
@@ -30,6 +31,7 @@
               </select></label>
               <label>Exposure <input name="exposure" type="range" min="0.25" max="2" step="0.05"></label>
               <label>Key light <input name="keyIntensity" type="range" min="0" max="6" step="0.1"></label>
+              <label>Shadows <input name="shadows" type="checkbox"></label>
               <label>Post-processing <input name="postProcessing" type="checkbox"></label>
               <label>Bloom <input name="bloom" type="checkbox"></label>
               <label>Bloom threshold <input name="threshold" type="range" min="0.5" max="3" step="0.05"></label>
@@ -38,7 +40,31 @@
               <label>Show diagnostics <input name="debug" type="checkbox"></label>
               <button id="reset-settings" type="button">Restore defaults</button>
             </form>
+            <form id="tree-options" data-tree>
+              <fieldset>
+                <legend>Procedural tree</legend>
+                <label>Seed <input name="seed" type="number" min="0" max="4294967295" step="1" required></label>
+                <label>Crown <select name="profile"><option>Natural</option><option>Classic</option><option>Slender</option></select></label>
+                <label>Snow <select name="snow"><option value="0">None</option><option value="0.24">Thin</option><option value="0.52">Moderate</option></select></label>
+                <button type="submit">Regenerate tree</button>
+              </fieldset>
+            </form>
+            <form id="tree-debug" data-tree hidden>
+              <fieldset>
+                <legend>Tree diagnostics</legend>
+                <label>Overlay <select name="overlay">
+                  <option value="none">None</option><option value="skeleton">Skeleton</option>
+                  <option value="bounds">Primary bounds</option><option value="crown">Crown envelope</option>
+                  <option value="attachments">Attachment points</option><option value="lod">LOD regions</option>
+                </select></label>
+                <label>Show wood <input name="wood" type="checkbox" checked></label>
+                <label>Show needles <input name="needles" type="checkbox" checked></label>
+                <label>Show snow <input name="snow" type="checkbox" checked></label>
+              </fieldset>
+            </form>
             <dl id="statistics" hidden aria-label="Renderer statistics"></dl>
+            <a data-tree href="?scene=lab">Open Christmas Rendering Lab</a>
+            <a data-lab href="?scene=tree" hidden>Open procedural tree</a>
           </section>
         </details>
       </div>

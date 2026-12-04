@@ -1,0 +1,165 @@
+import { Box3, BufferGeometry, Color, Float32BufferAttribute, MathUtils, Matrix4, Quaternion, Vector3 } from 'three';
+import type { TreeQuality } from '../../settings/QualityPreset';
+import type { TreeConfig } from './TreeConfig';
+import { SeededRandom } from './SeededRandom';
+import { branchFrame, frameAt, radiusAt, type BranchFrame, type TreeBranch, type TreeSkeleton } from './TreeSkeleton';
+
+const oldGreen = new Color('#243e27');
+const middleGreen = new Color('#3e693e');
+const newGreen = new Color('#748c50');
+const bands = 4;
+const sectors = 3;
+export const foliageRegionCount = bands * sectors;
+
+export interface FoliageData {
+  readonly matrices: Float32Array;
+  readonly colors: Float32Array;
+  readonly bounds: readonly [min: number[], max: number[]];
+  readonly region: number;
+  readonly farCount: number;
+}
+
+/** Flattened diamond cross-sections, with a midrib and a curved, narrower tip. */
+export function createNeedleGeometry(rings: number) {
+  const positions: number[] = [], shades: number[] = [], faces: number[] = [];
+  const vertex = (x: number, y: number, z: number, sideShade: number) => {
+    positions.push(x, y, z);
+    const color = (0.67 + y * 0.33) * sideShade;
+    shades.push(color * 0.95, color, color * (sideShade > 1 ? 1.07 : 0.91));
+  };
+  if (rings === 0) {
+    vertex(0, 0, 0, 0.96);
+    vertex(-1.08, 0.43, 0.022, 1);
+    vertex(0, 0.54, 0.052, 1.13);
+    vertex(1.08, 0.43, 0.022, 1);
+    vertex(0, 1, 0.13, 1.03);
+    faces.push(0, 2, 1, 0, 3, 2, 2, 4, 1, 3, 4, 2);
+  } else {
+    for (let i = 0; i < rings; i++) {
+      const y = rings === 1 ? 0.36 : i / (rings - 0.37);
+      const width = 0.15 + 0.43 * Math.sin(Math.PI * Math.pow(y, 0.72));
+      const bend = y * y * 0.13;
+      vertex(width, y, bend, 0.95);
+      vertex(0, y, bend - 0.010, 1.15);
+      vertex(-width, y, bend, 0.99);
+      vertex(0, y, bend + 0.016, 0.90);
+      if (i > 0) for (let s = 0; s < 4; s++) {
+        const a = (i - 1) * 4 + s, b = (i - 1) * 4 + (s + 1) % 4;
+        faces.push(a, b, a + 4, b, b + 4, a + 4);
+      }
+    }
+    const tip = rings * 4;
+    vertex(0, 1, 0.13, 1.04);
+    if (rings === 1) {
+      const base = tip + 1;
+      vertex(0, 0, 0, 0.93);
+      for (let side = 0; side < 4; side++) faces.push(base, (side + 1) % 4, side);
+    }
+    for (let s = 0; s < 4; s++) faces.push(tip - 4 + s, tip - 4 + (s + 1) % 4, tip);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new Float32BufferAttribute(shades, 3));
+  geometry.setIndex(faces);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/** Four staggered ranks, sweeping outward and forward along real shoots. */
+export function needleOrigin(branch: TreeBranch, t: number, angle: number, frame: BranchFrame, target: Vector3) {
+  frameAt(branch, t, frame);
+  return branch.curve.getPoint(t, target)
+    .addScaledVector(frame.side, Math.cos(angle) * radiusAt(branch, t) * 0.86)
+    .addScaledVector(frame.up, Math.sin(angle) * radiusAt(branch, t) * 0.86);
+}
+
+export function createFoliage(
+  skeleton: TreeSkeleton, config: Readonly<TreeConfig>, quality: TreeQuality,
+) {
+  type Shoot = { branch: TreeBranch; start: number; weight: number; count: number };
+  const regions: Shoot[][] = Array.from({ length: foliageRegionCount }, () => []);
+  const shootsByBranch: Shoot[] = [];
+  const rootRandom = new SeededRandom(config.seed).fork(321);
+  const regionByPrimary = new Map(skeleton.primary.map((branch) => {
+    const band = Math.min(bands - 1, Math.floor(branch.parentT * bands));
+    const sector = Math.floor(MathUtils.euclideanModulo(branch.azimuth, Math.PI * 2) / (Math.PI * 2) * sectors);
+    return [branch.id, band * sectors + sector];
+  }));
+  let weight = 0;
+  for (const branch of skeleton.branches) {
+    const start = branch.level === 0 ? 0.934 : branch.level === 1 && config.branchLevels > 1 ? 0.27 : 0.065;
+    const length = branch.length * (1 - start) * (branch.level === 0 ? 1.8 : branch.level === 1 ? 0.78 : 1.13);
+    weight += length;
+    const region = branch.level === 0 ? (bands - 1) * sectors : regionByPrimary.get(branch.primaryId)!;
+    const shoot = { branch, start, weight: length, count: 0 };
+    shootsByBranch.push(shoot);
+    regions[config.foliagePartition === 'whole' ? 0 : region].push(shoot);
+  }
+  const desired = Math.floor(weight * quality.needlesPerMeter * config.needleDensity);
+  const budget = Math.min(desired, quality.needleBudget);
+  let remaining = budget, remainingWeight = weight;
+  for (const shoot of shootsByBranch) {
+    shoot.count = Math.min(remaining, Math.floor(remaining * shoot.weight / remainingWeight + 0.5));
+    remaining -= shoot.count;
+    remainingWeight -= shoot.weight;
+  }
+
+  const frame = branchFrame();
+  const center = new Vector3(), direction = new Vector3(), bladeSide = new Vector3(), bend = new Vector3();
+  const extent = new Vector3(), quaternion = new Quaternion(), matrix = new Matrix4(), scale = new Vector3();
+  const color = new Color();
+  const batches: FoliageData[] = [];
+  for (const [region, shoots] of regions.entries()) {
+    const count = shoots.reduce((sum, shoot) => sum + shoot.count, 0);
+    if (!count) continue;
+    const matrices = new Float32Array(count * 16);
+    const colors = new Float32Array(count * 3);
+    const box = new Box3();
+    let written = 0;
+    // Prefixes contain evenly spaced needles from every shoot for the lower-density LOD.
+    for (const rank of [0, 2, 1, 3]) for (const { branch, start, count: numberOfNeedles } of shoots) {
+      if (rank >= numberOfNeedles) continue;
+      const rng = rootRandom.fork(branch.id * 4 + rank);
+      const age = rng.range(0.12, 0.88);
+      for (let slot = rank; slot < numberOfNeedles; slot += 4) {
+        const t = MathUtils.lerp(start, 1, (slot + rng.range(0.12, 0.88)) / numberOfNeedles);
+        const side = (Math.floor(slot / 4) + rank) % 2 ? 1 : -1;
+        const angle = branch.level === 0
+          ? slot * 2.39996323
+          : (side < 0 ? Math.PI : 0) + side * (rank < 2 ? rng.range(-0.36, 0.46) : rng.range(0.59, 1.38));
+        needleOrigin(branch, t, angle, frame, center);
+        const sweep = (Math.cos(angle) > 0 ? 1 : -1) * Math.abs(Math.cos(angle)) * rng.range(0.73, 1.15);
+        direction.copy(frame.tangent).multiplyScalar(rng.range(0.23, 0.79))
+          .addScaledVector(frame.side, sweep)
+          .addScaledVector(frame.up, 0.17 + Math.sin(angle) * rng.range(0.69, 0.97)).normalize();
+        bladeSide.crossVectors(direction, frame.up);
+        if (bladeSide.lengthSq() < 0.02) bladeSide.copy(frame.side).addScaledVector(direction, -direction.dot(frame.side));
+        bladeSide.normalize();
+        bend.crossVectors(bladeSide, direction);
+        matrix.makeBasis(bladeSide, direction, bend);
+        quaternion.setFromRotationMatrix(matrix);
+        const lightGrowth = MathUtils.smoothstep(t, 0.69, 1) * (0.49 + age * 0.51);
+        const positionHeight = center.y / config.height;
+        const shade = MathUtils.clamp(age * 0.36 + lightGrowth * 0.52 + positionHeight * 0.17 + rng.centered() * 0.19, 0, 1);
+        color.copy(middleGreen).lerp(shade < 0.48 ? oldGreen : newGreen, Math.abs(shade - 0.48) * 1.8 * config.needleColorVariation);
+        const interior = MathUtils.smoothstep(branch.level === 0 ? 1 : Math.hypot(center.x, center.z), 0.03, 0.96);
+        color.multiplyScalar(0.73 + interior * 0.23 + age * 0.22);
+        const length = config.needleLength * rng.range(0.59, 1.43) * (1.12 - 0.29 * positionHeight);
+        const width = config.needleWidth * rng.range(0.73, 1.36) * (quality.needlesPerMeter < 130 ? 1.33 : 1);
+        scale.set(width, length, length);
+        matrix.compose(center, quaternion, scale).toArray(matrices, written * 16);
+        color.toArray(colors, written * 3);
+        written++;
+        box.expandByPoint(extent.copy(center).addScalar(-length - width));
+        box.expandByPoint(extent.copy(center).addScalar(length + width));
+      }
+    }
+    batches.push({
+      matrices, colors, bounds: [box.min.toArray(), box.max.toArray()],
+      region, farCount: Math.max(1, Math.floor(count * quality.farDensity)),
+    });
+  }
+  return { batches, generated: budget - remaining, logical: Math.floor(weight * 295 * config.needleDensity) };
+}

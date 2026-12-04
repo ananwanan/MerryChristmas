@@ -3,7 +3,7 @@ import { qualityPresets, type Quality } from './QualityPreset';
 const key = 'merrychristmas.settings';
 const defaults = {
   version: 1, quality: 'High' as Quality, exposure: 1, postProcessing: true, bloom: true,
-  threshold: 1.8, strength: 0.19, radius: 0.36, debug: false, keyIntensity: 2.15,
+  threshold: 1.8, strength: 0.19, radius: 0.36, debug: false, keyIntensity: 2.15, shadows: true,
 };
 export type Settings = typeof defaults;
 
@@ -28,6 +28,7 @@ export function validateSettings(value: unknown): Settings {
     postProcessing: typeof data.postProcessing === 'boolean' ? data.postProcessing : defaults.postProcessing,
     bloom: typeof data.bloom === 'boolean' ? data.bloom : defaults.bloom,
     debug: typeof data.debug === 'boolean' ? data.debug : defaults.debug,
+    shadows: typeof data.shadows === 'boolean' ? data.shadows : defaults.shadows,
   };
 }
 

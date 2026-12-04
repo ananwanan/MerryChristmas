@@ -4,6 +4,7 @@ node_modules/
 dist/
 playwright-report/
 test-results/
+.m2-results/
 *.local
 config/christmas.local.json
 .env*

@@ -1,11 +1,32 @@
+export interface TreeQuality {
+  radialSegments: number;
+  curveSegments: number;
+  twigSegments: number;
+  needleRings: number;
+  needlesPerMeter: number;
+  needleBudget: number;
+  snowSegments: number;
+  foliageShadows: boolean;
+  lodDistance: number;
+  farDensity: number;
+}
+
 export const qualityPresets = {
-  Low:    { renderScale: 0.75, maxPixelRatio: 1,   hdr: false, bloom: false, bloomScale: 0.5,  shadow: false, shadowSize: 512,  samples: 0 },
-  Medium: { renderScale: 1,    maxPixelRatio: 1.5, hdr: true,  bloom: true,  bloomScale: 0.5,  shadow: true,  shadowSize: 1024, samples: 0 },
-  High:   { renderScale: 1,    maxPixelRatio: 2,   hdr: true,  bloom: true,  bloomScale: 0.65, shadow: true,  shadowSize: 2048, samples: 4 },
-  Ultra:  { renderScale: 1,    maxPixelRatio: 2,   hdr: true,  bloom: true,  bloomScale: 1,    shadow: true,  shadowSize: 4096, samples: 8 },
+  Low:    { renderScale: 0.75, maxPixelRatio: 1,   hdr: false, bloom: false, bloomScale: 0.5,  shadow: false, shadowSize: 512,  samples: 0,
+    tree: { radialSegments: 5, curveSegments: 5, twigSegments: 1, needleRings: 1, needlesPerMeter: 65, needleBudget: 56000,
+      snowSegments: 4, foliageShadows: false, lodDistance: 3.4, farDensity: 0.92 } },
+  Medium: { renderScale: 1,    maxPixelRatio: 1.5, hdr: true,  bloom: true,  bloomScale: 0.5,  shadow: true,  shadowSize: 1024, samples: 0,
+    tree: { radialSegments: 6, curveSegments: 7, twigSegments: 2, needleRings: 2, needlesPerMeter: 111, needleBudget: 110000,
+      snowSegments: 5, foliageShadows: true, lodDistance: 4.5, farDensity: 0.89 } },
+  High:   { renderScale: 1,    maxPixelRatio: 2,   hdr: true,  bloom: true,  bloomScale: 0.65, shadow: true,  shadowSize: 2048, samples: 4,
+    tree: { radialSegments: 8, curveSegments: 9, twigSegments: 3, needleRings: 3, needlesPerMeter: 204, needleBudget: 200000,
+      snowSegments: 7, foliageShadows: true, lodDistance: 4.8, farDensity: 0.87 } },
+  Ultra:  { renderScale: 1,    maxPixelRatio: 2,   hdr: true,  bloom: true,  bloomScale: 1,    shadow: true,  shadowSize: 4096, samples: 8,
+    tree: { radialSegments: 10, curveSegments: 11, twigSegments: 4, needleRings: 4, needlesPerMeter: 295, needleBudget: 290000,
+      snowSegments: 9, foliageShadows: true, lodDistance: 6.1, farDensity: 0.90 } },
 } satisfies Record<string, {
   renderScale: number; maxPixelRatio: number; hdr: boolean; bloom: boolean;
-  bloomScale: number; shadow: boolean; shadowSize: number; samples: number;
+  bloomScale: number; shadow: boolean; shadowSize: number; samples: number; tree: TreeQuality;
 }>;
 
 export type Quality = keyof typeof qualityPresets;

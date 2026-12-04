@@ -1,8 +1,19 @@
 import { Engine } from '../core/Engine';
+import type { SceneFactories } from '../scene/SceneManager';
+import { ChristmasTreeScene } from '../scene/tree/ChristmasTreeScene';
+import { treeCameraPresets } from '../scene/tree/TreeCamera';
+import type { CrownStyle, TreeConfig } from '../scene/tree/TreeConfig';
+import type { TreeDebugOptions, TreeOverlay } from '../scene/tree/TreeDebug';
+import { ChristmasLab } from '../scene/validation/ChristmasLab';
 import { SettingsManager, type Settings } from '../settings/SettingsManager';
 import { DebugPanel } from '../ui/DebugPanel';
 
 const instances = new WeakMap<HTMLElement, Application>();
+const scenes = {
+  lab: (renderer) => new ChristmasLab(renderer),
+  tree: (renderer, events) => new ChristmasTreeScene(renderer, events),
+} satisfies SceneFactories;
+type SceneId = keyof typeof scenes;
 
 export class Application {
   private engine?: Engine;
@@ -14,7 +25,12 @@ export class Application {
   private readonly panel: HTMLElement;
   private readonly message: HTMLElement;
   private readonly retry: HTMLButtonElement;
-  private readonly captureMode = new URLSearchParams(location.search).has('capture');
+  private readonly treeCamera: HTMLSelectElement;
+  private readonly treeForm: HTMLFormElement;
+  private readonly treeDebug: HTMLFormElement;
+  private readonly params = new URLSearchParams(location.search);
+  private readonly captureMode = this.params.has('capture');
+  private sceneId: SceneId;
 
   static mount(root: HTMLElement) {
     const existing = instances.get(root);
@@ -25,14 +41,25 @@ export class Application {
   }
 
   private constructor(private readonly root: HTMLElement) {
+    const requested = this.params.get('scene');
+    this.sceneId = requested === 'lab' || (this.captureMode && requested !== 'tree') ? 'lab' : 'tree';
     this.settings = new SettingsManager(!this.captureMode);
+    const captureQuality = this.params.get('quality');
+    if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
     this.form = root.querySelector('form')!;
     this.panel = root.querySelector('#lab-panel')!;
     this.message = root.querySelector('#render-status')!;
     this.retry = root.querySelector('#retry')!;
+    this.treeCamera = root.querySelector('#tree-camera')!;
+    this.treeForm = root.querySelector('#tree-options')!;
+    this.treeDebug = root.querySelector('#tree-debug')!;
+    this.treeCamera.replaceChildren(...Object.entries(treeCameraPresets).map(([id, label]) => new Option(label, id)));
     this.debug = new DebugPanel(root.querySelector('#statistics')!);
     const options = { signal: this.listeners.signal };
-    root.querySelector('#reset-camera')!.addEventListener('click', () => this.engine?.resetCamera(), options);
+    root.querySelector('#reset-camera')!.addEventListener('click', () => {
+      this.engine?.resetCamera();
+      this.syncTreeControls();
+    }, options);
     root.querySelector('#reset-settings')!.addEventListener('click', () => {
       this.settings.reset();
       this.apply();
@@ -44,6 +71,20 @@ export class Application {
         : { [input.name]: input.type === 'checkbox' ? input.checked : input.valueAsNumber };
       this.settings.update(patch);
       this.apply();
+    }, options);
+    this.treeCamera.addEventListener('change', () => this.engine?.setCameraPreset(this.treeCamera.value), options);
+    this.treeForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(this.treeForm);
+      void this.regenerateTree({
+        seed: Number(data.get('seed')), crownProfile: data.get('profile') as CrownStyle, snowCoverage: Number(data.get('snow')),
+      }, true).catch(() => {});
+    }, options);
+    this.treeDebug.addEventListener('change', () => {
+      const data = new FormData(this.treeDebug);
+      this.setTreeDebug({
+        overlay: data.get('overlay') as TreeOverlay, wood: data.has('wood'), needles: data.has('needles'), snow: data.has('snow'),
+      });
     }, options);
     document.addEventListener('visibilitychange', () => this.visibility(), options);
     window.addEventListener('pagehide', (event) => {
@@ -80,8 +121,10 @@ export class Application {
     try {
       const engine = new Engine(canvas, this.settings.current, (message, failed) => {
         this.showStatus(message, failed);
-      }, () => this.refreshDebug());
+      }, () => this.refreshDebug(), scenes, this.sceneId, this.captureMode);
       this.engine = engine;
+      this.updateSceneUI();
+      if (this.sceneId === 'tree') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});
       this.visibility();
       engine.start();
       this.updateMotion();
@@ -92,6 +135,17 @@ export class Application {
           settings: (patch) => { this.settings.update(patch); this.apply(); },
           capture: (seconds = 0) => engine.capture(seconds),
           remount: () => { this.dispose(); return Application.mount(this.root); },
+          switchScene: async (id) => {
+            engine.switchScene(id);
+            this.sceneId = id;
+            this.updateSceneUI();
+            if (id === 'tree') await this.treeScene.settled();
+            this.syncTreeControls();
+          },
+          camera: (preset) => { engine.setCameraPreset(preset); this.syncTreeControls(); },
+          treeOptions: (patch, force) => this.regenerateTree(patch, force),
+          treeDebug: (patch) => this.setTreeDebug(patch),
+          ready: () => this.sceneId === 'tree' ? this.treeScene.settled() : Promise.resolve(),
         };
         engine.capture(0);
       }
@@ -133,7 +187,46 @@ export class Application {
       else control.value = String(value);
     }
     this.panel.querySelector('dl')!.hidden = !settings.debug;
+    this.treeDebug.hidden = this.sceneId !== 'tree' || !settings.debug;
     this.refreshDebug(true);
+  }
+
+  private get treeScene() {
+    const scene = this.engine?.scenes.current;
+    if (!(scene instanceof ChristmasTreeScene)) throw new Error('Select the procedural tree scene first');
+    return scene;
+  }
+
+  private async regenerateTree(patch: Partial<Omit<TreeConfig, 'quality'>>, force = false) {
+    if (!this.engine) return;
+    await this.treeScene.regenerate(patch, force);
+    this.syncTreeControls();
+  }
+
+  private setTreeDebug(patch: Partial<TreeDebugOptions>) {
+    const scene = this.treeScene;
+    scene.setDebug(patch);
+    this.engine?.configure(this.settings.current);
+  }
+
+  private updateSceneUI() {
+    const tree = this.sceneId === 'tree';
+    this.root.dataset.scene = this.sceneId;
+    for (const element of this.root.querySelectorAll<HTMLElement>('[data-lab]')) element.hidden = tree;
+    for (const element of this.root.querySelectorAll<HTMLElement>('[data-tree]')) element.hidden = !tree;
+    this.treeDebug.hidden = !tree || !this.settings.current.debug;
+    this.root.querySelector('canvas')!.setAttribute('aria-label', tree ? 'A procedural fir tree rendered in 3D' : 'Gold Christmas star and ornaments rendered in 3D');
+    this.syncTreeControls();
+  }
+
+  private syncTreeControls() {
+    const scene = this.engine?.scenes.current;
+    if (!(scene instanceof ChristmasTreeScene) || !scene.model) return;
+    const config = scene.model.config;
+    this.treeCamera.value = this.engine!.camera.presetName;
+    (this.treeForm.elements.namedItem('seed') as HTMLInputElement).valueAsNumber = config.seed;
+    (this.treeForm.elements.namedItem('profile') as HTMLSelectElement).value = config.crownProfile;
+    (this.treeForm.elements.namedItem('snow') as HTMLSelectElement).value = String(config.snowCoverage);
   }
 
   private refreshDebug(force = false) {
@@ -148,6 +241,11 @@ declare global {
       settings(patch: Partial<Settings>): void;
       capture(seconds?: number): void;
       remount(): Application;
+      switchScene(id: SceneId): Promise<void>;
+      camera(preset: string): void;
+      treeOptions(patch: Partial<Omit<TreeConfig, 'quality'>>, force?: boolean): Promise<void>;
+      treeDebug(patch: Partial<TreeDebugOptions>): void;
+      ready(): Promise<void>;
     };
   }
 }

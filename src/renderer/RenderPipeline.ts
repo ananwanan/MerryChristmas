@@ -23,7 +23,7 @@ export class RenderPipeline {
   configure(settings: Readonly<Settings>, preset: QualityPreset, scene: Scene, camera: Camera) {
     const { three, capabilities } = this.renderer;
     three.toneMappingExposure = settings.exposure;
-    three.shadowMap.enabled = preset.shadow;
+    three.shadowMap.enabled = preset.shadow && settings.shadows;
     if (!settings.postProcessing || !capabilities.hdr || !preset.hdr) {
       this.dispose();
       return;
