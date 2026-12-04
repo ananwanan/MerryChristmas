@@ -1,4 +1,5 @@
 import { InstancedMesh, Line, Material, Mesh, Points, Texture, type Box3, type PerspectiveCamera, type Scene } from 'three';
+import type { ParticleLens } from '../particles/ParticleSystem';
 import type { CameraProfile } from '../camera/CameraManager';
 import type { Renderer } from '../renderer/Renderer';
 import type { Settings } from '../settings/SettingsManager';
@@ -15,7 +16,7 @@ export interface SceneModule {
   initialize(settings?: Readonly<Settings>): void;
   configure?(settings: Readonly<Settings>): void;
   diagnostics?(): DiagnosticRow[];
-  update(delta: number, elapsed: number, camera?: PerspectiveCamera): void;
+  update(delta: number, elapsed: number, camera?: PerspectiveCamera, lens?: ParticleLens): void;
   releaseGraphics?(): void;
   restore(): void;
   dispose(): void;
@@ -62,12 +63,15 @@ export class SceneManager {
     previous?.dispose();
   }
 
-  update(delta: number, elapsed: number, camera: PerspectiveCamera) { this.active?.update(delta, elapsed, camera); }
+  update(delta: number, elapsed: number, camera: PerspectiveCamera, lens: ParticleLens) {
+    this.active?.update(delta, elapsed, camera, lens);
+  }
   restore() { this.active?.restore(); }
 
   releaseGraphics() {
     const current = this.active;
     if (!current) return;
+    current.releaseGraphics?.();
     // Release old renderer registrations while the old context is lost. The CPU-side
     // attributes and textures stay with the scene for Three's lazy upload on restore.
     const resources = new Set<{ dispose(): void }>();
@@ -84,7 +88,6 @@ export class SceneManager {
       }
     });
     for (const resource of resources) resource.dispose();
-    current.releaseGraphics?.();
   }
 
   dispose() {

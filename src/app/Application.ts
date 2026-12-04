@@ -191,6 +191,7 @@ export class Application {
       else control.value = String(value);
     }
     this.panel.querySelector('dl')!.hidden = !settings.debug;
+    this.form.querySelector<HTMLElement>('[data-particle-debug]')!.hidden = !settings.debug;
     this.treeDebug.hidden = this.sceneId !== 'tree' || !settings.debug;
     this.refreshDebug(true);
   }

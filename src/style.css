@@ -91,8 +91,8 @@ input { accent-color: #dab273; }
 input[type="range"] { width: 6.5rem; }
 .advanced > div { display: grid; gap: .6rem; padding: .65rem .25rem .25rem; }
 .advanced input[type="number"] { width: 5.25rem; }
-#statistics { display: grid; grid-template-columns: auto 1fr; gap: .35rem .65rem; padding-top: .7rem; border-top: 1px solid #685844; }
-dt { color: #b6c5d8; }
+#statistics { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: .35rem .65rem; padding-top: .7rem; border-top: 1px solid #685844; }
+dt { color: #b6c5d8; overflow-wrap: anywhere; }
 dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .status {
   position: absolute;
