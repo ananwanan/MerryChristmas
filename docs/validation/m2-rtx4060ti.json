@@ -1,0 +1,678 @@
+{
+  "date": "2026-12-05",
+  "platform": "win32 10.0.26300",
+  "browser": "158.0.4370.45",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "driver": "621.40",
+  "sampleSeconds": 30,
+  "warmupSeconds": 2,
+  "notes": [
+    "Scenario records are copied from runner standard output. The final Low direct-path sample was collected after the sky material fix. The other rows use the same HDR sky/fog path and tree geometry before that fix.",
+    "Churn ranges and resource counts measured by the runner are summarized in M2.md."
+  ],
+  "scenarios": [
+    {
+      "name": "Low 1080p",
+      "quality": "Low",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 147.11418339302074,
+        "frameMs": 6.797441123188406,
+        "p95Ms": 7.100000023841858,
+        "p99Ms": 7.5,
+        "cpuMs": 0.2610821830543534,
+        "gpuMs": 2.065722909941519,
+        "frame": 4863,
+        "calls": 16,
+        "triangles": 509148,
+        "points": 0,
+        "lines": 0,
+        "geometries": 5,
+        "textures": 5,
+        "width": 1440,
+        "height": 810,
+        "dpr": 0.75,
+        "samples": 4416,
+        "gpuSamples": 4275
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-d3503300",
+        "height": 4.5,
+        "width": 2.9449414783701044,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 56000,
+        "renderedNeedles": 51514,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 125.20000004768372,
+        "assemblyMs": 0.3999999761581421,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Low"
+      },
+      "drawingBuffer": [
+        1440,
+        810
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": false,
+      "bloom": false,
+      "msaaSamples": 1,
+      "shadows": false
+    },
+    {
+      "name": "Medium 1080p",
+      "quality": "Medium",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 180.01113196010544,
+        "frameMs": 5.555211997787018,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.899999976158142,
+        "cpuMs": 0.3917993338008317,
+        "gpuMs": 5.328173322554573,
+        "frame": 92436,
+        "calls": 30,
+        "triangles": 799154,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 20,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5401,
+        "gpuSamples": 1237
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-9a8c4205",
+        "height": 4.5,
+        "width": 2.9481080362197023,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 110000,
+        "renderedNeedles": 97895,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 168.79999995231628,
+        "assemblyMs": 1.100000023841858,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Medium"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 0,
+      "shadows": true
+    },
+    {
+      "name": "High 1080p",
+      "quality": "High",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 180.01413182565247,
+        "frameMs": 5.555119422338027,
+        "p95Ms": 5.799999952316284,
+        "p99Ms": 6,
+        "cpuMs": 0.43828211802546513,
+        "gpuMs": 5.202789615154535,
+        "frame": 178986,
+        "calls": 30,
+        "triangles": 1274990,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 20,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5401,
+        "gpuSamples": 1003
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 229.40000009536743,
+        "assemblyMs": 1.0999999046325684,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true
+    },
+    {
+      "name": "Ultra 1080p",
+      "quality": "Ultra",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 179.94507325844768,
+        "frameMs": 5.557251342823603,
+        "p95Ms": 5.800000071525574,
+        "p99Ms": 6.199999928474426,
+        "cpuMs": 0.48807407399018604,
+        "gpuMs": 5.416126785185192,
+        "frame": 265491,
+        "calls": 30,
+        "triangles": 1820638,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 20,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5399,
+        "gpuSamples": 1080
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 260994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 323,
+        "assemblyMs": 1.100000023841858,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Ultra"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 8,
+      "shadows": true
+    },
+    {
+      "name": "High 720p",
+      "width": 1280,
+      "height": 720,
+      "cssViewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "stats": {
+        "fps": 180.0075961008113,
+        "frameMs": 5.555321117893052,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.899999976158142,
+        "cpuMs": 0.5336972616011791,
+        "gpuMs": 5.420965415384614,
+        "frame": 352116,
+        "calls": 30,
+        "triangles": 1274990,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 20,
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612,
+        "samples": 5403,
+        "gpuSamples": 1300
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 256.89999997615814,
+        "assemblyMs": 0.3999999761581421,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1280,
+        720
+      ],
+      "cssCanvas": [
+        1280,
+        720
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true
+    },
+    {
+      "name": "High 1440p",
+      "width": 2560,
+      "height": 1440,
+      "cssViewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "stats": {
+        "fps": 179.7766290383679,
+        "frameMs": 5.562458286981119,
+        "p95Ms": 5.800000071525574,
+        "p99Ms": 6.200000047683716,
+        "cpuMs": 0.49579239991995006,
+        "gpuMs": 5.338369769911506,
+        "frame": 438516,
+        "calls": 30,
+        "triangles": 1274990,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 20,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 5394,
+        "gpuSamples": 904
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 256.89999997615814,
+        "assemblyMs": 0.3999999761581421,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "cssCanvas": [
+        2560,
+        1440
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true
+    },
+    {
+      "name": "High macro / regions",
+      "camera": "macro",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 178.84515415244232,
+        "frameMs": 5.591429103791258,
+        "p95Ms": 5.899999976158142,
+        "p99Ms": 6.5,
+        "cpuMs": 0.4937779433059266,
+        "gpuMs": 5.39368623608018,
+        "frame": 524556,
+        "calls": 27,
+        "triangles": 4407414,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 20,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5367,
+        "gpuSamples": 898
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 191420,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 256.89999997615814,
+        "assemblyMs": 0.3999999761581421,
+        "visibleBatches": 9,
+        "closeBatches": 9,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true
+    },
+    {
+      "name": "High macro / whole tree",
+      "camera": "macro",
+      "foliagePartition": "whole",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 180.01053199956618,
+        "frameMs": 5.555230512859159,
+        "p95Ms": 5.800000071525574,
+        "p99Ms": 6.100000023841858,
+        "cpuMs": 0.46318030339706745,
+        "gpuMs": 5.399866203327166,
+        "frame": 611136,
+        "calls": 19,
+        "triangles": 4579014,
+        "points": 0,
+        "lines": 0,
+        "geometries": 6,
+        "textures": 20,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5401,
+        "gpuSamples": 1082
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-ddbc65cc",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 200000,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 269,
+        "assemblyMs": 0.5999999046325684,
+        "visibleBatches": 1,
+        "closeBatches": 1,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true
+    },
+    {
+      "name": "High / shadows off",
+      "shadows": false,
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 180.01140072190265,
+        "frameMs": 5.555203703708119,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.900000095367432,
+        "cpuMs": 0.41540455363499107,
+        "gpuMs": 5.100546027722772,
+        "frame": 697671,
+        "calls": 30,
+        "triangles": 1274990,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 18,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 5400,
+        "gpuSamples": 1010
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 237.10000002384186,
+        "assemblyMs": 0.8000000715255737,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4
+    },
+    {
+      "name": "High / orbit",
+      "orbit": true,
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 148.88668217303743,
+        "frameMs": 6.716517457470045,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 0.5102931302141679,
+        "gpuMs": 3.9769356715231923,
+        "frame": 770226,
+        "calls": 30,
+        "triangles": 1274990,
+        "points": 0,
+        "lines": 0,
+        "geometries": 7,
+        "textures": 20,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 4468,
+        "gpuSamples": 3775
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 237.10000002384186,
+        "assemblyMs": 0.8000000715255737,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true
+    }
+  ],
+  "initialLowSample": {
+    "name": "Low 1080p",
+    "quality": "Low",
+    "cssViewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "stats": {
+      "fps": 179.978402591546,
+      "frameMs": 5.556222222226637,
+      "p95Ms": 5.899999976158142,
+      "p99Ms": 6.299999952316284,
+      "cpuMs": 0.31940381404669765,
+      "gpuMs": 1.3735278316559942,
+      "frame": 5913,
+      "calls": 16,
+      "triangles": 509148,
+      "points": 0,
+      "lines": 0,
+      "geometries": 5,
+      "textures": 5,
+      "width": 1440,
+      "height": 810,
+      "dpr": 0.75,
+      "samples": 5400,
+      "gpuSamples": 1093
+    },
+    "tree": {
+      "seed": 20261204,
+      "signature": "m2.1-d3503300",
+      "height": 4.5,
+      "width": 2.9449414783701044,
+      "primary": 126,
+      "secondary": 1500,
+      "tertiary": 9799,
+      "logicalNeedles": 680175,
+      "generatedNeedles": 56000,
+      "renderedNeedles": 51514,
+      "snowPatches": 326,
+      "attachments": 61,
+      "generationMs": 123.19999992847443,
+      "assemblyMs": 0.8000000715255737,
+      "visibleBatches": 12,
+      "closeBatches": 0,
+      "farBatches": 12,
+      "quality": "Low"
+    },
+    "drawingBuffer": [
+      1440,
+      810
+    ],
+    "cssCanvas": [
+      1920,
+      1080
+    ],
+    "hdr": false,
+    "bloom": false,
+    "msaaSamples": 1,
+    "shadows": false
+  },
+  "errors": []
+}

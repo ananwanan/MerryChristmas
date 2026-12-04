@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-M1 已实现 Christmas Rendering Lab。实时 WebGL 2 场景包含 M0 金色五角星、PBR 装饰球、阴影和 HDR Bloom。拖动可旋转视角，滚轮或双指手势可缩放。使用 **Reset view** 恢复初始构图，在 **Rendering settings** 中调整画质、曝光、主光及调试面板。
+M2 首页展示一棵由种子生成的冷杉，包含三级枝条、GPU 实例化松针和局部积雪。拖动旋转，使用滚轮或双指手势缩放，或通过相机菜单切换八种远近视角。展开 **Rendering settings** 可调整画质和光照、查看诊断数据。修改种子、树型或积雪后，点击 **Regenerate tree** 生成新树。
 
-![Christmas Rendering Lab 桌面 High 实拍](docs/screenshots/m1-desktop-high.png)
+![程序化冷杉桌面 High 实拍](docs/screenshots/m2-tree-three-quarter.png)
 
-参见 [M1 验收报告](docs/milestones/M1.md)和[渲染架构](docs/architecture/rendering-engine.md)。
+使用 `?scene=lab` 可打开原 Christmas Rendering Lab。参见 [M2 实现与验收证据](docs/milestones/M2.md)、[程序化树体架构](docs/architecture/procedural-tree.md)及 [M1 验收报告](docs/milestones/M1.md)。
 
 ## 开发规范
 
@@ -47,3 +47,5 @@ npm run preview
 ```
 
 静态构建输出在 `dist/`。参见[里程碑记录](docs/milestones/STATUS.md)和[技术选型](docs/architecture/technology-selection.md)。
+
+`npm run evidence:m2` 从正式构建生成 M2 截图。 `npm run perf:m2` 在已安装的 Microsoft Edge 中测量正式构建，并记录浏览器使用的 WebGL 渲染器和实际绘制分辨率。

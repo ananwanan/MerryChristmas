@@ -6,11 +6,11 @@ A cinematic, real-time 3D Christmas experience featuring procedural Christmas tr
 
 ## Project status
 
-M1 implements Christmas Rendering Lab, a real-time WebGL 2 still life with the M0 gold star, PBR ornaments, shadows and HDR Bloom. Drag or pinch to orbit, use the wheel to zoom, and select **Reset view** to return to the opening composition. **Rendering settings** contains quality, exposure, lighting and optional diagnostics.
+M2 opens on a seeded, procedural fir with a three-level branch skeleton, instanced needles and localized snow. Drag to orbit, pinch or scroll to zoom, and use **Camera view** for eight overview and close-up presets. **Rendering settings** contains quality, lighting and diagnostics. To generate a new tree, set the seed, crown style or snow coverage and select **Regenerate tree**.
 
-![Christmas Rendering Lab, desktop High](docs/screenshots/m1-desktop-high.png)
+![Procedural fir, desktop High](docs/screenshots/m2-tree-three-quarter.png)
 
-See the [M1 acceptance report](docs/milestones/M1.md) and [renderer architecture](docs/architecture/rendering-engine.md).
+Christmas Rendering Lab remains available at `?scene=lab`. See the [M2 implementation and evidence](docs/milestones/M2.md), [procedural tree architecture](docs/architecture/procedural-tree.md) and [M1 acceptance report](docs/milestones/M1.md).
 
 ## Development specification
 
@@ -51,3 +51,5 @@ npm run preview
 ```
 
 The build writes static files to `dist/`. See [milestone evidence](docs/milestones/STATUS.md) and the [technology selection](docs/architecture/technology-selection.md).
+
+`npm run evidence:m2` captures the production tree with Playwright. `npm run perf:m2` measures the production preview in installed Microsoft Edge and records its WebGL renderer and drawing buffer dimensions.
