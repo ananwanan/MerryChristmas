@@ -7,7 +7,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M0 | Foundation and technology selection | Local Acceptance Passed, merged to dev |
 | M1 | Core renderer | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
 | M2 | High-quality procedural Christmas tree | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
-| M3 | Materials, lighting and post-processing | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, Visual Review Passed, M3 CI Not Run |
+| M3 | Materials, lighting and post-processing | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, Visual Review Passed, CI Passed |
 | M4 | GPU particle systems | Pending |
 | M5 | Winter environment | Pending |
 | M6 | Christmas decorations | Pending |
@@ -53,4 +53,4 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - **Local Acceptance Passed** covers the production build and 29 Playwright tests in SwiftShader. Real WebGL context loss, HDR fallback, live DPR changes, scene replacement and on-demand rendering were exercised.
 - **Hardware Verified** on the RTX 4060 Ti. The primary 1080p and 1440p High runs reached 147.4 and 146.7 FPS. Resource cycling and context restore returned to the same warmed counts. [GPU measurements](../validation/m3-rtx4060ti.json).
 - **Visual Review Passed** for the recorded shots. Extreme snow close-ups retain recognizable clumps, and very fine distant needles can still shimmer. [Same-camera M2/M3 comparison](../screenshots/m3-m2-comparison.png).
-- **Not Run** for M3 GitHub Actions, physical mobile devices and non-Chromium engines.
+- **CI Passed** on the [M3 post-merge dev run](https://github.com/ananwanan/MerryChristmas/actions/runs/47406616184) for `85ab5c1`. Physical mobile devices and non-Chromium engines are **Not Run**.
