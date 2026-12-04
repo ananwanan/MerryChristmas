@@ -16,7 +16,7 @@ export class RibbonPath {
     turns = Number.isFinite(turns) ? Math.min(7, Math.max(2, turns)) : ribbonTurns;
     const phase = new SeededRandom(model.config.seed).fork(41).range(-Math.PI, Math.PI);
     const { height, maximumCrownRadius: radius } = model;
-    const base = model.basePosition;
+    const baseHeight = model.basePosition.y;
     const top = model.topAnchor;
     const position = new Vector3();
     const radii = new Float64Array(sampleCount);
@@ -25,7 +25,7 @@ export class RibbonPath {
 
     for (let i = 0; i < sampleCount; i++) {
       const u = i / (sampleCount - 1);
-      const y = height * (0.145 + u * 0.835 + 0.010 * Math.sin(u * tau * 3.1));
+      const y = baseHeight + (height - baseHeight) * (0.145 + u * 0.835 + 0.010 * Math.sin(u * tau * 3.1));
       const angle = phase + tau * turns * u + 0.12 * Math.sin(u * tau * 4.2);
       model.crownSurface(y, angle, position);
       radii[i] = model.crownRadius(y, angle);
@@ -52,7 +52,6 @@ export class RibbonPath {
         const finish = (u - 0.973) / 0.027;
         point.lerp(top, finish * finish * 0.82);
       }
-      point.y += base.y;
       if (i) distances[i] = distances[i - 1] + point.distanceTo(points[i - 1]);
     }
     this.length = distances[sampleCount - 1];

@@ -7,6 +7,7 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(viewport);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Merry Christmas' })).toBeVisible();

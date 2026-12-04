@@ -26,6 +26,8 @@ const settings = {
 const ribbonOnly = { snowEnabled: false, sparklesEnabled: false };
 const snowOnly = { magicRibbonEnabled: false, sparklesEnabled: false };
 const sparklesOnly = { magicRibbonEnabled: false, snowEnabled: false };
+const hardwareSettings = { ...settings, particlesEnabled: true, sparklesEnabled: true, magicRibbonEnabled: true,
+  snowEnabled: true, snowDensity: 0.85, windStrength: 0.55, particleSpeed: 1 };
 const lens = { aperture: 0.47, maxBlur: 18 };
 const paired = [
   { name: 'High 1080p' },
@@ -57,7 +59,7 @@ const shots = [
   { name: 'ribbon-detail', ribbon: 0.29, settings: ribbonOnly },
   { name: 'ribbon-trail', ribbon: 0.43, time: 4.75, settings: ribbonOnly },
   { name: 'sparkles', camera: 'top', settings: sparklesOnly, time: 3.25 },
-  ...['near', 'mid', 'far'].map((layer) => ({ name: 'snow-' + layer, layer, settings: snowOnly })),
+  ...['near', 'mid', 'far'].map((layer) => ({ name: 'snow-' + layer, layer, time: layer === 'near' ? 2.75 : undefined, settings: snowOnly })),
   { name: 'particles-off', settings: { particlesEnabled: false } },
   { name: 'particles-on' },
   { name: 'bloom-off', settings: { bloom: false } },
@@ -86,8 +88,9 @@ async function capture(page, shot, file, forcePose) {
     lab.camera(shot.camera ?? 'three-quarter');
     const scene = engine.scenes.current;
     const pose = engine.camera.state;
+    engine.camera.controls.maxPolarAngle = Math.PI / 2 + (shot.lowAngle ? 0.35 : 0.035);
     if (shot.lowAngle) {
-      pose.position[1] = 1.89;
+      pose.position[1] = 0.72;
       engine.camera.restore(pose);
     }
     if (shot.orbit) {
@@ -181,8 +184,13 @@ async function enrich(page, result) {
 }
 
 async function runCase(page, scenario) {
-  const result = await enrich(page, await measure(page, scenario, seconds, settings));
+  const result = await enrich(page, await measure(page, scenario, seconds, hardwareSettings));
   if (!result.stats.gpuSamples || result.glError) throw new Error('Invalid GPU sample: ' + JSON.stringify(result));
+  if (result.particles) {
+    const { particlesEnabled, magicRibbonEnabled, snowEnabled, sparklesEnabled } = { ...hardwareSettings, ...scenario.settings };
+    const expected = particlesEnabled ? Number(magicRibbonEnabled) + Number(sparklesEnabled) + 3 * Number(snowEnabled) : 0;
+    if (result.particles.drawCalls !== expected) throw new Error('Wrong particle configuration: ' + scenario.name);
+  }
   console.log(scenario.name + ' | ' + result.stats.fps.toFixed(1) + ' FPS | ' + result.stats.gpuMs.toFixed(3) + ' ms GPU');
   return result;
 }
@@ -246,7 +254,7 @@ async function stress(page) {
 }
 
 async function soak(page) {
-  await enrich(page, await measure(page, { name: 'High 1080p orbit warmup', orbit: true }, 1, settings));
+  await enrich(page, await measure(page, { name: 'High 1080p orbit warmup', orbit: true }, 1, hardwareSettings));
   const slices = [];
   for (let i = 0; i < 5; i++) {
     await page.evaluate(() => window.renderLab.engine.statistics.beginSample());
@@ -268,6 +276,36 @@ async function soak(page) {
   return { seconds: soakSeconds, slices };
 }
 
+async function captureOrbit(page) {
+  await page.setViewportSize({ width: 640, height: 360 });
+  const directory = output + '/orbit';
+  await mkdir(directory, { recursive: true });
+  await page.evaluate(async ({ seed, fixedTime, settings }) => {
+    const lab = window.renderLab;
+    lab.settings({ ...settings, quality: 'High' });
+    await lab.treeOptions({ seed, crownProfile: 'Natural', snowCoverage: 0.24 });
+    await lab.ready();
+    lab.camera('three-quarter');
+    lab.capture(fixedTime);
+    const { engine } = lab;
+    engine.loop.time.timeScale = 4;
+    engine.camera.controls.enableDamping = false;
+    engine.camera.controls.autoRotate = true;
+    engine.camera.controls.autoRotateSpeed = 12.5;
+  }, { seed, fixedTime, settings });
+  const poses = [];
+  const frameCount = 72;
+  for (let frame = 0; frame < frameCount; frame++) {
+    poses.push(await page.evaluate((frame) => {
+      const { engine } = window.renderLab;
+      if (frame) engine.step();
+      return { time: engine.loop.time.elapsedTime, pose: engine.camera.state };
+    }, frame));
+    await page.screenshot({ path: directory + '/' + String(frame).padStart(3, '0') + '.png', scale: 'css' });
+  }
+  return { directory, poses, frames: frameCount, fps: 15, viewport: page.viewportSize() };
+}
+
 await mkdir(output, { recursive: true });
 if (!hardware) await mkdir(shotsDir, { recursive: true });
 await withEvidence({ port, gpu, run: async ({ browser, open, errors, platform }) => {
@@ -280,7 +318,8 @@ await withEvidence({ port, gpu, run: async ({ browser, open, errors, platform })
       return { renderer, baseline };
     });
     if (!result) throw new Error('Set M4_BASELINE_DIST for the actual M3 build');
-    const metadata = { browser: browser.version(), platform, seed, fixedTime, errors, warmupSeconds, sampleSeconds: seconds };
+    const metadata = { date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' }),
+      browser: browser.version(), platform, seed, fixedTime, errors, warmupSeconds, sampleSeconds: seconds };
     await writeFile(output + '/baseline.json', JSON.stringify({ ...metadata, ...result }, null, 2) + '\n');
     return;
   }
@@ -315,6 +354,8 @@ await withEvidence({ port, gpu, run: async ({ browser, open, errors, platform })
       }
       if (!report.scenarios.length) throw new Error('No performance case matched M4_SCENARIO');
     }
+  } else if (flags.has('--orbit-frames')) {
+    report.orbit = await captureOrbit(page);
   } else {
     report.screenshots = [];
     for (const shot of shots.filter(({ name }) => !process.env.M4_SHOT || name.includes(process.env.M4_SHOT))) {
@@ -329,7 +370,8 @@ await withEvidence({ port, gpu, run: async ({ browser, open, errors, platform })
     if (current) report.comparison = await comparison(browser, errors, current);
   }
   const reportName = flags.has('--soak') ? 'soak' : flags.has('--stress') ? 'stress' :
-    flags.has('--costs') ? 'costs' : hardware ? 'matrix' : flags.has('--draft') ? 'draft' : 'captures';
+    flags.has('--costs') ? 'costs' : hardware ? 'matrix' : flags.has('--draft') ? 'draft' :
+      flags.has('--orbit-frames') ? 'orbit' : 'captures';
   await writeFile(output + '/' + reportName + '.json', JSON.stringify(report, null, 2) + '\n');
   await context.close();
 } });

@@ -54,7 +54,19 @@ test('all emitters affect real pixels and capture seeks are independent of frame
     const sparkles = take(1.25);
     lab.settings({ sparklesEnabled: false, snowEnabled: true });
     const snow = take(1.25);
-    return {
+    lab.settings({ windStrength: 0 });
+    const calm = take(5.5);
+    lab.settings({ windStrength: 1.55 });
+    const windChange = diff(calm, take(5.5));
+    lab.settings({ windStrength: 0.55 });
+    const debugChanges = (['color', 'alpha', 'depth'] as const).map((particleView) => {
+      lab.settings({ debug: true, particleView });
+      return diff(snow, take(1.25));
+    });
+    lab.settings({ debug: false });
+    lab.capture(Number.MAX_VALUE);
+    const overflow = scene.particles.statistics.time;
+    return { debugChanges, windChange, overflow,
       repeat: diff(first, repeated), motion: diff(first, other), effects: [ribbon, sparkles, snow].map((p) => diff(off, p)),
       occlusion: diff(ribbon, unrestricted), offCalls, ribbonCalls, empty, continuous: scene.continuous,
       hdr: lab.engine.pipeline.hdr, error: gl.getError(), particleVisible: scene.particles.statistics.visible,
@@ -64,6 +76,9 @@ test('all emitters affect real pixels and capture seeks are independent of frame
   expect(result.motion).toBeGreaterThan(50);
   for (const effect of result.effects) expect(effect).toBeGreaterThan(10);
   expect(result.occlusion).toBeGreaterThan(10);
+  expect(result.debugChanges.every((count) => count > 10)).toBe(true);
+  expect(result.overflow).toBe(0);
+  expect(result.windChange).toBeGreaterThan(10);
   expect(result.ribbonCalls - result.offCalls).toBe(1);
   expect(result.empty).toMatchObject({ drawCalls: 0, active: false, state: 'Disabled' });
   expect(result).toMatchObject({ continuous: true, hdr: false, error: 0, particleVisible: null });
@@ -86,6 +101,9 @@ test('HDR, bloom, AO, DOF, quality and an incomplete HDR target retain particle 
     lab.settings({ depthOfField: true, autoFocus: false, focusDistance: 0.82 });
     lab.capture(1.25);
     const high = state();
+    const shadows = scene.lighting.diagnostics().shadowUpdates;
+    lab.capture(4.75);
+    const particleShadowUpdates = scene.lighting.diagnostics().shadowUpdates - shadows;
     lab.settings({ bloom: false, ambientOcclusion: false, antialiasing: false });
     lab.capture(1.25);
     const bare = state();
@@ -107,7 +125,7 @@ test('HDR, bloom, AO, DOF, quality and an incomplete HDR target retain particle 
     lab.settings({ postProcessing: true, debug: true, particleView: 'depth' });
     lab.capture(1.25);
     const debug = state();
-    return { high, bare, fallback, changed, debug };
+    return { high, bare, fallback, changed, debug, particleShadowUpdates };
   });
   expect(actual.high).toMatchObject({ hdr: true, ao: true, bloom: true, dof: true, draws: 5, error: 0 });
   expect(actual.bare).toMatchObject({ hdr: true, ao: false, bloom: false, dof: true, samples: 0, draws: 5, error: 0 });
@@ -115,6 +133,7 @@ test('HDR, bloom, AO, DOF, quality and an incomplete HDR target retain particle 
   expect(actual.changed.map(({ quality }) => quality)).toEqual(['Low', 'Medium', 'Ultra']);
   for (const state of [...actual.changed, actual.debug]) expect(state).toMatchObject({ stablePath: true, error: 0, draws: 5 });
   expect(actual.debug.hdr).toBe(true);
+  expect(actual.particleShadowUpdates).toBe(0);
   expect(errors).toEqual([]);
 });
 

@@ -184,7 +184,8 @@ export class ParticleSystem {
 
   update(elapsed: number, lens?: ParticleLens) {
     if (!this.settings || !this.graphics) return;
-    this.time = elapsed * this.settings.particleSpeed;
+    const seconds = elapsed * this.settings.particleSpeed;
+    this.time = Number.isFinite(Math.fround(seconds)) ? seconds : 0;
     if (this.drawCalls === 0) return;
     for (const kind of particleKinds) {
       const { uniforms } = this.graphics.emitters[kind];

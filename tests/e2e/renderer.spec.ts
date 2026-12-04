@@ -145,6 +145,7 @@ test('mobile backing resolution honors the device DPR cap', async ({ browser }) 
 });
 
 test('settings and diagnostics persist and restore defaults', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await start(page, false);
   const panel = page.getByText('Rendering settings', { exact: true });
   await panel.click();
