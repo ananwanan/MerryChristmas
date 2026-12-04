@@ -83,6 +83,9 @@ test('HDR, bloom, DPR and repeated scene and quality changes', async ({ page }) 
   const result = await page.evaluate(() => {
     const lab = window.renderLab!;
     const { engine } = lab;
+    // The composer lazily allocates each ping-pong target on first use.
+    lab.capture(0);
+    lab.capture(0);
     const baseline = engine.statistics.snapshot();
     const available = engine.renderer.capabilities.hdr;
     const original = engine.scenes.current;
@@ -103,6 +106,8 @@ test('HDR, bloom, DPR and repeated scene and quality changes', async ({ page }) 
     lab.settings({ postProcessing: false });
     const direct = !engine.pipeline.hdr && !engine.pipeline.bloomEnabled;
     lab.settings({ postProcessing: true, bloom: true });
+    lab.capture(0);
+    lab.capture(0);
     return {
       available, tiers, bloomOff, direct, swapped: original !== engine.scenes.current,
       start: [baseline.geometries, baseline.textures],
