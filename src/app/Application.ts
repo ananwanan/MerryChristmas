@@ -1,4 +1,5 @@
 import { Engine } from '../core/Engine';
+import { ChristmasLab } from '../scene/validation/ChristmasLab';
 import { SettingsManager, type Settings } from '../settings/SettingsManager';
 import { DebugPanel } from '../ui/DebugPanel';
 
@@ -80,7 +81,7 @@ export class Application {
     try {
       const engine = new Engine(canvas, this.settings.current, (message, failed) => {
         this.showStatus(message, failed);
-      }, () => this.refreshDebug());
+      }, () => this.refreshDebug(), { lab: (renderer) => new ChristmasLab(renderer) }, 'lab');
       this.engine = engine;
       this.visibility();
       engine.start();

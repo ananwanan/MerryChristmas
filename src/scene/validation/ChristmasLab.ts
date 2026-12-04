@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, FogExp2, Group,
+  Box3, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, FogExp2, Group, Vector3,
   Mesh, Points, PointsMaterial, RingGeometry, Scene, SphereGeometry, TorusGeometry,
   type BufferGeometry as Geometry, type Material,
 } from 'three';
@@ -9,6 +9,8 @@ import type { Renderer } from '../../renderer/Renderer';
 import { ResourceManager } from '../../resources/ResourceManager';
 import { createStarGeometry } from '../foundation';
 import type { SceneModule } from '../SceneManager';
+import { qualityPresets } from '../../settings/QualityPreset';
+import type { Settings } from '../../settings/SettingsManager';
 
 const night = '#0d1729';
 
@@ -21,8 +23,10 @@ function randomGenerator() {
 }
 
 export class ChristmasLab implements SceneModule {
+  readonly id = 'lab';
   readonly scene = new Scene();
-  readonly lighting: Lighting;
+  readonly bounds = new Box3(new Vector3(-2.59, -0.27, -2.59), new Vector3(2.59, 3.2, 2.59));
+  private readonly lighting: Lighting;
   private readonly owner = new ResourceManager();
   private readonly stillLife = new Group();
   private readonly star = new Group();
@@ -119,6 +123,11 @@ export class ChristmasLab implements SceneModule {
   update(_delta: number, elapsed: number) {
     this.star.position.y = 2.29 + Math.sin(elapsed * 0.75) * 0.12;
     this.star.rotation.set(-0.12, -0.23 + 0.34 * Math.sin(elapsed * 0.43), -0.09 + 0.07 * Math.sin(elapsed * 0.61));
+  }
+
+  configure(settings: Readonly<Settings>) {
+    const preset = qualityPresets[settings.quality];
+    this.lighting.configure(preset, settings.keyIntensity, settings.shadows);
   }
 
   restore() { this.lighting.rebuildEnvironment(); }

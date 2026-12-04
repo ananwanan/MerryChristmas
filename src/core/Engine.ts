@@ -3,8 +3,7 @@ import { Renderer } from '../renderer/Renderer';
 import { RenderPipeline } from '../renderer/RenderPipeline';
 import { RenderStatistics } from '../renderer/RenderStatistics';
 import { ResourceManager } from '../resources/ResourceManager';
-import { SceneManager } from '../scene/SceneManager';
-import { ChristmasLab } from '../scene/validation/ChristmasLab';
+import { SceneManager, type SceneFactories } from '../scene/SceneManager';
 import { qualityPresets } from '../settings/QualityPreset';
 import type { Settings } from '../settings/SettingsManager';
 import { FrameLoop } from './FrameLoop';
@@ -17,7 +16,6 @@ export class Engine {
   readonly pipeline: RenderPipeline;
   readonly statistics: RenderStatistics;
   readonly loop: FrameLoop;
-  private lab: ChristmasLab;
   private contextLost = false;
   private disposed = false;
   private width = 0;
@@ -30,6 +28,8 @@ export class Engine {
     private settings: Readonly<Settings>,
     private readonly status: (message: string, failed?: boolean) => void,
     private readonly report: () => void,
+    factories: SceneFactories,
+    initialScene: string,
   ) {
     const owner = this.owner;
     try {
@@ -42,9 +42,8 @@ export class Engine {
         if (window.devicePixelRatio !== this.dpr) this.resize();
         this.draw(time.deltaTime, time.elapsedTime);
       }));
-      this.lab = new ChristmasLab(this.renderer);
-      this.scenes.switchTo(this.lab);
-      this.configure(settings);
+      for (const [id, create] of Object.entries(factories)) this.scenes.register(id, () => create(this.renderer));
+      this.switchScene(initialScene);
       canvas.addEventListener('webglcontextlost', this.onLost);
       canvas.addEventListener('webglcontextrestored', this.onRestored);
       owner.defer(() => {
@@ -67,21 +66,43 @@ export class Engine {
   step() { if (!this.contextLost) this.loop.step(); }
 
   configure(settings: Readonly<Settings>) {
+    if (this.contextLost || this.disposed) {
+      this.settings = settings;
+      return;
+    }
+    const active = this.scenes.current;
+    if (!active) return;
+    const previousProfile = active.cameraProfile;
+    active.configure?.(settings);
     this.settings = settings;
-    if (this.contextLost || this.disposed) return;
+    if (active.cameraProfile !== previousProfile) this.camera.setProfile(active.cameraProfile);
+    this.configurePipeline(active.scene);
+  }
+
+  private configurePipeline(scene: NonNullable<SceneManager['current']>['scene']) {
+    const settings = this.settings;
     const preset = qualityPresets[settings.quality];
-    this.lab.lighting.configure(preset, settings.keyIntensity);
     this.resize(false);
-    this.pipeline.configure(settings, preset, this.lab.scene, this.camera.camera);
+    this.pipeline.configure(settings, preset, scene, this.camera.camera);
     if (this.loop.time.paused) this.drawCurrent();
   }
 
   reloadScene() {
+    const id = this.scenes.current?.id;
+    if (id) this.switchScene(id, true);
+  }
+
+  switchScene(id: string, preserveCamera = false) {
     if (this.contextLost || this.disposed) return;
-    const next = new ChristmasLab(this.renderer);
-    this.scenes.switchTo(next);
-    this.lab = next;
-    this.configure(this.settings);
+    this.scenes.load(id, this.settings);
+    const current = this.scenes.current!;
+    this.camera.setProfile(current.cameraProfile, preserveCamera);
+    this.configurePipeline(current.scene);
+  }
+
+  setCameraPreset(name: string) {
+    this.camera.selectPreset(name);
+    if (this.loop.time.paused) this.drawCurrent();
   }
 
   resetCamera() {
@@ -125,7 +146,7 @@ export class Engine {
     this.statistics.begin(now);
     try {
       this.camera.update(delta);
-      this.scenes.update(delta, elapsed);
+      this.scenes.update(delta, elapsed, this.camera.camera);
       const scene = this.scenes.current?.scene;
       if (scene) this.pipeline.render(scene, this.camera.camera, delta);
       if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';

@@ -7,22 +7,64 @@ export interface CameraState {
   quaternion: [number, number, number, number];
 }
 
+export interface CameraPose {
+  readonly target: Vector3;
+  readonly direction: Vector3;
+  distance(aspect: number): number;
+}
+
+export interface CameraProfile {
+  readonly defaultPreset: string;
+  readonly presets: Readonly<Record<string, CameraPose>>;
+  readonly minDistance: number;
+  readonly maxDistance: number;
+  readonly minPolarAngle: number;
+  readonly maxPolarAngle: number;
+  readonly near: number;
+  readonly far: number;
+}
+
+const labCamera: CameraProfile = {
+  defaultPreset: 'default',
+  presets: {
+    default: {
+      target: new Vector3(0, 1.37, 0), direction: new Vector3(0, 3.2, 10).normalize(),
+      distance: (aspect) => Math.max(9.35, 8.8 / Math.max(0.4, aspect)),
+    },
+  },
+  minDistance: 4.5, maxDistance: 24, minPolarAngle: 0.35,
+  maxPolarAngle: Math.PI / 2 - 0.04, near: 0.1, far: 60,
+};
+
 export class CameraManager {
   readonly camera = new PerspectiveCamera(35, 1, 0.1, 60);
   readonly controls: OrbitControls;
-  private readonly target = new Vector3(0, 1.37, 0);
-  private readonly direction = new Vector3(0, 3.2, 10).normalize();
+  private profile = labCamera;
+  private preset = labCamera.defaultPreset;
   private fittedDistance = 0;
 
   constructor(canvas: HTMLCanvasElement) {
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.enablePan = false;
-    this.controls.minDistance = 4.5;
-    this.controls.maxDistance = 24;
-    this.controls.minPolarAngle = 0.35;
-    this.controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    this.reset();
+    this.setProfile();
+  }
+
+  get presetName() { return this.preset; }
+
+  setProfile(profile = labCamera, preservePose = false) {
+    this.profile = profile;
+    Object.assign(this.controls, {
+      minDistance: profile.minDistance, maxDistance: profile.maxDistance,
+      minPolarAngle: profile.minPolarAngle, maxPolarAngle: profile.maxPolarAngle,
+    });
+    this.camera.near = profile.near;
+    this.camera.far = profile.far;
+    this.camera.updateProjectionMatrix();
+    if (preservePose && Object.hasOwn(profile.presets, this.preset)) {
+      this.fittedDistance = this.distance();
+      this.controls.update(0);
+    } else this.reset();
   }
 
   resize(width: number, height: number) {
@@ -37,10 +79,17 @@ export class CameraManager {
   }
 
   reset() {
+    this.selectPreset(this.profile.defaultPreset);
+  }
+
+  selectPreset(name: string) {
+    if (!Object.hasOwn(this.profile.presets, name)) throw new Error('Unknown camera preset: ' + name);
+    this.preset = name;
+    const { target, direction } = this.profile.presets[name];
     this.fittedDistance = this.distance();
     this.clearMomentum();
-    this.controls.target.copy(this.target);
-    this.camera.position.copy(this.target).addScaledVector(this.direction, this.fittedDistance);
+    this.controls.target.copy(target);
+    this.camera.position.copy(target).addScaledVector(direction, this.fittedDistance);
     this.controls.update(0);
   }
 
@@ -68,5 +117,5 @@ export class CameraManager {
     this.controls.enableDamping = true;
   }
 
-  private distance() { return Math.max(9.35, 8.8 / Math.max(0.4, this.camera.aspect)); }
+  private distance() { return this.profile.presets[this.preset].distance(this.camera.aspect); }
 }

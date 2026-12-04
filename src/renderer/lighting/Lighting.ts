@@ -29,13 +29,14 @@ export class Lighting {
     scene.environmentIntensity = 0.22;
   }
 
-  configure(preset: QualityPreset, keyIntensity: number) {
+  configure(preset: QualityPreset, keyIntensity: number, shadows = true) {
     this.key.intensity = keyIntensity;
-    this.key.castShadow = preset.shadow;
+    const enabled = preset.shadow && shadows;
+    this.key.castShadow = enabled;
     const { maxTextureSize, maxRenderbufferSize } = this.renderer.capabilities;
     const size = Math.min(preset.shadowSize, maxTextureSize, maxRenderbufferSize);
     const shadow = this.key.shadow;
-    if (shadow.mapSize.x !== size || !preset.shadow) {
+    if (shadow.mapSize.x !== size || !enabled) {
       shadow.map?.dispose();
       shadow.map = null;
       shadow.mapSize.set(size, size);
