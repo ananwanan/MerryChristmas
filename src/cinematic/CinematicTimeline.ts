@@ -1,11 +1,11 @@
 export const chapters = [
-  { time: 0, title: 'Winter Arrival' },
-  { time: 10, title: 'The Christmas Tree Awakens' },
-  { time: 24, title: 'A Thousand Little Lights' },
-  { time: 36, title: 'The Golden Wish' },
-  { time: 46, title: "Coco's Christmas" },
-  { time: 66, title: 'A Little Surprise' },
-  { time: 77, title: 'Together, Always' },
+  { time: 0, preview: 3, title: 'Winter Arrival' },
+  { time: 10, preview: 18, title: 'The Christmas Tree Awakens' },
+  { time: 24, preview: 26, title: 'A Thousand Little Lights' },
+  { time: 36, preview: 45, title: 'The Golden Wish' },
+  { time: 46, preview: 54, title: "Coco's Christmas" },
+  { time: 66, preview: 73, title: 'A Little Surprise' },
+  { time: 77, preview: 90, title: 'Together, Always' },
 ] as const;
 
 export interface FilmCue {

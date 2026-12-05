@@ -60,6 +60,7 @@ export class CameraManager {
 
   applyFilm(frame: { position: Vector3; target: Vector3; fov: number; near: number; far: number;
     focus: number; focusScale: number }) {
+    if (!this.filmLens) this.clearMomentum();
     this.filmLens = frame;
     this.controls.enabled = false;
     const { camera } = this;

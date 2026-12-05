@@ -6,6 +6,7 @@ export async function validateM8(page) {
   requireHardware(adapter);
   await page.addStyleTag({ content: 'canvas { height:100%; mask-image:none }' });
   const results = [];
+  await mkdir('output/m8', { recursive: true });
   for (const scenario of [
     { name: 'Explore', size: [1920, 1080] },
     ...[['Arrival', 3], ['Ignition', 12], ['Needles', 25], ['Coco', 50], ['Gift', 68], ['Finale', 81]]
@@ -32,6 +33,8 @@ export async function validateM8(page) {
     });
     if (!measured.stats.samples) throw new Error('Missing sample for ' + scenario.name);
     results.push({ ...scenario, ...measured });
+    await writeFile('output/m8/hardware-partial.json', JSON.stringify({ adapter, results }, null, 2));
+    console.log(scenario.name, measured.buffer, measured.stats.samples, measured.stats.fps, measured.stats.p95Ms);
   }
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.evaluate(async () => {
@@ -71,6 +74,5 @@ export async function validateM8(page) {
     await restored;
     return { status: 'Restored', before, after: lab.film.state() };
   });
-  await mkdir('output/m8', { recursive: true });
   await writeFile('output/m8/hardware.json', JSON.stringify({ adapter, results, soak, recovery }, null, 2));
 }

@@ -136,4 +136,4 @@ export class CinematicControls {
   }
 }
 
-export const chapterTime = (index: number) => chapters[index]?.time;
+export const chapterTime = (index: number) => chapters[index]?.preview;

@@ -307,7 +307,8 @@ export class ChristmasTreeScene implements SceneModule {
     this.decoration?.update(elapsed, camera, this.film);
     this.particles.update(elapsed, lens, this.film);
     if (this.film) {
-      this.coco?.sampleFilm(elapsed, MathUtils.smoothstep(elapsed, 61, 66),
+      const rest = MathUtils.smoothstep(elapsed, 61, 66) * (1 - .24 * this.film.sparkles);
+      this.coco?.sampleFilm(elapsed, rest,
         MathUtils.smoothstep(elapsed, 53, 55) * (1 - MathUtils.smoothstep(elapsed, 55, 57)),
         this.decoration?.heroGift?.position, camera);
     } else this.coco?.update(elapsed, camera, this.particles.ribbon);

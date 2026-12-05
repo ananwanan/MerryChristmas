@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { seed, withEvidence } from './render-evidence-shared.mjs';
 import { validateM8 } from './m8-hardware-validation.mjs';
@@ -10,12 +10,16 @@ const output = 'docs/screenshots';
 await mkdir(output, { recursive: true });
 await withEvidence({ port: 4198, gpu: hardware || process.argv.includes('--gpu-review'), async run({ browser, open }) {
   const { page, context } = await open({ width: 1280, height: 800 }, false, 'winter');
-  const prepare = page => page.evaluate(async seed => {
-    const lab = window.renderLab;
-    lab.settings({ quality: 'High', environmentSeed: 128305 });
-    await lab.treeOptions({ seed, crownProfile: 'Natural' });
-    await lab.ready();
-  }, seed);
+  const prepare = async page => {
+    const source = await page.evaluate(async seed => {
+      const lab = window.renderLab;
+      lab.settings({ quality: 'High', environmentSeed: 128305 });
+      await lab.treeOptions({ seed, crownProfile: 'Natural' });
+      await lab.ready();
+      return lab.engine.scenes.current.coco?.statistics.source;
+    }, seed);
+    if (source !== 'Public') throw new Error('M8 evidence requires the public Coco model. Asset source: ' + source);
+  };
   await prepare(page);
   if (hardware) {
     await validateM8(page);
@@ -54,7 +58,8 @@ await withEvidence({ port: 4198, gpu: hardware || process.argv.includes('--gpu-r
     'pixels = diff.get_flattened_data()',
     'print(json.dumps(dict(changed=sum(max(p) > 0 for p in pixels), peak=max(max(p) for p in pixels), total=a.width*a.height)))',
   ].join('\n')], { encoding: 'utf8' }));
-  await writeFile('output/m8/repeated-seek.json', JSON.stringify({ seconds: 54, first, last, ...pixels }, null, 2));
+  const build = hash(await readFile(join(process.env.EVIDENCE_DIST ?? 'dist', 'index.html')));
+  await writeFile('output/m8/repeated-seek.json', JSON.stringify({ build, seconds: 54, first, last, ...pixels }, null, 2));
   if (pixels.peak > 1 || pixels.changed > pixels.total * .0001) throw new Error('Repeated capture differed: ' + JSON.stringify(pixels));
   const mobile = await open({ width: 393, height: 720 }, true, 'winter');
   await prepare(mobile.page);
@@ -63,17 +68,24 @@ await withEvidence({ port: 4198, gpu: hardware || process.argv.includes('--gpu-r
     await window.renderLab.ready();
   });
   await clean(mobile.page);
-  await shoot(mobile.page, 90, join(output, 'm8-mobile-portrait.png'));
+  const portrait = join(output, 'm8-mobile-portrait.png');
+  await shoot(mobile.page, 90, portrait);
+  files.push(portrait);
   await mobile.context.close();
 
   execFileSync('python', ['-c', [
     'import sys',
-    'from PIL import Image',
-    'sheet = Image.new("RGB", (1280, 800), "#080d17")',
+    'from pathlib import Path',
+    'from PIL import Image, ImageDraw, ImageOps',
+    'sheet = Image.new("RGB", (1280, 672), "#080d17")',
+    'draw = ImageDraw.Draw(sheet)',
     'for i, path in enumerate(sys.argv[2:]):',
-    '    tile = Image.open(path).convert("RGB").resize((320, 200), Image.Resampling.LANCZOS)',
-    '    sheet.paste(tile, (i % 4 * 320, i // 4 * 200))',
-    'sheet.crop((0, 0, 1280, 600)).save(sys.argv[1])',
+    '    tile = ImageOps.contain(Image.open(path).convert("RGB"), (320, 200), Image.Resampling.LANCZOS)',
+    '    x, y = i % 4 * 320, i // 4 * 224',
+    '    sheet.paste(tile, (x + (320-tile.width)//2, y))',
+    '    title = Path(path).stem.removeprefix("m8-").replace("-", " ").title()',
+    '    draw.text((x + 9, y + 206), title, fill="#f7dcc0")',
+    'sheet.save(sys.argv[1])',
   ].join('\n'), join(output, 'm8-storyboard.png'), ...files]);
   const pageOrigin = new URL(page.url()).origin;
   if (process.argv.includes('--video')) {
