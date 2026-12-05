@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { preview } from 'vite';
 import { fixedTime, openEvidence, requireHardware, seed, warmupSeconds } from './render-evidence-shared.mjs';
@@ -21,10 +21,14 @@ export async function validateHardware({ browser, errors, platform, headroom, st
       drawingBuffer: [gl.drawingBufferWidth, gl.drawingBufferHeight], pose: engine.camera.state,
       programs: three.info.programs?.length, glError: gl.getError(), hdr: engine.pipeline.hdr };
   });
-  const sample = async (page, scenario) => {
+  const output = '.m6-results';
+  await mkdir(output, { recursive: true });
+  const checkpoint = output + '/hardware-' + Date.now() + '.jsonl';
+  const sampleOnce = async (page, scenario) => {
     const { name, width = 1920, height = 1080, quality = 'High', settings = {}, camera = 'winter', orbit = false,
       gifts = false, duration = seconds } = scenario;
     await page.setViewportSize({ width, height });
+    await page.waitForFunction(() => window.renderLab && document.querySelector('canvas').dataset.rendered);
     await page.evaluate(async ({ quality, settings, camera, orbit, seed, fixedTime }) => {
       const lab = window.renderLab;
       lab.capture(fixedTime);
@@ -53,6 +57,18 @@ export async function validateHardware({ browser, errors, platform, headroom, st
     if (!timing.samples || state.glError) throw new Error('Hardware sample failed: ' + name);
     console.log(name, { draws: timing.calls, fps: timing.fps, gpuMs: timing.gpuMs, samples: timing.samples });
     return { ...scenario, duration, warmupSeconds, width, height, quality, ...state, timing };
+  };
+  const sample = async (page, scenario) => {
+    let result;
+    try { result = await sampleOnce(page, scenario); }
+    catch (error) {
+      console.warn('Retrying ' + scenario.name + ': ' + error.message);
+      await page.reload();
+      result = await sampleOnce(page, scenario);
+      result.retried = true;
+    }
+    await appendFile(checkpoint, JSON.stringify({ sourceCommit, ...result }) + '\n');
+    return result;
   };
   const view = { width: 1280, height: 800 };
   const active = await openEvidence(browser, 'http://127.0.0.1:4186', errors, view, false, 'winter');

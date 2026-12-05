@@ -237,6 +237,11 @@ export class DecorationSystem {
     return true;
   }
 
+  get castsGiftShadows() {
+    return this.groundGroup.visible && this.settings.giftsEnabled && this.giftCount > 0
+      && qualityPresets[this.settings.quality].decorations.detail > 1;
+  }
+
   get continuous() {
     return this.treeGroup.visible && ((this.bulbs.group.visible && this.settings.fairyLightAnimation !== 'Static') ||
       this.top.frame.visible || [...this.states.values()].some(state => this.time < state.since + giftDuration && state.from !== state.target));

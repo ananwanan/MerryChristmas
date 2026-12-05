@@ -75,7 +75,7 @@ export class GiftGraphics {
       pieces.forEach(piece => piece.dispose());
       const mesh = new Mesh(geometry, material);
       mesh.receiveShadow = true;
-      mesh.castShadow = detail > 1;
+      mesh.castShadow = parent === this.group && detail > 1;
       parent.add(mesh);
     }
     this.glow = new Mesh(owner.own(new PlaneGeometry(s.x * 0.88, s.z * 0.83)),

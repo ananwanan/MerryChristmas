@@ -62,6 +62,35 @@ test('decorations affect framebuffer, theme, and fixed-time replay in direct and
   expect(errors).toEqual([]);
 });
 
+test('hiding decorations removes cached gift shadows from the winter framebuffer', async ({ page }) => {
+  await page.setViewportSize({ width: 570, height: 420 });
+  await page.goto('/?capture&scene=winter');
+  await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 45_000 });
+  const difference = await page.evaluate(async () => {
+    const lab = window.renderLab!;
+    const { gl } = lab.engine.renderer;
+    const pixels = () => {
+      lab.capture(1.25);
+      const out = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+      gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, out);
+      return out;
+    };
+    lab.settings({ decorationsEnabled: false });
+    await lab.switchScene('winter');
+    const clean = pixels();
+    lab.settings({ decorationsEnabled: true });
+    const decorated = pixels();
+    lab.settings({ decorationsEnabled: false });
+    const hidden = pixels();
+    return {
+      decorated: clean.reduce((total, value, i) => total + Number(Math.abs(value - decorated[i]) > 1), 0),
+      hidden: clean.reduce((total, value, i) => total + Number(Math.abs(value - hidden[i]) > 1), 0),
+    };
+  });
+  expect(difference.decorated).toBeGreaterThan(1000);
+  expect(difference.hidden).toBe(0);
+});
+
 test('gift can be clicked, reversed, reopened and retained across WebGL restoration', async ({ page }) => {
   const errors = await winter(page);
   const target = await page.evaluate(() => {

@@ -107,7 +107,9 @@ export class ChristmasTreeScene implements SceneModule {
     if (!this.settings.decorationsEnabled && !current) return false;
     if (current?.matches(this.tree.model, this.settings)) {
       const changed = current.groundGroup.visible !== (this.settings.decorationsEnabled && this.settings.environmentEnabled);
+      const shadows = current.castsGiftShadows;
       current.configure(this.settings);
+      if (current.castsGiftShadows !== shadows) this.lighting.invalidateShadows();
       return changed;
     }
     this.attachDecorations(this.tree, new DecorationSystem(this.tree.model, this.environment, this.settings, current));
@@ -120,6 +122,7 @@ export class ChristmasTreeScene implements SceneModule {
     this.scene.add(next.groundGroup);
     this.decoration = next;
     previous?.dispose();
+    if (next.castsGiftShadows || previous?.castsGiftShadows) this.lighting.invalidateShadows();
   }
 
   private sceneCamera(profile: CameraProfile) {
