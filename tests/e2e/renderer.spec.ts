@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import type {} from '../../src/app/Application';
 
-async function start(page: Page, capture = true) {
+async function start(page: Page, path = '/?capture') {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || /shader error|GL_INVALID/i.test(message.text())) errors.push(message.text());
   });
-  await page.goto(capture ? '/?capture' : '/');
+  await page.goto(path);
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true');
   return errors;
 }
@@ -145,8 +145,10 @@ test('mobile backing resolution honors the device DPR cap', async ({ browser }) 
 });
 
 test('settings and diagnostics persist and restore defaults', async ({ page }) => {
+  // Exercise the production storage path without waiting on a procedural tree build.
+  await page.setViewportSize({ width: 720, height: 480 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await start(page, false);
+  await start(page, '/?scene=lab');
   const panel = page.getByText('Rendering settings', { exact: true });
   await panel.click();
   await page.getByLabel('Quality').selectOption('Low');
