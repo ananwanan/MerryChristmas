@@ -44,6 +44,7 @@ export class CameraManager {
   private profile = fallbackCamera;
   private preset = fallbackCamera.defaultPreset;
   private fittedDistance = 0;
+  private filmLens?: { focus: number; focusScale: number };
 
   constructor(canvas: HTMLCanvasElement) {
     this.controls = new OrbitControls(this.camera, canvas);
@@ -53,8 +54,32 @@ export class CameraManager {
   }
 
   get presetName() { return this.preset; }
-  get focusDistance() { return this.camera.position.distanceTo(this.controls.target); }
-  get focusScale() { return this.profile.presets[this.preset].focusScale ?? 0.35; }
+  get mode() { return this.filmLens ? 'Cinematic' : 'Explore'; }
+  get focusDistance() { return this.filmLens?.focus ?? this.camera.position.distanceTo(this.controls.target); }
+  get focusScale() { return this.filmLens?.focusScale ?? this.profile.presets[this.preset].focusScale ?? 0.35; }
+
+  applyFilm(frame: { position: Vector3; target: Vector3; fov: number; near: number; far: number;
+    focus: number; focusScale: number }) {
+    this.filmLens = frame;
+    this.controls.enabled = false;
+    const { camera } = this;
+    camera.position.copy(frame.position);
+    camera.lookAt(frame.target);
+    this.controls.target.copy(frame.target);
+    camera.fov = frame.fov;
+    camera.near = frame.near;
+    camera.far = frame.far;
+    camera.updateProjectionMatrix();
+  }
+
+  releaseFilm(preservePose = false) {
+    if (!this.filmLens) return;
+    this.filmLens = undefined;
+    this.controls.enabled = true;
+    this.camera.fov = 35;
+    this.camera.updateProjectionMatrix();
+    this.setProfile(this.profile, preservePose);
+  }
 
   setProfile(profile = fallbackCamera, preservePose = false) {
     this.profile = profile;
@@ -62,6 +87,7 @@ export class CameraManager {
       minDistance: profile.minDistance, maxDistance: profile.maxDistance,
       minPolarAngle: profile.minPolarAngle, maxPolarAngle: profile.maxPolarAngle,
     });
+    if (this.filmLens) return;
     this.camera.near = profile.near;
     this.camera.far = profile.far;
     this.camera.updateProjectionMatrix();
@@ -75,6 +101,7 @@ export class CameraManager {
     const aspect = width / height;
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
+    if (this.filmLens) return;
     const distance = this.distance();
     const ratio = distance / this.fittedDistance;
     this.camera.position.sub(this.controls.target).multiplyScalar(ratio).add(this.controls.target);
@@ -113,6 +140,7 @@ export class CameraManager {
   }
 
   update(delta: number) {
+    if (this.filmLens) return;
     this.controls.update(delta);
     if (this.profile.constrain) {
       this.profile.constrain(this.camera.position, this.preset);

@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test';
+import { CinematicTimeline } from '../../../src/cinematic/CinematicTimeline';
+import { sampleStory } from '../../../src/cinematic/ChristmasNight';
+
+test('film clock handles rates, pause, backward seek and completion', () => {
+  const clock = new CinematicTimeline();
+  clock.playbackRate = 2;
+  clock.play();
+  clock.advance(.5);
+  expect(clock.time).toBe(1);
+  clock.pause();
+  clock.advance(1);
+  expect(clock.time).toBe(1);
+  clock.skip();
+  expect(clock.chapter.title).toBe('The Christmas Tree Awakens');
+  clock.seek(-2);
+  clock.seek(NaN);
+  clock.seek(Infinity);
+  expect(clock.time).toBe(0);
+  clock.seek(89);
+  clock.play();
+  clock.advance(.5);
+  expect(clock.progress).toBe(1);
+  expect(clock.state).toBe('complete');
+  clock.play();
+  expect(clock.time).toBe(0);
+});
+
+test('cues cross once per loop and seeks rebuild persistent state without dispatch', () => {
+  const clock = new CinematicTimeline();
+  const events: string[] = [];
+  const unsubscribe = clock.subscribe(cue => events.push(cue.id));
+  clock.play();
+  clock.seek(66.9);
+  clock.advance(.2);
+  clock.seek(66.9);
+  clock.advance(.2);
+  expect(events).toEqual(['film-start', 'gift-open']);
+  const before = sampleStory(55);
+  expect(sampleStory(73).gift).toBe(1);
+  expect(sampleStory(55)).toEqual(before);
+  expect(before.gift).toBe(0);
+  clock.loop = true;
+  clock.seek(89.9);
+  clock.advance(.2);
+  expect(clock.time).toBeCloseTo(.1);
+  expect(events.slice(-2)).toEqual(['film-end', 'film-start']);
+  unsubscribe();
+  clock.restart();
+  expect(events).toHaveLength(4);
+});

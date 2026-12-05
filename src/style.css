@@ -26,6 +26,57 @@ canvas {
   mask-image: linear-gradient(black 92%, transparent 100%);
 }
 canvas:active { cursor: grabbing; }
+#play-film {
+  position: absolute;
+  inset: 1rem auto auto 1rem;
+  z-index: 2;
+  padding: .65rem 1rem;
+}
+#film { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+#film::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 59%, #09111b38 100%);
+}
+.film-fade {
+  position: absolute;
+  inset: 0;
+  background: #080d17;
+  opacity: 0;
+}
+.film-greeting {
+  position: absolute;
+  inset: 7% 4% auto;
+  color: #fff2d8;
+  text-shadow: 0 2px 18px #09101e, 0 2px 4px #09101e;
+  opacity: 0;
+}
+.film-greeting strong {
+  display: block;
+  font: 400 clamp(2.3rem, 7vw, 6rem) Georgia, serif;
+}
+.film-greeting span { display: block; margin-top: .4rem; }
+.film-bar {
+  position: absolute;
+  inset: auto 0 1rem;
+  width: min(46rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: .8rem 1rem;
+  border: 1px solid #e9c89144;
+  border-radius: .8rem;
+  background: #0b1425ec;
+  pointer-events: auto;
+  transition: opacity .25s;
+}
+.film-bar input { width: 100%; accent-color: #e8ba73; }
+.film-bar div { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.film-bar button { min-height: 2.2rem; }
+.film-idle:not(:focus-within):not(:hover) { opacity: 0; }
+.film-user-hidden { opacity: 0; pointer-events: none; }
+main:has(#film:not([hidden])) > :is(header, .toolbar, #gift-greeting) { visibility: hidden; }
+main:has(#film:not([hidden])) canvas { height: 100%; mask-image: none; }
+@media (prefers-reduced-motion: reduce) { .film-bar { transition: none; } }
 header {
   grid-row: 2;
   position: relative;

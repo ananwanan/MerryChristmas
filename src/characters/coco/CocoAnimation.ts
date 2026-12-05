@@ -37,7 +37,8 @@ export class CocoAnimation {
 
   reset() { this.sit=1; this.lie=this.reach=this.pitch=this.yaw=0; }
 
-  pose(behavior: CocoBehavior, dt: number, motion: boolean, wind: number, brightness: number) {
+  pose(behavior: CocoBehavior, dt: number, motion: boolean, wind: number, brightness: number,
+    film?: { lie: number; reach: number }) {
     const model = this.model, root = model.root;
     const { state, time, since, speed, travelled, navigation } = behavior;
     const t = motion ? time : 0;
@@ -46,9 +47,9 @@ export class CocoAnimation {
     const lying = state==='Resting' || state==='Sleeping';
     const reaching = motion && (state==='Playing' || state==='WatchingSnow' || state==='InvestigatingGift')
       ? Math.sin(Math.PI*MathUtils.smoothstep(age,1,2.65)) : 0;
-    this.sit = MathUtils.damp(this.sit,Number(sitting),5,dt);
-    this.lie = MathUtils.damp(this.lie,Number(lying),3.4,dt);
-    this.reach = MathUtils.damp(this.reach,reaching,7,dt);
+    this.sit = film ? 1 - film.lie : MathUtils.damp(this.sit,Number(sitting),5,dt);
+    this.lie = film?.lie ?? MathUtils.damp(this.lie,Number(lying),3.4,dt);
+    this.reach = film?.reach ?? MathUtils.damp(this.reach,reaching,7,dt);
     const sit = this.sit, lie = this.lie;
     model.model.position.y = 0;
     root.position.copy(behavior.position);
@@ -75,8 +76,8 @@ export class CocoAnimation {
     const desiredYaw = Math.atan2(this.target.x,this.target.z)-behavior.yaw;
     const lookYaw = MathUtils.clamp(Math.atan2(Math.sin(desiredYaw),Math.cos(desiredYaw)),-.78,.78);
     const lookPitch = MathUtils.clamp(-Math.atan2(this.target.y,Math.max(.07,horizontal)),-.5,.26);
-    this.pitch = MathUtils.damp(this.pitch,lookPitch,8,dt);
-    this.yaw = MathUtils.damp(this.yaw,lookYaw,8,dt);
+    this.pitch = film ? lookPitch : MathUtils.damp(this.pitch,lookPitch,8,dt);
+    this.yaw = film ? lookYaw : MathUtils.damp(this.yaw,lookYaw,8,dt);
     const stretch = state==='WakingUp' ? Math.sin(Math.PI*MathUtils.smoothstep(age,0,2.1)) : 0;
     head.rotation.set(this.pitch*(1-lie)+.32*sit+.14*lie+.18*stretch,
       (this.yaw+(state==='LookingAround' ? .33*Math.sin(age*2) : 0))*(1-lie),
@@ -98,8 +99,9 @@ export class CocoAnimation {
     model.whiskers.rotation.y = Math.sin(t*4.1)*wind*.017 + this.reach*.045;
     for (let i=0;i<this.tail.length;i++) {
       const phase = t*2.1-i*.39;
-      this.tail[i].rotation.set(.042*Math.cos(phase)+.067*sit-.108*lie,
-        .13*Math.sin(phase)+.085*sit+.25*lie,.034*Math.sin(phase));
+      const sway = 1 - .72 * lie;
+      this.tail[i].rotation.set(.042*Math.cos(phase)*sway+.067*sit-.075*lie,
+        .13*Math.sin(phase)*sway+.085*sit+.21*lie,.034*Math.sin(phase)*sway);
     }
     root.updateWorldMatrix(true,true);
     for (let i=0;i<legs.length;i++) {
@@ -130,7 +132,7 @@ export class CocoAnimation {
       const torsoPitch = pelvis.rotation.x + (i<2 ? model.bone('Spine').rotation.x + model.bone('Chest').rotation.x : 0);
       paw.rotation.x = -(torsoPitch+upper.rotation.x+lower.rotation.x) + action*.75 + lie*.27 - (front ? 0 : .32*sit);
     }
-    if (lie < .25) {
+    if (lie < .60) {
       root.updateWorldMatrix(true,true);
       let clearance = Infinity;
       for (let i=0;i<model.feet.length;i++) {
@@ -140,7 +142,8 @@ export class CocoAnimation {
         const height = floor + cushion*.052;
         clearance = Math.min(clearance,this.ground.y-height);
       }
-      model.model.position.y = -MathUtils.clamp(clearance,-.022,.065);
+      const contact = 1 - MathUtils.smoothstep(lie, .10, .60);
+      model.model.position.y = -MathUtils.clamp(clearance,-.022,.065) * contact;
     }
   }
 }

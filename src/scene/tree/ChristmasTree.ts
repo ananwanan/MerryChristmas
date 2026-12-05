@@ -108,7 +108,7 @@ export class ChristmasTree {
     if (this.snow) this.snow.visible = options.snow;
   }
 
-  update(camera: PerspectiveCamera) {
+  update(camera: PerspectiveCamera, fixedLod = false) {
     const config = this.model.config;
     const { lodDistance, foliageShadows } = qualityPresets[config.quality].tree;
     this.group.updateWorldMatrix(true, false);
@@ -121,8 +121,9 @@ export class ChristmasTree {
     let shadowChanged = false;
     for (const [index, batch] of this.batches.entries()) {
       const distance = batch.bounds.distanceToPoint(this.localEye) / (config.height / 4.5);
-      if (batch.near ? distance > lodDistance * 1.13 : distance < lodDistance * 0.87) {
-        batch.near = !batch.near;
+      const near = distance < lodDistance * (fixedLod ? 1 : batch.near ? 1.13 : .87);
+      if (batch.near !== near) {
+        batch.near = near;
         shadowChanged ||= foliageShadows && this.debug.needles;
       }
       batch.close.visible = this.debug.needles && batch.near;

@@ -1,6 +1,7 @@
 import {
-  Color, FogExp2, Raycaster, Scene, Vector2, type PerspectiveCamera,
+  Color, FogExp2, MathUtils, Raycaster, Scene, Vector2, Vector3, type PerspectiveCamera,
 } from 'three';
+import type { sampleStory } from '../../cinematic/ChristmasNight';
 import { ParticleSystem, type ParticleLens } from '../../particles/ParticleSystem';
 import type { CameraProfile } from '../../camera/CameraManager';
 import { Lighting } from '../../renderer/lighting/Lighting';
@@ -153,10 +154,12 @@ export class ChristmasTreeScene implements SceneModule {
     const active = this.environment?.enabled === true;
     this.lighting.setMoonDirection(active ? winterMoonDirection(settings.lightingPreset) : undefined);
     this.lighting.practical.position.set(active ? 2.8 : 3.3, active ? 1.67 : 2.7, active ? 2.4 : 3.25);
+    this.filmPractical.copy(this.lighting.practical.position);
     this.backdrop?.configure(!active, settings.lightingPreset);
     const fog = this.scene.fog as FogExp2;
     fog.density = 0.049;
     this.environment?.atmosphere(fog);
+    this.filmFog = fog.density;
     this.particles.configure(settings, fog, this.environment?.snow);
   }
 
@@ -270,12 +273,46 @@ export class ChristmasTreeScene implements SceneModule {
     this.lighting.invalidateShadows();
   }
 
+  private film?: ReturnType<typeof sampleStory>;
+  private filmGift = 0;
+  private filmFog = 0;
+  private readonly filmPractical = new Vector3();
+
+  setFilm(frame?: ReturnType<typeof sampleStory>, exploreTime = 0) {
+    if (this.film && !frame) {
+      this.coco?.setDirectorMode(false);
+      this.coco?.seek(exploreTime);
+      this.lighting.sampleFilm();
+      this.lighting.practical.position.copy(this.filmPractical);
+      (this.scene.fog as FogExp2).density = this.filmFog;
+    }
+    if (frame) {
+      const fog = this.scene.fog as FogExp2;
+      fog.density = this.filmFog * frame.fog;
+      const gift = this.settings?.giftsEnabled && this.settings.decorationsEnabled && this.environment?.enabled
+        ? this.decoration?.heroGift : undefined;
+      this.lighting.practical.position.copy(this.filmPractical);
+      if (gift) {
+        this.lighting.practical.position.lerp(gift.position, frame.sparkles * .42);
+        this.lighting.practical.position.y += .18 * frame.sparkles;
+      }
+      this.lighting.sampleFilm(frame.warmth, frame.moon, gift ? frame.sparkles * 1.55 : 0);
+    }
+    if (this.filmGift !== (frame?.gift ?? 0)) this.lighting.invalidateShadows();
+    this.filmGift = frame?.gift ?? 0;
+    this.film = frame;
+  }
+
   update(_delta: number, elapsed: number, camera?: PerspectiveCamera, lens?: ParticleLens) {
-    this.decoration?.update(elapsed, camera);
-    this.particles.update(elapsed, lens);
-    this.coco?.update(elapsed, camera, this.particles.ribbon);
-    this.environment?.update(elapsed, this.particles.wind, this.scene.fog as FogExp2, camera, lens);
-    if (camera && this.tree?.update(camera)) this.lighting.invalidateShadows();
+    this.decoration?.update(elapsed, camera, this.film);
+    this.particles.update(elapsed, lens, this.film);
+    if (this.film) {
+      this.coco?.sampleFilm(elapsed, MathUtils.smoothstep(elapsed, 61, 66),
+        MathUtils.smoothstep(elapsed, 53, 55) * (1 - MathUtils.smoothstep(elapsed, 55, 57)),
+        this.decoration?.heroGift?.position, camera);
+    } else this.coco?.update(elapsed, camera, this.particles.ribbon);
+    this.environment?.update(elapsed, this.particles.wind, this.scene.fog as FogExp2, camera, lens, this.film);
+    if (camera && this.tree?.update(camera, !!this.film)) this.lighting.invalidateShadows();
     this.lighting.updateShadowCount();
   }
 

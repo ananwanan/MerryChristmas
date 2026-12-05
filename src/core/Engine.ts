@@ -1,4 +1,5 @@
 import { CameraManager } from '../camera/CameraManager';
+import { CinematicDirector } from '../cinematic/CinematicDirector';
 import { Renderer } from '../renderer/Renderer';
 import { RenderPipeline } from '../renderer/RenderPipeline';
 import { RenderStatistics } from '../renderer/RenderStatistics';
@@ -16,6 +17,7 @@ export class Engine {
   readonly pipeline: RenderPipeline;
   readonly statistics: RenderStatistics;
   readonly loop: FrameLoop;
+  readonly film = new CinematicDirector();
   private contextLost = false;
   private disposed = false;
   private width = 0;
@@ -44,7 +46,7 @@ export class Engine {
       this.statistics = owner.own(new RenderStatistics(this.renderer));
       this.loop = owner.own(new FrameLoop((time) => {
         if (window.devicePixelRatio !== this.dpr) this.resize();
-        this.draw(time.deltaTime, time.elapsedTime, this.loop.time.paused);
+        this.draw(time.deltaTime, time.elapsedTime, this.loop.time.paused, time.unscaledDelta);
       }));
       const events: SceneEvents = {
         changed: (scene, refitCamera) => {
@@ -111,6 +113,7 @@ export class Engine {
 
   switchScene(id: string, preserveCamera = false) {
     if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) return;
+    this.film.exit(this.camera, this.loop.time.elapsedTime);
     // Submit the old scene before initialization starts compiling and releasing scene-local programs.
     if (this.scenes.current) this.renderer.gl.flush();
     this.scenes.load(id, this.settings);
@@ -122,6 +125,7 @@ export class Engine {
   }
 
   setCameraPreset(name: string) {
+    this.film.exit(this.camera, this.loop.time.elapsedTime);
     this.camera.selectPreset(name);
     if (this.loop.time.paused) this.drawCurrent();
   }
@@ -133,6 +137,7 @@ export class Engine {
   }
 
   resetCamera() {
+    this.film.exit(this.camera, this.loop.time.elapsedTime);
     this.camera.reset();
     if (this.loop.time.paused) this.drawCurrent();
   }
@@ -173,19 +178,22 @@ export class Engine {
 
   private drawCurrent() { this.draw(0, this.loop.time.elapsedTime, true); }
 
-  private draw(delta: number, elapsed: number, force: boolean) {
+  private draw(delta: number, elapsed: number, force: boolean, filmDelta = 0) {
     const current = this.scenes.current;
     if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false || this.renderer.gl.isContextLost()) return;
+    if (this.film.active && this.film.timeline.state !== 'playing' && !force && !this.needsDraw) return;
     const now = performance.now();
+    const film = this.film.sample(this.camera, filmDelta);
+    this.renderer.three.toneMappingExposure = this.settings.exposure * (film?.exposure ?? 1);
     this.camera.update(delta);
-    const focusing = this.pipeline.updateFocus(this.camera.focusDistance, delta);
+    const focusing = this.pipeline.updateFocus(this.camera.focusDistance, film ? 0 : delta, !!film);
     const animated = current?.continuous !== false && this.loop.time.timeScale > 0;
-    if (!force && !this.renderContinuously && !animated && !this.needsDraw && !focusing) return;
+    if (!force && !film && !this.renderContinuously && !animated && !this.needsDraw && !focusing) return;
     this.needsDraw = false;
     this.statistics.begin(now);
     try {
-      this.scenes.update(delta, elapsed, this.camera.camera, this.pipeline.particleLens(this.camera.focusScale));
-      if (current) this.pipeline.render(current.scene, this.camera.camera, this.camera.focusScale, this.renderer.pixelRatio);
+      this.scenes.update(delta, film ? this.film.timeline.time : elapsed, this.camera.camera, this.pipeline.particleLens(this.camera.focusScale));
+      if (current) this.pipeline.render(current.scene, this.camera.camera, this.camera.focusScale, this.renderer.pixelRatio, film?.bloom);
       if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';
     } finally { this.statistics.end(now); }
     this.report();

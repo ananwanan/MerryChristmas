@@ -17,3 +17,5 @@ config/christmas.local.json
 assets-private/
 .m7-dist/
 .m7-results/
+output/m8/
+dist-m8/
