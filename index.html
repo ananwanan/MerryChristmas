@@ -8,7 +8,7 @@
     <link rel="icon" href="data:,">
   </head>
   <body>
-    <main data-scene="tree">
+    <main data-scene="winter">
       <canvas aria-label="A procedural fir tree rendered in 3D"></canvas>
       <header>
         <p class="eyebrow" data-lab hidden>Christmas Rendering Lab</p>
@@ -81,6 +81,28 @@
                   </select>
                 </label>
               </fieldset>
+              <fieldset data-environment-settings hidden>
+                <legend>Winter environment</legend>
+                <label>Environment enabled <input name="environmentEnabled" type="checkbox"></label>
+                <label>Environment seed <input name="environmentSeed" type="number" min="0" max="4294967295" step="1"></label>
+                <button id="regenerate-environment" type="button">Regenerate environment</button>
+                <label>Terrain <input name="terrainEnabled" type="checkbox"></label>
+                <label>Terrain wireframe <input name="terrainWireframe" type="checkbox"></label>
+                <label>Forest <input name="forestEnabled" type="checkbox"></label>
+                <label>Forest LOD colors <input name="forestLodDebug" type="checkbox"></label>
+                <label>Forest bounds <input name="forestBounds" type="checkbox"></label>
+                <label>Cottage <input name="cottageEnabled" type="checkbox"></label>
+                <label>Cottage lighting <input name="cottageLighting" type="checkbox"></label>
+                <label>Window intensity <input name="cottageWindowIntensity" type="range" min="0" max="2" step="0.05"></label>
+                <label>Chimney smoke <input name="chimneySmoke" type="checkbox"></label>
+                <label>Stars <input name="starsEnabled" type="checkbox"></label>
+                <label>Moon <input name="moonEnabled" type="checkbox"></label>
+                <label>Aurora <input name="auroraEnabled" type="checkbox"></label>
+                <label>Aurora intensity <input name="auroraIntensity" type="range" min="0" max="2" step="0.05"></label>
+                <label>Clouds <input name="cloudEnabled" type="checkbox"></label>
+                <label>Fog density <input name="fogDensity" type="range" min="0" max="0.085" step="0.001"></label>
+                <label>Lanterns <input name="lanternsEnabled" type="checkbox"></label>
+              </fieldset>
               <button id="reset-settings" type="button">Restore defaults</button>
             </form>
             <form id="tree-options" data-tree>
@@ -88,7 +110,7 @@
                 <legend>Procedural tree</legend>
                 <label>Seed <input name="seed" type="number" min="0" max="4294967295" step="1" required></label>
                 <label>Crown <select name="profile"><option>Natural</option><option>Classic</option><option>Slender</option></select></label>
-                <label>Snow <select name="snow"><option value="0">None</option><option value="0.24">Thin</option><option value="0.52">Moderate</option></select></label>
+                <label>Snow <select name="snow"><option value="0">None</option><option value="0.24">Thin</option><option value="0.41">Winter</option><option value="0.52">Moderate</option></select></label>
                 <button type="submit">Regenerate tree</button>
               </fieldset>
             </form>
@@ -107,7 +129,8 @@
             </form>
             <dl id="statistics" hidden aria-label="Renderer statistics"></dl>
             <a data-tree href="?scene=lab">Open Christmas Rendering Lab</a>
-            <a data-lab href="?scene=tree" hidden>Open procedural tree</a>
+            <a data-other-scene="tree" href="?scene=tree">Open Tree Only</a>
+            <a data-other-scene="winter" href="?scene=winter" hidden>Open Winter Environment</a>
           </section>
         </details>
       </div>

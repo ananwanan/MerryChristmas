@@ -194,7 +194,7 @@ test('legacy settings, quiet tree redraw and capture storage isolation', async (
     Object.defineProperty(window, 'm3DrawCount', { get: () => draws });
   });
   await page.setViewportSize({ width: 510, height: 390 });
-  await page.goto('/');
+  await page.goto('/?scene=tree');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
   const draws = () => page.evaluate(() => Number(Reflect.get(window, 'm3DrawCount')));
   expect(await draws()).toBeGreaterThan(0);

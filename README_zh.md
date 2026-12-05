@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-M4 首页展示冬夜中的程序化冷杉。金色粒子光带沿树冠向上流动，星尘从枝叶和树梢逸出，三层飘雪具有各自的空间深度。GPU 实例化松针、树皮和枝头积雪采用独立材质，并接入 HDR 环境反射、环境光遮蔽和可选景深。拖动旋转，使用滚轮或双指手势缩放，或通过相机菜单切换八种远近视角。展开 **Rendering settings** 可切换四档画质、四套光照、粒子开关、雪量、风力、动画速度以及高级诊断。修改种子、树型或积雪后，点击 **Regenerate tree** 生成新树。
+M5 首页是一处雪松森林里的冬夜空地。金色粒子绕过主树，灯笼照亮通向木屋的雪径，暖窗上方有随风飘散的烟。月亮、星空和缓慢流动的极光构成远景。拖动可环绕，滚轮或双指手势可缩放，**Camera view** 可切换木屋、森林、极光和树体特写。在 **Rendering settings** 中开启 **Show diagnostics** 后，可调整独立的环境种子和各层开关。
 
-![冬夜预设桌面 High 实拍](docs/screenshots/m4-tree-three-quarter.png)
+![M5 冬夜全景实机渲染](docs/screenshots/m5-overview.png)
 
-使用 `?scene=lab` 可打开 Christmas Rendering Lab 检查材质与光照。参见 [M4 粒子系统与验收](docs/milestones/M4.md)、[M3/M4 同机位对比](docs/screenshots/m4-m3-comparison.png)、[M3 验收报告](docs/milestones/M3.md)、[M2 实现与验收证据](docs/milestones/M2.md)及[程序化树体架构](docs/architecture/procedural-tree.md)。
+`?scene=tree` 打开 Tree Only，`?scene=lab` 打开 Christmas Rendering Lab。参见 [M5 验收报告](docs/milestones/M5.md)、[M4 与 M5 同机位对比](docs/screenshots/m5-m4-comparison.png)、[动态环绕](docs/screenshots/m5-environment-orbit.webp)和[冬日环境架构](docs/architecture/winter-environment.md)。
 
 ## 开发规范
 
@@ -47,6 +47,8 @@ npm run preview
 ```
 
 静态构建输出在 `dist/`。参见[里程碑记录](docs/milestones/STATUS.md)和[技术选型](docs/architecture/technology-selection.md)。
+
+`npm run evidence:m5 -- --gpu-captures` 在 Microsoft Edge 中截取冬景。生产构建后运行 `npm run perf:m5`，可在真实 GPU 上执行画质矩阵、长时连续运行和上下文恢复。参见 [M5 复现步骤](docs/milestones/M5.md#reproduction)。
 
 `npm run evidence:m4 -- --gpu-captures` 构建并用 Microsoft Edge 截取 M4 画面。构建后运行 `npm run perf:m4` 可以测量实际 GPU 性能。对照测试、长时运行和资源切换命令见 [M4 复现步骤](docs/milestones/M4.md#reproduction)。
 

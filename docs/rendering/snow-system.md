@@ -14,4 +14,6 @@ Horizontal wrap fades near volume edges. Each flake fades near the ceiling and b
 
 Snow uses straight alpha and the same opaque depth test as the ribbon. Far, mid and near groups render in that order. Individual instances use fixed order inside each batch, so rare interpenetrating flakes can blend in either order. The low opacity and modest overlap keep this subtle. Terrain accumulation is outside M4.
 
+In M5 the same three draws cover the explorable world. Each layer wraps a repeating world-space cell around the camera and fades before crossing the layer boundary. Its world coordinate and drift come from the same seed and time after a seek. A terrain height texture and an oriented cabin roof envelope fade the flakes above opaque surfaces. The depth buffer handles occlusion at the roofline and the actual rendered silhouette. Tree Only retains the original bounded emitters.
+
 See [near](../screenshots/m4-snow-near.png), [mid](../screenshots/m4-snow-mid.png) and [far](../screenshots/m4-snow-far.png) layer captures. Each capture isolates its named layer at the same overview pose.

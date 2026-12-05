@@ -11,7 +11,7 @@
 | `renderer/postprocessing/` | Depth-based AO and focus, bloom and final HDR composition |
 | `renderer/lighting/`, `renderer/materials/` | Light rig, environment filtering, and material factories |
 | `resources/` | Shared resource ownership and texture loading |
-| `scene/`, `scene/validation/`, `scene/tree/` | Scene lifecycle, Christmas Rendering Lab and the fir showcase |
+| `scene/`, `scene/validation/`, `scene/tree/`, `scene/environment/` | Scene lifecycle, Christmas Rendering Lab and the fir showcase |
 | `settings/`, `ui/` | Versioned settings, presets and diagnostics |
 
 ## Frame and camera
@@ -24,7 +24,7 @@ The active scene supplies camera presets, projection limits and optional bounds.
 
 Register a factory with SceneManager using its scene ID. The manager constructs and configures a candidate before publishing it, and releases it on synchronous initialization failure. A scene may report readiness asynchronously and notify Engine when its content is available. The tree builds its geometry on a worker while Engine continues to manage the single frame loop. A failed regeneration keeps the previous tree. Scene update receives the shared clock and active camera, restore rebuilds GPU-only products, and dispose releases the scene's ownership scope.
 
-The normal URL opens the fir. `?scene=lab` opens the lab. The fixed-time capture interface selects the lab at `?capture` and the fir at `?capture&scene=tree`.
+The normal URL opens the winter environment. Use `?scene=tree` for Tree Only and `?scene=lab` for the lab. The corresponding capture entry points are `?capture&scene=winter`, `?capture&scene=tree` and `?capture`.
 
 ## Context and statistics
 

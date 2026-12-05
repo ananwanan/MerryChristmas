@@ -1,5 +1,7 @@
 import { Engine } from '../core/Engine';
 import { lightingPresets } from '../renderer/lighting/LightingPreset';
+import { environmentCameraPresets } from '../scene/environment/EnvironmentCamera';
+import type { EnvironmentConfig } from '../scene/environment/EnvironmentConfig';
 import type { SceneFactories } from '../scene/SceneManager';
 import { ChristmasTreeScene } from '../scene/tree/ChristmasTreeScene';
 import { treeCameraPresets } from '../scene/tree/TreeCamera';
@@ -13,6 +15,7 @@ const instances = new WeakMap<HTMLElement, Application>();
 const scenes = {
   lab: (renderer) => new ChristmasLab(renderer),
   tree: (renderer, events) => new ChristmasTreeScene(renderer, events),
+  winter: (renderer, events) => new ChristmasTreeScene(renderer, events, 'winter'),
 } satisfies SceneFactories;
 type SceneId = keyof typeof scenes;
 
@@ -43,7 +46,7 @@ export class Application {
 
   private constructor(private readonly root: HTMLElement) {
     const requested = this.params.get('scene');
-    this.sceneId = requested === 'lab' || (this.captureMode && requested !== 'tree') ? 'lab' : 'tree';
+    this.sceneId = requested === 'lab' || requested === 'tree' || requested === 'winter' ? requested : this.captureMode ? 'lab' : 'winter';
     this.settings = new SettingsManager(!this.captureMode);
     const captureQuality = this.params.get('quality');
     if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
@@ -57,7 +60,6 @@ export class Application {
     this.treeCamera = root.querySelector('#tree-camera')!;
     this.treeForm = root.querySelector('#tree-options')!;
     this.treeDebug = root.querySelector('#tree-debug')!;
-    this.treeCamera.replaceChildren(...Object.entries(treeCameraPresets).map(([id, label]) => new Option(label, id)));
     this.debug = new DebugPanel(root.querySelector('#statistics')!);
     const options = { signal: this.listeners.signal };
     root.querySelector('#reset-camera')!.addEventListener('click', () => {
@@ -69,14 +71,28 @@ export class Application {
       this.apply();
     }, options);
     this.retry.addEventListener('click', () => this.initialize(true), options);
+    const seed = this.form.querySelector<HTMLInputElement>('[name="environmentSeed"]')!;
+    const setEnvironmentSeed = () => {
+      this.settings.update({ environmentSeed: seed.valueAsNumber });
+      this.apply();
+    };
+    seed.addEventListener('change', setEnvironmentSeed, options);
+    root.querySelector('#regenerate-environment')!.addEventListener('click', () => {
+      setEnvironmentSeed();
+      this.treeScene.configureEnvironment({}, true);
+      this.engine?.configure(this.settings.current);
+    }, options);
     this.form.addEventListener('input', (event) => {
       const input = event.target as HTMLInputElement | HTMLSelectElement;
+      if (input === seed) return;
       const value = input instanceof HTMLSelectElement ? input.value : input.type === 'checkbox' ? input.checked : input.valueAsNumber;
       const patch = { [input.name]: value };
       this.settings.update(patch);
       this.apply();
     }, options);
-    this.treeCamera.addEventListener('change', () => this.engine?.setCameraPreset(this.treeCamera.value), options);
+    this.treeCamera.addEventListener('change', () => {
+      if (this.engine?.scenes.current?.cameraProfile) this.engine.setCameraPreset(this.treeCamera.value);
+    }, options);
     this.treeForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const data = new FormData(this.treeForm);
@@ -128,7 +144,7 @@ export class Application {
       }, () => this.refreshDebug(), scenes, this.sceneId, this.captureMode);
       this.engine = engine;
       this.updateSceneUI();
-      if (this.sceneId === 'tree') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});
+      if (this.sceneId !== 'lab') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});
       this.visibility();
       engine.start();
       this.updateMotion();
@@ -143,13 +159,17 @@ export class Application {
             engine.switchScene(id);
             this.sceneId = id;
             this.updateSceneUI();
-            if (id === 'tree') await this.treeScene.settled();
+            if (id !== 'lab') await this.treeScene.settled();
             this.syncTreeControls();
           },
           camera: (preset) => { engine.setCameraPreset(preset); this.syncTreeControls(); },
           treeOptions: (patch, force) => this.regenerateTree(patch, force),
           treeDebug: (patch) => this.setTreeDebug(patch),
-          ready: () => this.sceneId === 'tree' ? this.treeScene.settled() : Promise.resolve(),
+          environmentOptions: (patch, force) => {
+            this.treeScene.configureEnvironment(patch, force);
+            engine.configure(this.settings.current);
+          },
+          ready: () => this.sceneId !== 'lab' ? this.treeScene.settled() : Promise.resolve(),
         };
         engine.capture(0);
       }
@@ -192,7 +212,9 @@ export class Application {
     }
     this.panel.querySelector('dl')!.hidden = !settings.debug;
     this.form.querySelector<HTMLElement>('[data-particle-debug]')!.hidden = !settings.debug;
-    this.treeDebug.hidden = this.sceneId !== 'tree' || !settings.debug;
+    this.treeDebug.hidden = this.sceneId === 'lab' || !settings.debug;
+    this.form.querySelector<HTMLElement>('[data-environment-settings]')!.hidden = this.sceneId !== 'winter' || !settings.debug;
+    this.syncCameraOptions();
     this.refreshDebug(true);
   }
 
@@ -215,10 +237,13 @@ export class Application {
   }
 
   private updateSceneUI() {
-    const tree = this.sceneId === 'tree';
+    const tree = this.sceneId !== 'lab';
     this.root.dataset.scene = this.sceneId;
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-lab]')) element.hidden = tree;
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-tree]')) element.hidden = !tree;
+    for (const element of this.root.querySelectorAll<HTMLElement>('[data-other-scene]')) {
+      element.hidden = element.dataset.otherScene === this.sceneId;
+    }
     this.treeDebug.hidden = !tree || !this.settings.current.debug;
     this.root.querySelector('canvas')!.setAttribute('aria-label', tree ? 'A procedural fir tree rendered in 3D' : 'Gold Christmas star and ornaments rendered in 3D');
     this.syncTreeControls();
@@ -228,10 +253,21 @@ export class Application {
     const scene = this.engine?.scenes.current;
     if (!(scene instanceof ChristmasTreeScene) || !scene.model) return;
     const config = scene.model.config;
-    this.treeCamera.value = this.engine!.camera.presetName;
+    this.syncCameraOptions();
     (this.treeForm.elements.namedItem('seed') as HTMLInputElement).valueAsNumber = config.seed;
     (this.treeForm.elements.namedItem('profile') as HTMLSelectElement).value = config.crownProfile;
     (this.treeForm.elements.namedItem('snow') as HTMLSelectElement).value = String(config.snowCoverage);
+  }
+
+  private syncCameraOptions() {
+    const profile = this.engine?.scenes.current?.cameraProfile;
+    const options = { ...environmentCameraPresets, ...treeCameraPresets };
+    const names = this.sceneId === 'winter' && this.settings.current.environmentEnabled
+      ? Object.keys(options) : Object.keys(treeCameraPresets);
+    if (this.treeCamera.options.length !== names.length) {
+      this.treeCamera.replaceChildren(...names.map(id => new Option(options[id as keyof typeof options], id)));
+    }
+    if (profile && this.engine) this.treeCamera.value = this.engine.camera.presetName;
   }
 
   private refreshDebug(force = false) {
@@ -250,6 +286,7 @@ declare global {
       camera(preset: string): void;
       treeOptions(patch: Partial<Omit<TreeConfig, 'quality'>>, force?: boolean): Promise<void>;
       treeDebug(patch: Partial<TreeDebugOptions>): void;
+      environmentOptions(patch?: Partial<EnvironmentConfig>, force?: boolean): void;
       ready(): Promise<void>;
     };
   }

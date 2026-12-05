@@ -242,7 +242,7 @@ test('legacy storage gains particle defaults, controls persist, and disabled or 
     Object.defineProperty(window, 'particleTestDraws', { get: () => frames });
   });
   await page.setViewportSize({ width: 480, height: 360 });
-  await page.goto('/');
+  await page.goto('/?scene=tree');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 35_000 });
   const sample = () => page.evaluate(() => new Promise<number>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() =>
     resolve(Reflect.get(window, 'particleTestDraws'))))));

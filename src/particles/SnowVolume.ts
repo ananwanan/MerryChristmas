@@ -1,10 +1,20 @@
-import { Box3, Vector3 } from 'three';
+import { Box3, Vector3, type DataTexture } from 'three';
 
 export type SnowLayer = 'far' | 'mid' | 'near';
 
 export interface SnowVolume {
   readonly bounds: Box3;
   readonly floor: number;
+}
+
+export interface EnvironmentSnow {
+  readonly texture: DataTexture;
+  readonly range: number;
+  readonly seed: number;
+  readonly houseTransform: Float32Array;
+  readonly houseRoof: readonly [number, number, number, number];
+  terrain: boolean;
+  cottage: boolean;
 }
 
 export function treeSnowVolumes(center: Vector3, height: number, radius: number): Record<SnowLayer, SnowVolume> {

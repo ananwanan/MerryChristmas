@@ -23,6 +23,7 @@ export interface CameraProfile {
   readonly maxPolarAngle: number;
   readonly near: number;
   readonly far: number;
+  constrain?(position: Vector3): void;
 }
 
 const fallbackCamera: CameraProfile = {
@@ -66,7 +67,7 @@ export class CameraManager {
     this.camera.updateProjectionMatrix();
     if (preservePose && Object.hasOwn(profile.presets, this.preset)) {
       this.fittedDistance = this.distance();
-      this.controls.update(0);
+      this.update(0);
     } else this.reset();
   }
 
@@ -78,7 +79,7 @@ export class CameraManager {
     const ratio = distance / this.fittedDistance;
     this.camera.position.sub(this.controls.target).multiplyScalar(ratio).add(this.controls.target);
     this.fittedDistance = distance;
-    this.controls.update(0);
+    this.update(0);
   }
 
   reset() {
@@ -93,7 +94,7 @@ export class CameraManager {
     this.clearMomentum();
     this.controls.target.copy(target);
     this.camera.position.copy(target).addScaledVector(direction, this.fittedDistance);
-    this.controls.update(0);
+    this.update(0);
   }
 
   get state(): CameraState {
@@ -108,10 +109,16 @@ export class CameraManager {
     this.clearMomentum();
     this.controls.target.fromArray(state.target);
     this.camera.position.fromArray(state.position);
-    this.controls.update(0);
+    this.update(0);
   }
 
-  update(delta: number) { this.controls.update(delta); }
+  update(delta: number) {
+    this.controls.update(delta);
+    if (this.profile.constrain) {
+      this.profile.constrain(this.camera.position);
+      this.camera.lookAt(this.controls.target);
+    }
+  }
   dispose() { this.controls.dispose(); }
 
   private clearMomentum() {

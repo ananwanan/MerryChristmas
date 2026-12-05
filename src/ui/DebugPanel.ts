@@ -27,7 +27,7 @@ export class DebugPanel {
       ['Lighting / environment', settings.lightingPreset + ' / ' + (engine.scenes.current?.scene.environment?.name || 'Direct lights')],
       ['Anti-aliasing / focus', effects.samples + ' samples / ' + (effects.dof ? effects.focusDistance.toFixed(2) + ' m' : 'off')],
       ['WebGL renderer', capabilities.gpu],
-      ...(engine.scenes.current?.id === 'tree' ? [[
+      ...(engine.scenes.current?.id !== 'lab' ? [[
         'Scene clock', engine.loop.time.paused ? 'Paused' : engine.loop.time.timeScale === 0 ? 'Reduced motion' : 'Running',
       ]] : []),
       ...(engine.scenes.current?.diagnostics?.() ?? []),

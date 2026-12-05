@@ -3,6 +3,7 @@ import { lightingPresets, type LightingPreset } from '../renderer/lighting/Light
 import { renderViews, type RenderView } from '../renderer/RenderView';
 
 import { particleViews, type ParticleView } from '../particles/ParticleData';
+import { defaultEnvironmentConfig } from '../scene/environment/EnvironmentConfig';
 import { windPresets } from '../particles/WindField';
 
 const key = 'merrychristmas.settings';
@@ -16,6 +17,12 @@ const defaults = {
   particlesEnabled: true, magicRibbonEnabled: true, sparklesEnabled: true, snowEnabled: true,
   snowDensity: 0.85, windStrength: windPresets.Breeze as number, magicIntensity: 1, particleSpeed: 1,
   particleView: 'beauty' as ParticleView,
+  environmentEnabled: true, environmentSeed: defaultEnvironmentConfig.seed,
+  terrainEnabled: true, terrainWireframe: false, forestEnabled: true, forestLodDebug: false, forestBounds: false,
+  cottageEnabled: true, cottageLighting: true, cottageWindowIntensity: defaultEnvironmentConfig.cottageWindowIntensity,
+  chimneySmoke: true, starsEnabled: true, moonEnabled: true, auroraEnabled: true,
+  auroraIntensity: defaultEnvironmentConfig.auroraIntensity, cloudEnabled: true,
+  fogDensity: defaultEnvironmentConfig.fogDensity, lanternsEnabled: true,
 };
 export type Settings = typeof defaults;
 
@@ -56,6 +63,14 @@ export function validateSettings(value: unknown): Settings {
     sparklesEnabled: toggle('sparklesEnabled'), snowEnabled: toggle('snowEnabled'),
     snowDensity: numeric('snowDensity', 0, 1), windStrength: numeric('windStrength', 0, 2),
     magicIntensity: numeric('magicIntensity', 0, 2), particleSpeed: numeric('particleSpeed', 0, 2),
+    environmentEnabled: toggle('environmentEnabled'), environmentSeed: Math.round(numeric('environmentSeed', 0, 0xffffffff)),
+    terrainEnabled: toggle('terrainEnabled'), terrainWireframe: toggle('terrainWireframe'),
+    forestEnabled: toggle('forestEnabled'), forestLodDebug: toggle('forestLodDebug'), forestBounds: toggle('forestBounds'),
+    cottageEnabled: toggle('cottageEnabled'), cottageLighting: toggle('cottageLighting'),
+    cottageWindowIntensity: numeric('cottageWindowIntensity', 0, 2), chimneySmoke: toggle('chimneySmoke'),
+    starsEnabled: toggle('starsEnabled'), moonEnabled: toggle('moonEnabled'), auroraEnabled: toggle('auroraEnabled'),
+    auroraIntensity: numeric('auroraIntensity', 0, 2), cloudEnabled: toggle('cloudEnabled'),
+    fogDensity: numeric('fogDensity', 0, 0.085), lanternsEnabled: toggle('lanternsEnabled'),
     particleView: particleViews.find((view) => view === data.particleView) ?? defaults.particleView,
     colorGrading: toggle('colorGrading'), antialiasing: toggle('antialiasing'),
     renderView: renderViews.find((view) => view === data.renderView) ?? defaults.renderView,
