@@ -94,7 +94,7 @@ export class CocoCharacter {
         this.removeAsset();
         this.asset = asset;
         this.animation = new CocoAnimation(asset);
-        this.scene.add(asset.root,asset.mat);
+        this.scene.add(asset.root,asset.mat,asset.skeleton);
         this.status = asset.source;
         this.updateGraphics();
         this.mountPickable();

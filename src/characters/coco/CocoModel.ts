@@ -247,8 +247,10 @@ export class CocoModel {
     piping.position.y = -.39;
     this.mat.add(piping);
     this.skeleton = this.owner.own(new SkeletonHelper(model));
+    // SkeletonHelper already reads the rig's world matrix.
     this.skeleton.visible = false;
-    this.root.add(this.skeleton);
+    if (!Array.isArray(this.skeleton.material)) this.skeleton.material.depthTest = false;
+    this.skeleton.renderOrder = 3;
   }
 
   bone(name: string) { return this.bones.get(name)!; }
@@ -268,6 +270,7 @@ export class CocoModel {
   dispose() {
     this.root.removeFromParent();
     this.mat.removeFromParent();
+    this.skeleton.removeFromParent();
     this.owner.dispose();
   }
 }
