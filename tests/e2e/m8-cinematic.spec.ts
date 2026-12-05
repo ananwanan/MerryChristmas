@@ -18,11 +18,30 @@ test('fixed film capture restores the same pose and releases the camera on scene
     return [first, film.state()];
   });
   expect(snapshots[0]).toEqual(snapshots[1]);
+  await page.evaluate(async () => {
+    const lab = window.renderLab!;
+    lab.settings({ quality: 'Medium' });
+    await lab.ready();
+  });
+  expect(await page.evaluate(() => window.renderLab!.engine.camera.mode)).toBe('Cinematic');
+  if (await page.evaluate(() => document.fullscreenEnabled)) {
+    await page.getByRole('button', { name: 'Fullscreen' }).click();
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement?.tagName)).toBe('MAIN');
+    await page.getByRole('button', { name: 'Fullscreen' }).click();
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
+  }
   await page.locator('input[aria-label="Film timeline"]').focus();
   await page.keyboard.press('Home');
   await expect(page.locator('#film output')).toContainText('0:00 / 1:30');
   await page.getByRole('button', { name: 'Greeting Card' }).click();
   await expect(page.locator('#film output')).toContainText('1:30 / 1:30');
+  await page.evaluate(() => {
+    const lab = window.renderLab!;
+    lab.film.capture(89.5);
+    lab.engine.film.timeline.playbackRate = 16;
+    lab.film.play();
+  });
+  await expect(page.getByRole('button', { name: 'Replay', exact: true })).toBeVisible();
   await page.evaluate(() => window.renderLab!.switchScene('lab'));
   await expect(page.locator('#film')).toBeHidden();
   expect(await page.evaluate(() => window.renderLab!.engine.camera.mode)).toBe('Explore');
