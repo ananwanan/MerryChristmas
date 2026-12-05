@@ -11,6 +11,7 @@ import { ResourceManager } from '../../resources/ResourceManager';
 import { qualityPresets } from '../../settings/QualityPreset';
 import type { Settings } from '../../settings/SettingsManager';
 import type { DiagnosticRow, SceneEvents, SceneModule } from '../SceneManager';
+import { DecorationSystem } from '../decorations/DecorationSystem';
 import { TreeBackdrop } from '../environment/TreeBackdrop';
 import { WinterEnvironment } from '../environment/WinterEnvironment';
 import { winterMoonDirection } from '../environment/WinterSky';
@@ -33,6 +34,7 @@ export class ChristmasTreeScene implements SceneModule {
   readonly lighting: Lighting;
   private readonly surfaces: MaterialLibrary;
   readonly environment?: WinterEnvironment;
+  private decoration?: DecorationSystem;
   private backdrop?: TreeBackdrop;
   private settings?: Readonly<Settings>;
   private view?: CameraProfile;
@@ -57,12 +59,13 @@ export class ChristmasTreeScene implements SceneModule {
     }
   }
 
+  get decorations() { return this.decoration; }
   get bounds() { return this.tree?.model.bounds; }
   get cameraProfile() { return this.view ?? this.profile; }
   get model() { return this.tree?.model; }
   get statistics() { return this.tree?.statistics; }
   get ready() { return this.tree !== undefined; }
-  get continuous() { return this.particles.continuous || this.environment?.continuous === true; }
+  get continuous() { return this.decoration?.continuous === true || this.particles.continuous || this.environment?.continuous === true; }
 
   initialize(settings?: Readonly<Settings>) {
     this.scene.background = new Color(night);
@@ -85,7 +88,8 @@ export class ChristmasTreeScene implements SceneModule {
     this.lighting.configure(settings, qualityPresets[settings.quality]);
     this.surfaces.setView(settings.renderView);
     this.configureAtmosphere(settings);
-    if (changed) this.refreshEnvironmentCamera(reset);
+    const decorChanged = this.refreshDecorations();
+    if (changed || decorChanged) this.refreshEnvironmentCamera(reset);
   }
 
   configureEnvironment(patch: Partial<EnvironmentConfig> = {}, force = false) {
@@ -93,7 +97,34 @@ export class ChristmasTreeScene implements SceneModule {
     const changed = this.environment.regenerate(patch, force);
     if (!this.settings) return;
     this.configureAtmosphere(this.settings);
-    if (changed) this.refreshEnvironmentCamera(false);
+    const decorChanged = this.refreshDecorations();
+    if (changed || decorChanged) this.refreshEnvironmentCamera(false);
+  }
+
+  private refreshDecorations() {
+    if (!this.tree || !this.settings || this.id !== 'winter') return false;
+    const current = this.decoration;
+    if (!this.settings.decorationsEnabled && !current) return false;
+    if (current?.matches(this.tree.model, this.settings)) {
+      const changed = current.groundGroup.visible !== (this.settings.decorationsEnabled && this.settings.environmentEnabled);
+      current.configure(this.settings);
+      return changed;
+    }
+    this.attachDecorations(this.tree, new DecorationSystem(this.tree.model, this.environment, this.settings, current));
+    return true;
+  }
+
+  private attachDecorations(tree: ChristmasTree, next: DecorationSystem) {
+    const previous = this.decoration;
+    tree.group.add(next.treeGroup);
+    this.scene.add(next.groundGroup);
+    this.decoration = next;
+    previous?.dispose();
+  }
+
+  private sceneCamera(profile: CameraProfile) {
+    const base = this.environment?.camera(profile) ?? profile;
+    return this.decoration ? this.decoration.camera(base) : base;
   }
 
   private configureAtmosphere(settings: Readonly<Settings>) {
@@ -109,7 +140,7 @@ export class ChristmasTreeScene implements SceneModule {
 
   private refreshEnvironmentCamera(reset: boolean) {
     if (!this.profile) return;
-    this.view = this.environment?.camera(this.profile);
+    this.view = this.sceneCamera(this.profile);
     this.events.changed(this, reset);
   }
 
@@ -184,17 +215,23 @@ export class ChristmasTreeScene implements SceneModule {
     const sameShape = previous !== undefined && treeShapeKey(this.config) === treeShapeKey(config);
     const refit = !sameShape || config.snowCoverage !== this.config.snowCoverage || config.snowThickness !== this.config.snowThickness;
     const next = new ChristmasTree(data, this.materials!, sameShape ? previous.model : undefined);
+    let nextDecor: DecorationSystem | undefined;
     try {
       next.configureDebug(this.debug);
       const profile = refit ? createTreeCamera(next) : this.profile;
       // Preserve the current scene if any part of the replacement fails to build.
+      if (this.id === 'winter' && this.settings && (this.settings.decorationsEnabled || this.decoration)) {
+        nextDecor = new DecorationSystem(next.model, this.environment, this.settings, this.decoration);
+      }
       this.particles.replaceTree(next.model);
+      if (nextDecor) this.attachDecorations(next, nextDecor);
       this.scene.add(next.group);
       this.tree = next;
       this.profile = profile;
-      this.view = profile && this.environment?.camera(profile);
+      this.view = profile && this.sceneCamera(profile);
       this.config = config;
     } catch (error) {
+      nextDecor?.dispose();
       next.dispose();
       throw error;
     }
@@ -211,6 +248,7 @@ export class ChristmasTreeScene implements SceneModule {
   }
 
   update(_delta: number, elapsed: number, camera?: PerspectiveCamera, lens?: ParticleLens) {
+    this.decoration?.update(elapsed, camera);
     this.particles.update(elapsed, lens);
     this.environment?.update(elapsed, this.particles.wind, this.scene.fog as FogExp2, camera, lens);
     if (camera && this.tree?.update(camera)) this.lighting.invalidateShadows();
@@ -230,7 +268,21 @@ export class ChristmasTreeScene implements SceneModule {
       ['Worker generation / main assembly', stats.generationMs.toFixed(1) + ' / ' + stats.assemblyMs.toFixed(1) + ' ms'],
       ['Tree signature', stats.signature],
       ...this.particleDiagnostics(),
+      ...this.decorationDiagnostics(),
       ...(this.environment?.diagnostics() ?? []),
+    ];
+  }
+
+  private decorationDiagnostics(): DiagnosticRow[] {
+    const stats = this.decoration?.statistics;
+    if (!stats) return [];
+    return [
+      ['Decorations · seed / signature', stats.seed + ' / ' + stats.signature],
+      ['Theme / quality', stats.theme + ' / ' + stats.quality],
+      ['Ornaments · active / valid / rejected / collisions', [stats.ornaments, stats.valid, stats.rejected, stats.collisions].join(' / ')],
+      ['Bulbs / practicals / gifts / pickables', [stats.bulbs, stats.practicals, stats.gifts, stats.pickables].join(' / ')],
+      ['Decoration meshes / triangles', stats.draws + ' / ' + stats.triangles],
+      ['Decoration build / animation', stats.buildMs.toFixed(1) + ' ms / ' + stats.animation],
     ];
   }
 
@@ -267,6 +319,8 @@ export class ChristmasTreeScene implements SceneModule {
     this.worker = undefined;
     this.pending?.reject(new DOMException('Tree scene disposed', 'AbortError'));
     this.pending = this.building = this.queued = undefined;
+    this.decoration?.dispose();
+    this.decoration = undefined;
     this.tree?.dispose();
     this.tree = undefined;
     this.scene.clear();
