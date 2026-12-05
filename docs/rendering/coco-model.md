@@ -1,6 +1,6 @@
 # Coco model assets
 
-The repository owns the generated public fallback assets. `public/models/coco.glb` and `public/models/coco-low.glb` contain 67,512 and 21,996 coat triangles respectively. They share a joint hierarchy and positional convention. The model uses metres, +Y up and +Z forward. The head, body, limbs and tail form a continuous surface. Separate facial surfaces and paw accessories are attached at runtime.
+The repository owns the generated public fallback assets. `public/models/coco.glb` and `public/models/coco-low.glb` contain 68,304 and 22,268 coat triangles respectively. They share a joint hierarchy and positional convention. The model uses metres, +Y up and +Z forward. The head, body, limbs and tapered tail form a continuous surface. The eyes, muzzle details and paw pads are attached at runtime, with facial surfaces fitted to the rest-pose coat.
 
 ## Regenerate
 

@@ -52,15 +52,18 @@ export class CocoAnimation {
     const sit = this.sit, lie = this.lie;
     model.model.position.y = 0;
     root.position.copy(behavior.position);
-    root.rotation.set(0,behavior.yaw,-lie*.74,'YXZ');
+    const roll = lie*.86;
+    root.rotation.set(0,behavior.yaw,-roll,'YXZ');
     const cushion = 1-MathUtils.smoothstep(root.position.distanceTo(model.mat.position),.12,.43);
-    model.shadow.position.y = .008+cushion*.056;
+    const shadowHeight = .008+cushion*.056;
+    model.shadow.position.set(-Math.sin(roll)*shadowHeight,Math.cos(roll)*shadowHeight,0);
+    model.shadow.rotation.set(-Math.PI/2,0,roll,'ZYX');
     const pelvis = model.bone('Pelvis');
-    pelvis.position.y = this.pelvisHeight - .129*sit-.162*lie+cushion*.052;
-    pelvis.rotation.x = -.51*sit+.02*lie;
+    pelvis.position.y = this.pelvisHeight - .147*sit-.173*lie+cushion*.052;
+    pelvis.rotation.x = -.55*sit+.02*lie;
     const breath = Math.sin(t*(lying ? 1.44 : 2.71))*.009;
-    model.bone('Spine').rotation.x = breath + .025*sit;
-    model.bone('Chest').rotation.x = -.03*sit + .09*lie + breath;
+    model.bone('Spine').rotation.set(breath+.025*sit,.12*lie,0);
+    model.bone('Chest').rotation.set(-.03*sit+.09*lie+breath,.10*lie,0);
     model.bone('Neck').rotation.x = .075*sit+.11*lie;
     model.bone('Neck').rotation.z = -.11*lie;
 
@@ -75,7 +78,7 @@ export class CocoAnimation {
     this.pitch = MathUtils.damp(this.pitch,lookPitch,8,dt);
     this.yaw = MathUtils.damp(this.yaw,lookYaw,8,dt);
     const stretch = state==='WakingUp' ? Math.sin(Math.PI*MathUtils.smoothstep(age,0,2.1)) : 0;
-    head.rotation.set(this.pitch*(1-lie)+.31*sit+.19*lie+.18*stretch,
+    head.rotation.set(this.pitch*(1-lie)+.32*sit+.14*lie+.18*stretch,
       (this.yaw+(state==='LookingAround' ? .33*Math.sin(age*2) : 0))*(1-lie),
       .48*lie + (state==='Greeting' ? Math.sin(age*2)*.075 : 0));
 
@@ -87,19 +90,16 @@ export class CocoAnimation {
       const blinkTime = (t+.24+(Math.sin(t*.23)*.51))%4.8;
       const blink = Math.max(0,1-Math.abs(blinkTime-3.67)/.11);
       const slow = state==='Greeting' ? Math.sin(Math.PI*MathUtils.smoothstep(age,.18,1.9)) : 0;
-      const open = Math.max(.04,1-Math.max(lie*.99,blink,slow*.95));
-      const eye = model.eyes[i];
-      eye.gaze.scale.y = open;
-      eye.gaze.rotation.set(this.pitch*.17,this.yaw*.15,0);
-      eye.pupil.scale.x = .0039 + .0038*(1-MathUtils.clamp(brightness/3,0,1)) + .001*(state==='Playing' ? 1 : 0);
-      eye.lid.visible = open < .26;
-      eye.gaze.visible = open >= .26;
+      const open = Math.max(0,.95-Math.max(lie,blink,slow*.95));
+      const pupil = .0048+.004*(1-MathUtils.clamp(brightness/3,0,1)) + .001*(state==='Playing' ? 1 : 0);
+      model.eyes[i].pose(open,this.pitch*.17,this.yaw*.15,pupil);
     }
 
     model.whiskers.rotation.y = Math.sin(t*4.1)*wind*.017 + this.reach*.045;
     for (let i=0;i<this.tail.length;i++) {
       const phase = t*2.1-i*.39;
-      this.tail[i].rotation.set(.048*Math.cos(phase)+.085*sit+.09*lie, .14*Math.sin(phase)+.23*lie, .038*Math.sin(phase));
+      this.tail[i].rotation.set(.042*Math.cos(phase)+.067*sit-.108*lie,
+        .13*Math.sin(phase)+.085*sit+.25*lie,.034*Math.sin(phase));
     }
     root.updateWorldMatrix(true,true);
     for (let i=0;i<legs.length;i++) {
@@ -110,12 +110,16 @@ export class CocoAnimation {
       const stride = -.038*Math.cos(phase)*walk;
       const lift = .032*Math.max(0,Math.sin(phase))*walk;
       const action = i===0 ? this.reach : 0;
-      this.ground.set(upper.position.x,0,(i<2 ? .131 : -.195)+stride);
+      const front = i<2;
+      const ankleHeight = front ? .041 : .078-.019*sit;
+      const forepawReach = front ? .039*lie : -.025*lie;
+      this.ground.set(upper.position.x,0,(front ? .131-.019*sit : -.195+.068*sit)+stride);
       root.localToWorld(this.ground);
       this.ground.y = (navigation?.height(this.ground.x,this.ground.z) ?? behavior.position.y)
-        + cushion*.050 + (i<2 ? .041 : .078) + lift + action*.108;
-      this.ground.z += Math.cos(behavior.yaw)*(.10*action+.085*stretch+lie*(i<2?.086:-.02));
-      this.ground.x += Math.sin(behavior.yaw)*(.10*action+.085*stretch+lie*(i<2?.086:-.02));
+        + cushion*.050 + ankleHeight + lift + action*.108;
+      const reach = .10*action+.085*stretch+forepawReach;
+      this.ground.z += Math.cos(behavior.yaw)*reach;
+      this.ground.x += Math.sin(behavior.yaw)*reach;
       upper.parent!.worldToLocal(this.ground).sub(upper.position);
       const down = -this.ground.y, forward = this.ground.z;
       const length = MathUtils.clamp(Math.hypot(down,forward),Math.abs(a-b)+.001,a+b-.001);
@@ -124,7 +128,7 @@ export class CocoAnimation {
       upper.rotation.x = base-angle;
       lower.rotation.x = bend-turn;
       const torsoPitch = pelvis.rotation.x + (i<2 ? model.bone('Spine').rotation.x + model.bone('Chest').rotation.x : 0);
-      paw.rotation.x = -(torsoPitch+upper.rotation.x+lower.rotation.x) + action*.75 + lie*.27;
+      paw.rotation.x = -(torsoPitch+upper.rotation.x+lower.rotation.x) + action*.75 + lie*.27 - (front ? 0 : .32*sit);
     }
     if (lie < .25) {
       root.updateWorldMatrix(true,true);

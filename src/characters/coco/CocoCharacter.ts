@@ -255,10 +255,10 @@ export class CocoCharacter {
         distance: aspect => distance*Math.max(1,.67/aspect) };
     };
     pose('coco-overview',[0,.24,.02],[.52,.24,1],1.58);
-    pose('coco-portrait',[-.052,.43,.27],[-.22,.06,1],.69);
-    pose('coco-eye',[-.077,.435,.291],[-.24,.055,1],.218);
+    pose('coco-portrait',[-.019,.397,.224],[.26,.13,1],.79);
+    pose('coco-eye',[-.036,.454,.269],[-.13,.09,1],.286);
     pose('coco-paws',[-.04,.098,.20],[-.28,.105,1],.48);
-    pose('coco-sleeping',[0,.135,0],[.75,1,.6],1.22);
+    pose('coco-sleeping',[.06,.125,.015],[-.84,.79,1],1.45);
     pose('coco-gifts',[-.6,.23,-.37],[.55,.28,1],2.52);
     pose('coco-tree',[-.8,1.77,-.86],[.17,.08,1],8.4);
     return { ...profile,presets, constrain: (position: Vector3, preset: string) => {
