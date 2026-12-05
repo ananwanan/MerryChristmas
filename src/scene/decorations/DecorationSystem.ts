@@ -147,7 +147,8 @@ export class DecorationSystem {
     this.ornaments.visible = settings.ornamentsEnabled;
     this.bulbs.group.visible = settings.fairyLightsEnabled;
     this.bulbs.practicals.forEach(light => {
-      light.intensity = settings.practicalLightsEnabled ? 0.36 * settings.fairyLightIntensity : 0;
+      light.intensity = 0.36 * settings.fairyLightIntensity;
+      light.visible = settings.practicalLightsEnabled && light.intensity > 0;
     });
     this.top.frame.visible = settings.starEnabled;
     this.props.visible = settings.propsEnabled;
@@ -320,7 +321,7 @@ export class DecorationSystem {
       ornaments: enabled && this.ornaments.visible ? Math.min(this.layout.ornaments.length, qualityPresets[this.settings.quality].decorations.ornaments) : 0,
       valid: this.layout.ornaments.length, rejected: this.layout.rejected, collisions: this.layout.collisions,
       bulbs: enabled && this.bulbs.group.visible ? this.bulbs.count : 0,
-      practicals: enabled && this.bulbs.group.visible ? this.bulbs.practicals.filter(light => light.intensity > 0).length : 0,
+      practicals: enabled && this.bulbs.group.visible ? this.bulbs.practicals.filter(light => light.visible).length : 0,
       gifts: this.groundGroup.visible && this.settings.giftsEnabled ? this.giftCount : 0,
       pickables: this.unregister.length, time: this.time, buildMs: this.buildMs,
       giftStates: Object.fromEntries([...this.states].map(([id, state]) => [id, giftProgress(state, this.time)])),

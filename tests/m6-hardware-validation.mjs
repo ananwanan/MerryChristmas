@@ -4,9 +4,10 @@ import { resolve } from 'node:path';
 import { preview } from 'vite';
 import { fixedTime, openEvidence, requireHardware, seed, warmupSeconds } from './render-evidence-shared.mjs';
 
-export async function validateHardware({ browser, errors, platform, headroom, stabilityOnly }) {
+export async function validateHardware({ browser, errors, platform, headroom, stabilityOnly, practicalsOnly }) {
   const baseline = process.env.M6_BASELINE_DIST;
-  if (!baseline && !stabilityOnly) throw new Error('Set M6_BASELINE_DIST to the preserved M5 production build.');
+  if (!baseline && !stabilityOnly && !practicalsOnly) throw new Error('Set M6_BASELINE_DIST to the preserved M5 production build.');
+  const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const seconds = Number(process.env.M6_SAMPLE_SECONDS ?? 30);
   const soakSeconds = Number(process.env.M6_SOAK_SECONDS ?? 300);
   if (!Number.isFinite(seconds) || seconds <= 0 || !Number.isFinite(soakSeconds) || soakSeconds < 300) {
@@ -58,7 +59,12 @@ export async function validateHardware({ browser, errors, platform, headroom, st
   const cases = [{ name: '1080p High' }, { name: '1440p High', width: 2560, height: 1440 },
     { name: '4K Ultra', width: 3840, height: 2160, quality: 'Ultra' }];
   const results = [];
-  if (!stabilityOnly) {
+  if (practicalsOnly) {
+    for (const scenario of cases) for (const enabled of [false, true]) {
+      results.push(await sample(active.page, { ...scenario, name: scenario.name + (enabled ? ' practicals on' : ' practicals off'),
+        settings: { practicalLightsEnabled: enabled } }));
+    }
+  } else if (!stabilityOnly) {
     const baseServer = await preview({ build: { outDir: resolve(baseline) }, preview: { host: '127.0.0.1', port: 4196, strictPort: true } });
     try {
       const m5 = await openEvidence(browser, 'http://127.0.0.1:4196', errors, view, false, 'winter');
@@ -97,7 +103,7 @@ export async function validateHardware({ browser, errors, platform, headroom, st
   }
 
   let stability = null;
-  if (!headroom) {
+  if (!headroom && !practicalsOnly) {
     results.push(await sample(active.page, { name: 'Sustained orbit', duration: soakSeconds, camera: 'decorated', orbit: true }));
     stability = await active.page.evaluate(async () => {
       const lab = window.renderLab, { engine } = lab, { gl, canvas, three } = engine.renderer;
@@ -135,10 +141,12 @@ export async function validateHardware({ browser, errors, platform, headroom, st
       });
       lab.capture(9);
       const after = state();
-      return { loops, before, after, posePreserved: JSON.stringify(engine.camera.state) === JSON.stringify(camera),
+      const restored = engine.camera.state;
+      return { loops, before, after, posePreserved: ['position', 'target', 'quaternion'].every(field =>
+        camera[field].every((value, i) => Math.abs(value - restored[field][i]) < 1e-5)),
         giftPreserved: scene().decorations.statistics.giftStates[gift] === 1 };
     });
-    if (stability.before.signature !== stability.after.signature || !stability.giftPreserved ||
+    if (stability.before.signature !== stability.after.signature || !stability.giftPreserved || !stability.posePreserved ||
       stability.after.glError || stability.loops.some(loop => loop.glError || loop.pickables !== stability.before.pickables ||
         loop.geometries > stability.loops[0].geometries || loop.textures > stability.loops[0].textures)) {
       throw new Error('M6 resource stability check failed: ' + JSON.stringify(stability));
@@ -151,11 +159,11 @@ export async function validateHardware({ browser, errors, platform, headroom, st
     if (error.code !== 'ENOENT') throw error;
     return '{}';
   }));
-  const section = headroom ? 'headroom' : stabilityOnly ? 'stabilityOnly' : 'normal';
+  const section = headroom ? 'headroom' : stabilityOnly ? 'stabilityOnly' : practicalsOnly ? 'practicalsOnly' : 'normal';
   if (errors.length) throw new Error(errors.join('\n'));
   await writeFile(path, JSON.stringify({ ...previous, [section]: {
-    collectedAt: new Date().toISOString(), platform, browser: browser.version(), system, seconds,
-    measurement: headroom ? 'Uncapped engine draws per second, not display FPS' : 'Browser compositor cadence',
+    collectedAt: new Date().toISOString(), sourceCommit, platform, browser: browser.version(), system, seconds,
+    measurement: headroom ? 'Uncapped engine draws per second, not display FPS' : 'Observed browser engine cadence with normal launch flags',
     baselineCommit: 'fd1194d5ab37c0e248fa8b1a62da8db8580466799adb78d727307d917431a33a', results, stability,
   } }, null, 2) + '\n');
   await active.context.close();
