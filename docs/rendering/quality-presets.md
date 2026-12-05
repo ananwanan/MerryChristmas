@@ -21,3 +21,14 @@ High is the default. The main panel exposes quality, lighting preset, exposure a
 | Ultra | 10 / 11 / 4 | 4 | 295 | 290,000 | 9 | On | 6.1 m | 90% |
 
 Wood sections vary by branch order. The threshold applies to a 4.5 m tree with a 13% hysteresis band in either direction. The submitted trunk and needle counts depend on regional LOD and frustum coverage. Low uses wider blades and a simple foliage material. Medium and distant foliage use the filtered transmission variant. High and Ultra near foliage add footprint-filtered microstructure. Shadow refresh on an LOD transition keeps the active caster geometry consistent with the visible blades.
+
+## M4 particles
+
+| Tier | Ribbon | Sparkles | Far snow | Mid snow | Near snow | Path samples |
+|---|---:|---:|---:|---:|---:|---:|
+| Low | 660 | 165 | 950 | 620 | 155 | 129 |
+| Medium | 1,250 | 365 | 1,750 | 1,250 | 275 | 257 |
+| High | 2,250 | 650 | 3,050 | 2,200 | 420 | 513 |
+| Ultra | 3,350 | 960 | 4,350 | 3,300 | 610 | 513 |
+
+Snow density scales each tier's snow counts, with 0.85 as the default. Allocations retain Ultra capacity so preset changes can adjust prefixes without rebuilding particle buffers. Low uses cheaper gusts and simplified streaks. Medium adds crystal shapes and fuller tail segments. High enables the crosswind harmonic and the full trails. Ultra selects a larger share of detailed crystals. High and Ultra apply the billboard lens approximation when scene DOF is enabled. Billboard pixel caps and limited near-layer overlap control overdraw in every tier. Enabled effects share one scene geometry pass. Turning off all batches removes their five draw calls. [Particle shaders](particle-shaders.md).

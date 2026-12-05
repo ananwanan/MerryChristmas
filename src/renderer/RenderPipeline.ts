@@ -39,6 +39,7 @@ export class RenderPipeline {
   private active = false;
   private failed = false;
   private readonly focus = new FocusDistance();
+  private readonly lens = { focus: 1, aperture: 0, blurPixels: 0, height: 1 };
 
   constructor(private readonly renderer: Renderer) {}
 
@@ -106,6 +107,16 @@ export class RenderPipeline {
   updateFocus(target: number, delta: number) {
     if (!this.dofEnabled || !this.settings) return false;
     return this.focus.update(this.settings.autoFocus ? target : this.settings.focusDistance, delta);
+  }
+
+  particleLens(focusScale: number) {
+    const { lens, settings } = this;
+    lens.focus = this.focus.value;
+    lens.height = this.renderer.height;
+    const dof = this.dofEnabled && settings;
+    lens.aperture = dof ? settings.aperture * focusScale * (1 + 0.86 / lens.focus) : 0;
+    lens.blurPixels = dof ? Math.min(4, settings.maxBlur * 0.23) * this.renderer.pixelRatio : 0;
+    return lens;
   }
 
   resetFocus() { this.focus.reset(); }

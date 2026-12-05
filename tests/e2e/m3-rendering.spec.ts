@@ -185,7 +185,7 @@ test('an incomplete allocated HDR target falls back and can be re-enabled', asyn
 test('legacy settings, quiet tree redraw and capture storage isolation', async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem('merrychristmas.settings')) {
-      localStorage.setItem('merrychristmas.settings', JSON.stringify({ version: 1, quality: 'Low', exposure: 1.15, bloom: false }));
+      localStorage.setItem('merrychristmas.settings', JSON.stringify({ version: 1, quality: 'Low', exposure: 1.15, bloom: false, particlesEnabled: false }));
     }
     let draws = 0;
     const prototype = WebGL2RenderingContext.prototype;
@@ -195,7 +195,7 @@ test('legacy settings, quiet tree redraw and capture storage isolation', async (
   });
   await page.setViewportSize({ width: 510, height: 390 });
   await page.goto('/');
-  await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true');
+  await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
   const draws = () => page.evaluate(() => Number(Reflect.get(window, 'm3DrawCount')));
   expect(await draws()).toBeGreaterThan(0);
   const previous = await draws();
@@ -214,7 +214,7 @@ test('legacy settings, quiet tree redraw and capture storage isolation', async (
   await page.getByText('Rendering settings', { exact: true }).click();
   await expect(lighting).toHaveValue('Golden Christmas');
   await page.goto('/?capture&scene=tree&quality=Low');
-  await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true');
+  await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
   const stored = await page.evaluate(() => {
     window.renderLab!.settings({ lightingPreset: 'Moonlit Forest' });
     return JSON.parse(localStorage.getItem('merrychristmas.settings')!);

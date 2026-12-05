@@ -21,7 +21,6 @@ export class Engine {
   private width = 0;
   private height = 0;
   private dpr = 0;
-  private captureTime?: number;
   private needsDraw = true;
 
   constructor(
@@ -140,7 +139,7 @@ export class Engine {
 
   capture(seconds: number) {
     this.pause('capture');
-    this.captureTime = seconds;
+    this.loop.time.seek(seconds);
     this.drawCurrent();
   }
 
@@ -167,7 +166,7 @@ export class Engine {
     if (this.loop.time.paused) this.drawCurrent();
   }
 
-  private drawCurrent() { this.draw(0, this.captureTime ?? this.loop.time.elapsedTime, true); }
+  private drawCurrent() { this.draw(0, this.loop.time.elapsedTime, true); }
 
   private draw(delta: number, elapsed: number, force: boolean) {
     const current = this.scenes.current;
@@ -175,11 +174,12 @@ export class Engine {
     const now = performance.now();
     this.camera.update(delta);
     const focusing = this.pipeline.updateFocus(this.camera.focusDistance, delta);
-    if (!force && !this.renderContinuously && !this.settings.debug && current?.continuous === false && !this.needsDraw && !focusing) return;
+    const animated = current?.continuous !== false && this.loop.time.timeScale > 0;
+    if (!force && !this.renderContinuously && !animated && !this.needsDraw && !focusing) return;
     this.needsDraw = false;
     this.statistics.begin(now);
     try {
-      this.scenes.update(delta, elapsed, this.camera.camera);
+      this.scenes.update(delta, elapsed, this.camera.camera, this.pipeline.particleLens(this.camera.focusScale));
       if (current) this.pipeline.render(current.scene, this.camera.camera, this.camera.focusScale, this.renderer.pixelRatio);
       if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';
     } finally { this.statistics.end(now); }

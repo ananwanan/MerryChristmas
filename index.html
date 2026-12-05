@@ -62,6 +62,25 @@
                 </div>
               </details>
               <label>Show diagnostics <input name="debug" type="checkbox"></label>
+              <fieldset data-tree>
+                <legend>Particles</legend>
+                <label><input type="checkbox" name="particlesEnabled"> Enable particles</label>
+                <label><input type="checkbox" name="magicRibbonEnabled"> Magic ribbon</label>
+                <label><input type="checkbox" name="sparklesEnabled"> Sparkles</label>
+                <label><input type="checkbox" name="snowEnabled"> Falling snow</label>
+                <label>Falling snow density <input type="range" name="snowDensity" min="0" max="1" step="0.05"></label>
+                <label>Magic intensity <input type="range" name="magicIntensity" min="0" max="2" step="0.05"></label>
+                <label>Wind <input type="range" name="windStrength" min="0" max="2" step="0.05" list="wind-presets"></label>
+                <datalist id="wind-presets"><option value="0" label="Calm"></option><option value="0.55" label="Breeze"></option><option value="1.55" label="Flurry"></option></datalist>
+                <label>Particle speed <input type="range" name="particleSpeed" min="0" max="2" step="0.05"></label>
+                <label data-particle-debug hidden>Particle view
+                  <select name="particleView">
+                    <option value="beauty">Beauty</option><option value="volumes">Paths, bounds and wind</option>
+                    <option value="color">Particle color</option><option value="alpha">Particle opacity</option>
+                    <option value="depth">Particle view depth</option>
+                  </select>
+                </label>
+              </fieldset>
               <button id="reset-settings" type="button">Restore defaults</button>
             </form>
             <form id="tree-options" data-tree>

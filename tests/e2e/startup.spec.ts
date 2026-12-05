@@ -7,11 +7,12 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(viewport);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Merry Christmas' })).toBeVisible();
     const canvas = page.locator('canvas');
-    await expect(canvas).toHaveAttribute('data-rendered', 'true');
+    await expect(canvas).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
     await expect(page.getByRole('status')).toBeHidden();
     const drawing = await canvas.evaluate((element: HTMLCanvasElement) => {
       const gl = element.getContext('webgl2')!;

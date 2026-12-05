@@ -19,4 +19,8 @@ The HDR scene target belongs to the pipeline. Full-screen passes share one small
 
 ### Transparent effects in M4–M6
 
-Render transparent particles within the same HDR scene color target with depth test active. Particles that leave depth writes off obey opaque scene occlusion and contribute to luminance bloom. The current DOF will classify their color by the underlying opaque depth. Per-particle lens blur, soft intersections or emissive particles behind transparent ornament surfaces need explicit depth handling or a compositing stage keyed to the particle depth. Avoid a main-scene second geometry submission to produce emissive masks. Use the existing FrameLoop time and keep the tree's crown, attachment and regeneration interfaces as the particle emitter inputs.
+M4 submits five transparent batches in the original scene pass. Their depth tests see the same opaque tree, ground and future opaque decorations. With depth writes disabled, particle radiance enters scene color and bloom while AO and the final DOF continue sampling opaque depth. The Low and capability fallback paths render the same geometry directly using the display output transform.
+
+Particle shaders never sample the attached scene depth while it is bound for drawing. The standard depth test and bounded opacity envelopes provide contact handling. A legal depth-based intersection fade would need a resolved copy or distinct transparent target. M4 avoids this bandwidth and preserves the existing HDR/MSAA resolve path.
+
+The vertex shader uses particle view depth and the same focus and aperture inputs as the scene DOF. It adds a bounded position-dependent softness and reduces alpha as the sprite spreads. The final composite can still blur particles according to the opaque surface behind them. Caps keep that overlap subtle. Accurate independent transparent DOF and sorting through transparent ornaments would require explicit transparent composition. [Particle shaders](particle-shaders.md).

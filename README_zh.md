@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-M3 首页展示冬夜中的程序化冷杉。GPU 实例化松针、树皮和枝头积雪采用独立材质，并接入 HDR 环境反射、环境光遮蔽和可选景深。拖动旋转，使用滚轮或双指手势缩放，或通过相机菜单切换八种远近视角。展开 **Rendering settings** 可切换四档画质、四套光照以及高级诊断。修改种子、树型或积雪后，点击 **Regenerate tree** 生成新树。
+M4 首页展示冬夜中的程序化冷杉。金色粒子光带沿树冠向上流动，星尘从枝叶和树梢逸出，三层飘雪具有各自的空间深度。GPU 实例化松针、树皮和枝头积雪采用独立材质，并接入 HDR 环境反射、环境光遮蔽和可选景深。拖动旋转，使用滚轮或双指手势缩放，或通过相机菜单切换八种远近视角。展开 **Rendering settings** 可切换四档画质、四套光照、粒子开关、雪量、风力、动画速度以及高级诊断。修改种子、树型或积雪后，点击 **Regenerate tree** 生成新树。
 
-![冬夜预设桌面 High 实拍](docs/screenshots/m3-tree-three-quarter.png)
+![冬夜预设桌面 High 实拍](docs/screenshots/m4-tree-three-quarter.png)
 
-使用 `?scene=lab` 可打开 Christmas Rendering Lab 检查材质与光照。参见 [M3 验收报告](docs/milestones/M3.md)、[M2 实现与验收证据](docs/milestones/M2.md)及[程序化树体架构](docs/architecture/procedural-tree.md)。
+使用 `?scene=lab` 可打开 Christmas Rendering Lab 检查材质与光照。参见 [M4 粒子系统与验收](docs/milestones/M4.md)、[M3/M4 同机位对比](docs/screenshots/m4-m3-comparison.png)、[M3 验收报告](docs/milestones/M3.md)、[M2 实现与验收证据](docs/milestones/M2.md)及[程序化树体架构](docs/architecture/procedural-tree.md)。
 
 ## 开发规范
 
@@ -47,5 +47,7 @@ npm run preview
 ```
 
 静态构建输出在 `dist/`。参见[里程碑记录](docs/milestones/STATUS.md)和[技术选型](docs/architecture/technology-selection.md)。
+
+`npm run evidence:m4 -- --gpu-captures` 构建并用 Microsoft Edge 截取 M4 画面。构建后运行 `npm run perf:m4` 可以测量实际 GPU 性能。对照测试、长时运行和资源切换命令见 [M4 复现步骤](docs/milestones/M4.md#reproduction)。
 
 `npm run evidence:m3` 构建并截图。加上 `-- --gpu-captures` 可用已安装的 Microsoft Edge 截图。构建后运行 `npm run perf:m3` 可在 Edge 中测量物理 GPU，并将实际渲染器、绘制分辨率和原始采样写入 `.m3-results/`。M2 基线仍可使用对应的 M2 命令复现。

@@ -12,6 +12,12 @@ export class Time {
     this.deltaTime = 0;
   }
 
+  seek(seconds: number) {
+    this.elapsedTime = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+    this.previous = undefined;
+    this.deltaTime = 0;
+  }
+
   tick(timestamp: number) {
     if (this.paused) return;
     const seconds = this.previous === undefined ? 0 : (timestamp - this.previous) / 1000;

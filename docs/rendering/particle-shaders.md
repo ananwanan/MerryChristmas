@@ -1,0 +1,9 @@
+# Particle shaders
+
+The vertex programs share billboard projection, life envelopes, the procedural wind field and lens parameters. Ribbon and sparkle vertices read two neighboring crown texels and interpolate position and width. The projected tangent aligns the ribbon streak quads. Snow uses a fall trajectory within each layer, rotating its silhouette in the view plane. Small and nearly transparent vertices clip early, and fragments outside the round sprite cut out before shading.
+
+The fragment program uses an exponential core with a feathered boundary. Streamers receive directional alpha. The sparkle layers add occasional crossed rays. Mid-layer snow crystals fold the sprite angle into one of six wedges and evaluate the spine and side branches. There are no external sprite assets. For snow, only the limited crystal population uses the angular computation. HDR expects linear radiance. Direct rendering uses Three.js tone mapping and output color conversion. The snow and additive magic use straight-alpha output.
+
+Depth test uses the scene's opaque depth attachment, with particle depth writes disabled. The shaders never sample that attachment. Soft intersections use opacity envelopes and the normal depth test, so needle edges can still cut sharply into a cloud. The pipeline keeps MSAA and submits the scene once. The particle lens estimates defocus from each billboard's own view depth and the renderer's focus distance. It adds at most four CSS pixels of padding before the billboard size cap. The final M3 DOF still classifies the composited scene by opaque depth. This can soften particles near defocused opaque geometry or reduce local contrast at branch edges. Independent transparent DOF would need particle depth or separate composition.
+
+See [post-processing](post-processing.md) and [quality presets](quality-presets.md).

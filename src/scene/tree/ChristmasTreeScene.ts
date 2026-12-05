@@ -1,6 +1,7 @@
 import {
   BackSide, Color, Float32BufferAttribute, FogExp2, MathUtils, Mesh, PlaneGeometry, Scene, SphereGeometry, type PerspectiveCamera,
 } from 'three';
+import { ParticleSystem, type ParticleLens } from '../../particles/ParticleSystem';
 import type { CameraProfile } from '../../camera/CameraManager';
 import { Lighting } from '../../renderer/lighting/Lighting';
 import { lightingPresets, type LightingPreset } from '../../renderer/lighting/LightingPreset';
@@ -24,9 +25,9 @@ type Build = Pick<TreeBuildRequest, 'config' | 'force'>;
 
 export class ChristmasTreeScene implements SceneModule {
   readonly id = 'tree';
-  readonly continuous = false;
   readonly scene = new Scene();
   private readonly owner = new ResourceManager();
+  readonly particles = this.owner.own(new ParticleSystem(this.scene));
   readonly lighting: Lighting;
   private readonly surfaces: MaterialLibrary;
   private sky?: SphereGeometry;
@@ -52,6 +53,7 @@ export class ChristmasTreeScene implements SceneModule {
   get model() { return this.tree?.model; }
   get statistics() { return this.tree?.statistics; }
   get ready() { return this.tree !== undefined; }
+  get continuous() { return this.particles.continuous; }
 
   initialize() {
     this.scene.background = new Color(night);
@@ -70,6 +72,7 @@ export class ChristmasTreeScene implements SceneModule {
     this.lighting.configure(settings, qualityPresets[settings.quality]);
     this.surfaces.setView(settings.renderView);
     this.updateSky(settings.lightingPreset);
+    this.particles.configure(settings, this.scene.fog as FogExp2);
   }
 
   regenerate(patch: Partial<TreeConfig>, force = false) {
@@ -147,6 +150,7 @@ export class ChristmasTreeScene implements SceneModule {
       next.configureDebug(this.debug);
       const profile = refit ? createTreeCamera(next) : this.profile;
       // Preserve the current scene if any part of the replacement fails to build.
+      this.particles.replaceTree(next.model);
       this.scene.add(next.group);
       this.tree = next;
       this.profile = profile;
@@ -167,7 +171,8 @@ export class ChristmasTreeScene implements SceneModule {
     this.lighting.invalidateShadows();
   }
 
-  update(_delta: number, _elapsed: number, camera?: PerspectiveCamera) {
+  update(_delta: number, elapsed: number, camera?: PerspectiveCamera, lens?: ParticleLens) {
+    this.particles.update(elapsed, lens);
     if (camera && this.tree?.update(camera)) this.lighting.invalidateShadows();
     this.lighting.updateShadowCount();
   }
@@ -184,14 +189,32 @@ export class ChristmasTreeScene implements SceneModule {
       ['Visible batches / near / far', stats.visibleBatches + ' / ' + stats.closeBatches + ' / ' + stats.farBatches],
       ['Worker generation / main assembly', stats.generationMs.toFixed(1) + ' / ' + stats.assemblyMs.toFixed(1) + ' ms'],
       ['Tree signature', stats.signature],
+      ...this.particleDiagnostics(),
+    ];
+  }
+
+  private particleDiagnostics(): DiagnosticRow[] {
+    const { allocated, submitted, drawCalls, pathSamples, time, wind, quality, state } = this.particles.statistics;
+    const count = (kind: keyof typeof allocated) => submitted[kind] + ' / ' + allocated[kind];
+    return [
+      ['Particles · submitted / capacity', quality + ' · ' + state],
+      ['Ribbon / path samples', count('ribbon') + ' · ' + pathSamples],
+      ['Sparkles', count('sparkles')],
+      ['Snow far / mid / near', [count('far'), count('mid'), count('near')].join(' · ')],
+      ['Particle draws / GPU visible', drawCalls + ' / N/A'],
+      ['Particle time / wind', time.toFixed(2) + ' s / ' + wind.toFixed(2)],
     ];
   }
 
   restore() {
+    this.particles.restore();
     this.lighting.invalidateShadows();
   }
 
-  releaseGraphics() { this.lighting.releaseGraphics(); }
+  releaseGraphics() {
+    this.particles.releaseGraphics();
+    this.lighting.releaseGraphics();
+  }
 
   dispose() {
     if (this.disposed) return;

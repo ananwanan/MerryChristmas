@@ -2,6 +2,9 @@ import { qualityPresets, type Quality } from './QualityPreset';
 import { lightingPresets, type LightingPreset } from '../renderer/lighting/LightingPreset';
 import { renderViews, type RenderView } from '../renderer/RenderView';
 
+import { particleViews, type ParticleView } from '../particles/ParticleData';
+import { windPresets } from '../particles/WindField';
+
 const key = 'merrychristmas.settings';
 const defaults = {
   version: 1, quality: 'High' as Quality, exposure: 1, postProcessing: true, bloom: true,
@@ -10,6 +13,9 @@ const defaults = {
   ambientOcclusion: true, aoStrength: 0.62, aoRadius: 0.28, aoDetail: 'Preset' as 'Preset' | 'Low' | 'High',
   depthOfField: false, autoFocus: true, focusDistance: 1, aperture: 0.26, maxBlur: 10,
   colorGrading: true, antialiasing: true, renderView: 'beauty' as RenderView,
+  particlesEnabled: true, magicRibbonEnabled: true, sparklesEnabled: true, snowEnabled: true,
+  snowDensity: 0.85, windStrength: windPresets.Breeze as number, magicIntensity: 1, particleSpeed: 1,
+  particleView: 'beauty' as ParticleView,
 };
 export type Settings = typeof defaults;
 
@@ -46,6 +52,11 @@ export function validateSettings(value: unknown): Settings {
     depthOfField: toggle('depthOfField'), autoFocus: toggle('autoFocus'),
     focusDistance: numeric('focusDistance', 0.08, 100), aperture: numeric('aperture', 0, 1),
     maxBlur: numeric('maxBlur', 0, 22),
+    particlesEnabled: toggle('particlesEnabled'), magicRibbonEnabled: toggle('magicRibbonEnabled'),
+    sparklesEnabled: toggle('sparklesEnabled'), snowEnabled: toggle('snowEnabled'),
+    snowDensity: numeric('snowDensity', 0, 1), windStrength: numeric('windStrength', 0, 2),
+    magicIntensity: numeric('magicIntensity', 0, 2), particleSpeed: numeric('particleSpeed', 0, 2),
+    particleView: particleViews.find((view) => view === data.particleView) ?? defaults.particleView,
     colorGrading: toggle('colorGrading'), antialiasing: toggle('antialiasing'),
     renderView: renderViews.find((view) => view === data.renderView) ?? defaults.renderView,
   };
