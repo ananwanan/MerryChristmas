@@ -50,6 +50,7 @@ export class Application {
     const requested = this.params.get('scene');
     this.sceneId = requested === 'lab' || requested === 'tree' || requested === 'winter' ? requested : this.captureMode ? 'lab' : 'winter';
     this.settings = new SettingsManager(!this.captureMode);
+    if (this.captureMode && this.params.get('decorations') === 'off') this.settings.update({ decorationsEnabled: false });
     const captureQuality = this.params.get('quality');
     if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
     this.form = root.querySelector('form')!;

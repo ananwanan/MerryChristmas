@@ -35,6 +35,7 @@ export class ChristmasTreeScene implements SceneModule {
   private readonly surfaces: MaterialLibrary;
   readonly environment?: WinterEnvironment;
   private decoration?: DecorationSystem;
+  private decorationsLost = false;
   private backdrop?: TreeBackdrop;
   private settings?: Readonly<Settings>;
   private view?: CameraProfile;
@@ -102,7 +103,7 @@ export class ChristmasTreeScene implements SceneModule {
   }
 
   private refreshDecorations() {
-    if (!this.tree || !this.settings || this.id !== 'winter') return false;
+    if (!this.tree || !this.settings || this.id !== 'winter' || this.decorationsLost) return false;
     const current = this.decoration;
     if (!this.settings.decorationsEnabled && !current) return false;
     if (current?.matches(this.tree.model, this.settings)) {
@@ -223,7 +224,7 @@ export class ChristmasTreeScene implements SceneModule {
       next.configureDebug(this.debug);
       const profile = refit ? createTreeCamera(next) : this.profile;
       // Preserve the current scene if any part of the replacement fails to build.
-      if (this.id === 'winter' && this.settings && (this.settings.decorationsEnabled || this.decoration)) {
+      if (!this.decorationsLost && this.id === 'winter' && this.settings && (this.settings.decorationsEnabled || this.decoration)) {
         nextDecor = new DecorationSystem(next.model, this.environment, this.settings, this.decoration);
       }
       this.particles.replaceTree(next.model);
@@ -304,12 +305,20 @@ export class ChristmasTreeScene implements SceneModule {
 
   restore() {
     this.environment?.restore();
+    this.decorationsLost = false;
+    const previous = this.decoration;
+    if (previous && this.tree && this.settings) {
+      this.attachDecorations(this.tree, new DecorationSystem(this.tree.model, this.environment, this.settings, previous));
+    }
     if (this.settings) this.configureAtmosphere(this.settings);
     this.particles.restore();
     this.lighting.invalidateShadows();
   }
 
   releaseGraphics() {
+    this.decorationsLost = true;
+    this.decoration?.dispose();
+    this.tree?.releaseGraphics();
     this.particles.releaseGraphics();
     this.environment?.releaseGraphics();
     this.lighting.releaseGraphics();

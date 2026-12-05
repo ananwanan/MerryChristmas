@@ -8,13 +8,13 @@ async function winter(page: Page) {
   page.on('console', message => {
     if (/shader error|INVALID_OPERATION/i.test(message.text())) errors.push(message.text());
   });
-  await page.setViewportSize({ width: 640, height: 420 });
+  await page.setViewportSize({ width: 420, height: 300 });
   await page.goto('/?capture&scene=winter&quality=Low');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 45_000 });
   return errors;
 }
 
-test('decorations affect framebuffer, theme, and fixed-time replay in direct and HDR modes', async ({ page }) => {
+test('decorations affect framebuffer, theme, and fixed-time replay', async ({ page }) => {
   const errors = await winter(page);
   const result = await page.evaluate(async () => {
     const lab = window.renderLab!;
@@ -35,32 +35,39 @@ test('decorations affect framebuffer, theme, and fixed-time replay in direct and
     const off = delta(on, frame());
     lab.settings({ decorationsEnabled: true, decorationTheme: 'Winter Wonderland' });
     const theme = delta(on, frame());
-    const signature = scene.decorations!.layout.signature;
-    const tiers = [];
-    for (const quality of ['Low', 'Medium', 'High', 'Ultra'] as const) {
-      lab.settings({ quality });
-      await lab.ready();
-      frame();
-      tiers.push({ quality, shared: scene.decorations!.layout.signature === signature, hdr: lab.engine.pipeline.hdr,
-        bulbs: scene.decorations!.statistics.bulbs, error: gl.getError() });
-    }
-    await lab.treeOptions({ seed: 7742 });
-    const regenerated = scene.decorations!.layout.signature !== signature &&
-      scene.decorations!.layout.ornaments.every(item => scene.model!.attachments.includes(item.attachment));
-    return { repeated, off, theme, stats, tiers, regenerated };
+    return { repeated, off, theme, stats };
   });
   expect(result.stats.ornaments).toBeGreaterThan(25);
   expect(result.stats.gifts).toBeGreaterThan(6);
   expect(result.repeated).toBe(0);
   expect(result.off).toBeGreaterThan(400);
   expect(result.theme).toBeGreaterThan(200);
-  expect(result.tiers.map(tier => tier.bulbs)).toEqual([190, 330, 500, 660]);
-  expect(result.tiers.every(tier => tier.shared && tier.error === 0)).toBe(true);
-  expect(result.tiers[0].hdr).toBe(false);
-  expect(result.tiers[3].hdr).toBe(true);
-  expect(result.regenerated).toBe(true);
   expect(errors).toEqual([]);
 });
+
+for (const [quality, bulbs] of [['Low', 190], ['Medium', 330], ['High', 500], ['Ultra', 660]] as const) {
+  test(quality + ' renders its decoration budget and preserves the logical placement', async ({ page }) => {
+    const errors = await winter(page);
+    const result = await page.evaluate(async quality => {
+      const lab = window.renderLab!;
+      const scene = lab.engine.scenes.current as ChristmasTreeScene;
+      const signature = scene.decorations!.layout.signature;
+      lab.settings({ quality });
+      await lab.ready();
+      lab.capture(1.25);
+      const stats = scene.decorations!.statistics;
+      const hdr = lab.engine.pipeline.hdr;
+      if (quality === 'Low') await lab.treeOptions({ seed: 7742 });
+      return { shared: stats.signature === signature, hdr, bulbs: stats.bulbs,
+        regenerated: scene.decorations!.layout.signature !== signature &&
+          scene.decorations!.layout.ornaments.every(item => scene.model!.attachments.includes(item.attachment)),
+        error: lab.engine.renderer.gl.getError() };
+    }, quality);
+    expect(result).toMatchObject({ shared: true, hdr: quality !== 'Low', bulbs, error: 0 });
+    if (quality === 'Low') expect(result.regenerated).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
 
 test('hiding decorations removes cached gift shadows from the winter framebuffer', async ({ page }) => {
   await page.setViewportSize({ width: 570, height: 420 });

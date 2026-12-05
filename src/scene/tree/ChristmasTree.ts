@@ -155,6 +155,15 @@ export class ChristmasTree {
     };
   }
 
+  releaseGraphics() {
+    // Remove Three's pre-loss instance-buffer listeners before it creates a new GL state.
+    // Instance data stays in CPU buffers and is uploaded again as each batch is visited.
+    for (const { close, far } of this.batches) {
+      close.dispose();
+      far.dispose();
+    }
+  }
+
   dispose() {
     this.group.removeFromParent();
     this.group.clear();

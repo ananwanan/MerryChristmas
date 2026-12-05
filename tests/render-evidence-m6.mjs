@@ -10,15 +10,17 @@ const hardware = process.argv.includes('--hardware');
 const headroom = process.argv.includes('--headroom');
 const stabilityOnly = process.argv.includes('--stability-only');
 const practicalsOnly = process.argv.includes('--practicals-only');
+const matchedOnly = process.argv.includes('--matched-only');
+const recoveryOnly = process.argv.includes('--recovery-only');
 const review = process.argv.includes('--gpu-review') || process.argv.includes('--gpu-captures') || hardware;
 const orbit = process.argv.includes('--orbit');
-const subsets = [headroom, stabilityOnly, practicalsOnly].filter(Boolean);
+const subsets = [headroom, stabilityOnly, practicalsOnly, matchedOnly, recoveryOnly].filter(Boolean);
 if (subsets.length && !hardware) throw new Error('Performance subsets require --hardware.');
 if (subsets.length > 1) throw new Error('Choose one hardware subset.');
 await mkdir('docs/screenshots', { recursive: true });
 await withEvidence({ port: 4186, gpu: review, gpuArgs: headroom ? ['--disable-frame-rate-limit'] : [], async run({ open, browser, errors, platform }) {
   if (hardware) {
-    await validateHardware({ browser, errors, platform, headroom, stabilityOnly, practicalsOnly });
+    await validateHardware({ browser, errors, platform, headroom, stabilityOnly, practicalsOnly, matchedOnly, recoveryOnly });
     return;
   }
   const { page, context } = await open({ width: 1280, height: 800 }, false, 'winter');

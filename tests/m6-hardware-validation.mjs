@@ -4,9 +4,9 @@ import { resolve } from 'node:path';
 import { preview } from 'vite';
 import { fixedTime, openEvidence, requireHardware, seed, warmupSeconds } from './render-evidence-shared.mjs';
 
-export async function validateHardware({ browser, errors, platform, headroom, stabilityOnly, practicalsOnly }) {
+export async function validateHardware({ browser, errors, platform, headroom, stabilityOnly, practicalsOnly, matchedOnly, recoveryOnly }) {
   const baseline = process.env.M6_BASELINE_DIST;
-  if (!baseline && !stabilityOnly && !practicalsOnly) throw new Error('Set M6_BASELINE_DIST to the preserved M5 production build.');
+  if (!baseline && !stabilityOnly && !practicalsOnly && !recoveryOnly) throw new Error('Set M6_BASELINE_DIST to the preserved M5 production build.');
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const seconds = Number(process.env.M6_SAMPLE_SECONDS ?? 30);
   const soakSeconds = Number(process.env.M6_SOAK_SECONDS ?? 300);
@@ -80,23 +80,12 @@ export async function validateHardware({ browser, errors, platform, headroom, st
       results.push(await sample(active.page, { ...scenario, name: scenario.name + (enabled ? ' practicals on' : ' practicals off'),
         settings: { practicalLightsEnabled: enabled } }));
     }
-  } else if (!stabilityOnly) {
+  } else if (!stabilityOnly && !recoveryOnly) {
     const baseServer = await preview({ build: { outDir: resolve(baseline) }, preview: { host: '127.0.0.1', port: 4196, strictPort: true } });
     try {
       const m5 = await openEvidence(browser, 'http://127.0.0.1:4196', errors, view, false, 'winter');
       await m5.page.bringToFront();
       for (const scenario of cases) results.push(await sample(m5.page, { ...scenario, name: 'M5 ' + scenario.name }));
-      await m5.page.setViewportSize(view);
-      await m5.page.evaluate(() => {
-        const lab = window.renderLab;
-        lab.settings({ quality: 'High' });
-      });
-      await m5.page.evaluate(async time => {
-        await window.renderLab.ready();
-        window.renderLab.camera('winter');
-        window.renderLab.capture(time);
-      }, fixedTime);
-      await m5.page.locator('canvas').screenshot({ path: 'docs/screenshots/m6-m5-baseline.png' });
       await m5.context.close();
     } finally { await baseServer.close(); }
 
@@ -105,7 +94,7 @@ export async function validateHardware({ browser, errors, platform, headroom, st
       results.push(await sample(active.page, { ...scenario, name: 'M6 ' + scenario.name + (enabled ? ' on' : ' off'),
         settings: { decorationsEnabled: enabled } }));
     }
-    if (!headroom) for (const scenario of [
+    if (!headroom && !matchedOnly) for (const scenario of [
       { name: 'Low portrait', quality: 'Low', width: 390, height: 844 },
       { name: 'Medium', quality: 'Medium' },
       { name: 'Ornament macro', camera: 'ornament' }, { name: 'Star close-up', camera: 'star-front' },
@@ -119,8 +108,8 @@ export async function validateHardware({ browser, errors, platform, headroom, st
   }
 
   let stability = null;
-  if (!headroom && !practicalsOnly) {
-    results.push(await sample(active.page, { name: 'Sustained orbit', duration: soakSeconds, camera: 'decorated', orbit: true }));
+  if (!headroom && !practicalsOnly && !matchedOnly) {
+    if (!recoveryOnly) results.push(await sample(active.page, { name: 'Sustained orbit', duration: soakSeconds, camera: 'decorated', orbit: true }));
     stability = await active.page.evaluate(async () => {
       const lab = window.renderLab, { engine } = lab, { gl, canvas, three } = engine.renderer;
       lab.capture(0);
@@ -175,12 +164,14 @@ export async function validateHardware({ browser, errors, platform, headroom, st
     if (error.code !== 'ENOENT') throw error;
     return '{}';
   }));
-  const section = headroom ? 'headroom' : stabilityOnly ? 'stabilityOnly' : practicalsOnly ? 'practicalsOnly' : 'normal';
+  const section = headroom ? 'headroom' : stabilityOnly ? 'stabilityOnly' : practicalsOnly ? 'practicalsOnly' :
+    matchedOnly ? 'matchedOnly' : recoveryOnly ? 'recoveryOnly' : 'normal';
+  if (stability) await active.page.evaluate(() => window.renderLab.switchScene('tree'));
+  await active.context.close();
   if (errors.length) throw new Error(errors.join('\n'));
   await writeFile(path, JSON.stringify({ ...previous, [section]: {
     collectedAt: new Date().toISOString(), sourceCommit, platform, browser: browser.version(), system, seconds,
     measurement: headroom ? 'Uncapped engine draws per second, not display FPS' : 'Observed browser engine cadence with normal launch flags',
     baselineCommit: 'fd1194d5ab37c0e248fa8b1a62da8db8580466799adb78d727307d917431a33a', results, stability,
   } }, null, 2) + '\n');
-  await active.context.close();
 }

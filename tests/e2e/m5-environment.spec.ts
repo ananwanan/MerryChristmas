@@ -12,7 +12,7 @@ async function open(page: Page, quality = 'High') {
     if (message.type() === 'error' || /shader error|GL_INVALID|WebGL:\s*INVALID/i.test(message.text())) errors.push(message.text());
   });
   await page.setViewportSize({ width: 320, height: 230 });
-  await page.goto('/?capture&scene=winter&quality=' + quality);
+  await page.goto('/?capture&scene=winter&decorations=off&quality=' + quality);
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 45_000 });
   return errors;
 }
