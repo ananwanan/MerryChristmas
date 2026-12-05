@@ -9,7 +9,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M2 | High-quality procedural Christmas tree | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, CI Passed |
 | M3 | Materials, lighting and post-processing | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, Visual Review Passed, CI Passed |
 | M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed, [CI Passed](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783) |
-| M5 | Winter environment | Pending |
+| M5 | Cinematic winter environment | Implementation Complete, Local Acceptance Passed, Visual Review Passed, RTX 4060 Ti Hardware Verified |
 | M6 | Christmas decorations | Pending |
 | M7 | Animated tuxedo cat | Pending |
 | M8 | Cinematic camera and timeline | Pending |
@@ -64,3 +64,12 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - **Visual Review Passed** for the fixed camera captures and full-turn clip. The M3 comparison uses the same seed, camera and renderer settings. [M3/M4 comparison](../screenshots/m4-m3-comparison.png) · [Orbit clip](../screenshots/m4-orbit.webp).
 - **CI Passed** for `1f0d2a3` with all 37 tests green. [M4 acceptance CI](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783).
 - Physical mobile devices and non-Chromium engines are **Not Run**.
+
+## M5 evidence
+
+[Implementation, visual review, GPU results and reproduction](M5.md).
+
+- M5 is the default production scene. Tree Only and the lab retain their direct and fixed-time entries.
+- Local Playwright acceptance covers 44 checks, including seven M5 tests. Two existing quiet-tree checks use the explicit Tree Only entry.
+- [RTX 4060 Ti measurements](../validation/m5-rtx4060ti.json) cover the matched M4 baseline, all four tiers, real 4K, effect pairs, a 300-second orbit, resource cycling and pixel-matched graphics recovery. Physical mobile is **Not Run**.
+- [Overview](../screenshots/m5-overview.png) · [Matched M4 comparison](../screenshots/m5-m4-comparison.png) · [Orbit](../screenshots/m5-environment-orbit.webp) · [Feature branch CI](https://github.com/ananwanan/MerryChristmas/actions/workflows/ci.yml?query=branch%3Afeat%2Fm5-winter-world).

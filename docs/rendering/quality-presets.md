@@ -32,3 +32,14 @@ Wood sections vary by branch order. The threshold applies to a 4.5 m tree with a
 | Ultra | 3,350 | 960 | 4,350 | 3,300 | 610 | 513 |
 
 Snow density scales each tier's snow counts, with 0.85 as the default. Allocations retain Ultra capacity so preset changes can adjust prefixes without rebuilding particle buffers. Low uses cheaper gusts and simplified streaks. Medium adds crystal shapes and fuller tail segments. High enables the crosswind harmonic and the full trails. Ultra selects a larger share of detailed crystals. High and Ultra apply the billboard lens approximation when scene DOF is enabled. Billboard pixel caps and limited near-layer overlap control overdraw in every tier. Enabled effects share one scene geometry pass. Turning off all batches removes their five draw calls. [Particle shaders](particle-shaders.md).
+
+## M5 winter environment
+
+| Tier | Terrain grid resolution | Forest budget | Forest distance | Close / middle boundaries | Stars | Aurora curtains | Smoke points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Low | 104 | 270 | 58 m | Off / 30 m | 330 | 0 | 12 |
+| Medium | 140 | 480 | 82 m | 18 / 39 m | 650 | 1 | 22 |
+| High | 188 | 760 | 105 m | 23 / 49 m | 1,000 | 2 | 34 |
+| Ultra | 224 | 1,000 | 125 m | 31 / 58 m | 1,350 | 3 | 48 |
+
+Forest thresholds apply to spatial region centers with hysteresis. Active counts vary with camera coverage and the instance budget. Low retains the ground, three forest species, cottage, lantern pools, smoke, moon and starfield. It uses the simplified cabin log profiles and cloth folds, the direct path and two forest LODs. Higher tiers use rounded logs and more detailed roof snow. The static scene is generated with the same layout at all four tiers.

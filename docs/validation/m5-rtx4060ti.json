@@ -1,0 +1,3844 @@
+{
+  "renderer": {
+    "webgl2": true,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "maxTextureSize": 16384,
+    "maxRenderbufferSize": 16384,
+    "maxVertexAttribs": 16,
+    "maxSamples": 8,
+    "hdr": true,
+    "hdrSamples": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "extensions": {
+      "colorFloat": true,
+      "colorHalfFloat": true,
+      "timerQuery": true
+    }
+  },
+  "browser": "158.0.4370.45",
+  "platform": "win32 10.0.26300",
+  "driver": "621.40",
+  "warmupSeconds": 2,
+  "sampleSeconds": 30,
+  "baselineCommit": "7de9eb11f5567153a22c023c03eb30dea333fe4d59b82fa126f516e0fc2b7c82",
+  "sourceCommit": "a9d24d8938486082073400d3ec7d26eb36d8ea3b45c0d16d4f004385d59d02c5",
+  "displayRefreshHz": 59,
+  "fixedTime": 1.25,
+  "seed": 20261204,
+  "environmentSeed": 128305,
+  "cases": [
+    {
+      "name": "M4 merged baseline",
+      "camera": "three-quarter",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.54539635117665,
+        "frameMs": 17.684905660391415,
+        "p95Ms": 18.200000047683716,
+        "p99Ms": 18.5,
+        "cpuMs": 0.6937536822393774,
+        "gpuMs": 7.023030943753698,
+        "frame": 10926,
+        "calls": 26,
+        "triangles": 1290426,
+        "points": 0,
+        "lines": 0,
+        "geometries": 11,
+        "textures": 13,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1696,
+        "gpuSamples": 1689
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 359.60000002384186,
+        "assemblyMs": 12.100000023841858,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 1,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 11,
+        "textures": 13,
+        "programs": 15
+      },
+      "environment": null,
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.26229999999959,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "M5 environment off",
+      "camera": "three-quarter",
+      "settings": {
+        "environmentEnabled": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.58383042860831,
+        "frameMs": 17.672893341176287,
+        "p95Ms": 18.100000023841858,
+        "p99Ms": 18.5,
+        "cpuMs": 1.0764428727477964,
+        "gpuMs": 7.9441104528301905,
+        "frame": 10950,
+        "calls": 26,
+        "triangles": 1290426,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1697,
+        "gpuSamples": 1696
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 313.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 3,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31
+      },
+      "environment": {
+        "enabled": false,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 0,
+        "forestLod": [
+          0,
+          0,
+          0
+        ],
+        "terrainChunks": 0,
+        "smokePoints": 0,
+        "terrainTexture": 0,
+        "layoutMs": 13.5,
+        "assemblyMs": 132.60000002384186
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.28835599999972,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "High 1080p",
+      "camera": "winter",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.49397208650848,
+        "frameMs": 17.701003541912634,
+        "p95Ms": 18.199999928474426,
+        "p99Ms": 18.5,
+        "cpuMs": 1.7272566376182534,
+        "gpuMs": 6.684739685764911,
+        "frame": 21840,
+        "calls": 119,
+        "triangles": 1790888,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1694,
+        "gpuSamples": 1693
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 313.90000009536743,
+        "assemblyMs": 0.7000000476837158,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 4,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          18,
+          66,
+          163
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 13.5,
+        "assemblyMs": 132.60000002384186
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.26889999999981,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Low 1080p viewport",
+      "quality": "Low",
+      "camera": "winter",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.48096561446953,
+        "frameMs": 17.705079740064072,
+        "p95Ms": 18.200000047683716,
+        "p99Ms": 18.5,
+        "cpuMs": 1.1349468706208672,
+        "gpuMs": 6.316005166173871,
+        "frame": 23664,
+        "calls": 81,
+        "triangles": 627672,
+        "points": 342,
+        "lines": 0,
+        "geometries": 42,
+        "textures": 9,
+        "width": 1440,
+        "height": 810,
+        "dpr": 0.75,
+        "samples": 1693,
+        "gpuSamples": 1691
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-d3503300",
+        "height": 4.5,
+        "width": 2.9449414783701044,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 56000,
+        "renderedNeedles": 51514,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 229.29999995231628,
+        "assemblyMs": 0.5999999046325684,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Low"
+      },
+      "drawingBuffer": [
+        1440,
+        810
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": false,
+      "bloom": false,
+      "msaaSamples": 1,
+      "shadows": false,
+      "effects": {
+        "hdr": false,
+        "bloom": false,
+        "ao": false,
+        "dof": false,
+        "samples": 1,
+        "aoSamples": 0,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": false,
+        "shadowDirty": true,
+        "shadowUpdates": 4,
+        "shadowSize": 0
+      },
+      "registrations": {
+        "geometries": 42,
+        "textures": 9,
+        "programs": 40
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "Low",
+        "logicalTrees": 1831,
+        "forestInstances": 270,
+        "forestLod": [
+          0,
+          45,
+          56
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 12,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 70.60000002384186
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 660,
+          "sparkles": 165,
+          "far": 808,
+          "mid": 527,
+          "near": 132
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 129,
+        "time": 33.283859999999834,
+        "wind": 0.55,
+        "quality": "Low",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Medium 1080p",
+      "quality": "Medium",
+      "camera": "winter",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.40050697084917,
+        "frameMs": 17.730337078651687,
+        "p95Ms": 18.200000047683716,
+        "p99Ms": 18.5,
+        "cpuMs": 1.8710992887228657,
+        "gpuMs": 7.453235563981047,
+        "frame": 34520,
+        "calls": 104,
+        "triangles": 1174434,
+        "points": 672,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1691,
+        "gpuSamples": 1688
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-9a8c4205",
+        "height": 4.5,
+        "width": 2.9481080362197023,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 110000,
+        "renderedNeedles": 97895,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 197.80000007152557,
+        "assemblyMs": 1.899999976158142,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Medium"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 2,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 2,
+        "aoSamples": 6,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 6,
+        "shadowSize": 1024
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 41
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "Medium",
+        "logicalTrees": 1831,
+        "forestInstances": 480,
+        "forestLod": [
+          15,
+          47,
+          121
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 22,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 151.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 1250,
+          "sparkles": 365,
+          "far": 1488,
+          "mid": 1063,
+          "near": 234
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 257,
+        "time": 33.27659999999997,
+        "wind": 0.55,
+        "quality": "Medium",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Ultra 1080p",
+      "quality": "Ultra",
+      "camera": "winter",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.4715457460895,
+        "frameMs": 17.708033077335187,
+        "p95Ms": 18.100000023841858,
+        "p99Ms": 18.5,
+        "cpuMs": 1.867178274017298,
+        "gpuMs": 6.172629056113416,
+        "frame": 45398,
+        "calls": 124,
+        "triangles": 2893474,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1693,
+        "gpuSamples": 1693
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 260994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 422.60000002384186,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Ultra"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 8,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 8,
+        "aoSamples": 12,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 8,
+        "shadowSize": 4096
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 41
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "Ultra",
+        "logicalTrees": 1831,
+        "forestInstances": 1000,
+        "forestLod": [
+          51,
+          100,
+          153
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 48,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 243.79999995231628
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 3698,
+          "mid": 2805,
+          "near": 519
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.27760000000005,
+        "wind": 0.55,
+        "quality": "Ultra",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "High 1440p",
+      "width": 2560,
+      "height": 1440,
+      "camera": "winter",
+      "cssViewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "stats": {
+        "fps": 56.43329564451996,
+        "frameMs": 17.720035460964727,
+        "p95Ms": 18.200000047683716,
+        "p99Ms": 18.600000023841858,
+        "cpuMs": 1.9147666887073775,
+        "gpuMs": 6.962257750443529,
+        "frame": 56282,
+        "calls": 119,
+        "triangles": 1790888,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1,
+        "samples": 1692,
+        "gpuSamples": 1691
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 336.90000009536743,
+        "assemblyMs": 0.5,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "cssCanvas": [
+        2560,
+        1440
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 10,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 41
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          18,
+          66,
+          163
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 159.79999995231628
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.28470000000002,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Ultra 4K",
+      "quality": "Ultra",
+      "width": 3840,
+      "height": 2160,
+      "camera": "winter",
+      "cssViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "stats": {
+        "fps": 56.438224646180856,
+        "frameMs": 17.718487891303106,
+        "p95Ms": 18.200000047683716,
+        "p99Ms": 18.5,
+        "cpuMs": 1.7664698935174323,
+        "gpuMs": 7.779188886001166,
+        "frame": 67172,
+        "calls": 124,
+        "triangles": 2893474,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1,
+        "samples": 1693,
+        "gpuSamples": 1693
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-47f51838",
+        "height": 4.5,
+        "width": 2.94886053871192,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 290000,
+        "renderedNeedles": 260994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 369.60000002384186,
+        "assemblyMs": 0.30000007152557373,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "Ultra"
+      },
+      "drawingBuffer": [
+        3840,
+        2160
+      ],
+      "cssCanvas": [
+        3840,
+        2160
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 8,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 8,
+        "aoSamples": 12,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 12,
+        "shadowSize": 4096
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 41
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "Ultra",
+        "logicalTrees": 1831,
+        "forestInstances": 1000,
+        "forestLod": [
+          51,
+          100,
+          153
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 48,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 178.5
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 3698,
+          "mid": 2805,
+          "near": 519
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.270699999999984,
+        "wind": 0.55,
+        "quality": "Ultra",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "High 1080p orbit",
+      "orbit": true,
+      "camera": "wide",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.348547441187236,
+        "frameMs": 17.746686390518438,
+        "p95Ms": 18.200000047683716,
+        "p99Ms": 18.5,
+        "cpuMs": 1.9583086922350612,
+        "gpuMs": 6.155553022485204,
+        "frame": 78044,
+        "calls": 123,
+        "triangles": 2079906,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1690,
+        "gpuSamples": 1690
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 14,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 41
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          38,
+          99,
+          158
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.26417999999991,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Cottage detail",
+      "camera": "cottage",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.28636689507994,
+        "frameMs": 17.766291469194314,
+        "p95Ms": 18.299999952316284,
+        "p99Ms": 18.5,
+        "cpuMs": 1.8947306102094317,
+        "gpuMs": 6.91246795494962,
+        "frame": 88892,
+        "calls": 94,
+        "triangles": 4420424,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1688,
+        "gpuSamples": 1687
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 159200,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 6,
+        "closeBatches": 6,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 15,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          36,
+          54,
+          99
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.367699999999964,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Forest edge",
+      "camera": "forest",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.176591197688964,
+        "frameMs": 17.80100890210545,
+        "p95Ms": 18.299999952316284,
+        "p99Ms": 18.600000023841858,
+        "cpuMs": 1.7212336899829788,
+        "gpuMs": 6.38529124940617,
+        "frame": 99710,
+        "calls": 87,
+        "triangles": 1430462,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1685,
+        "gpuSamples": 1684
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 0,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 0,
+        "closeBatches": 0,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 15,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          46,
+          68,
+          110
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.273499999999856,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Aurora off",
+      "camera": "aurora",
+      "settings": {
+        "auroraEnabled": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.156371331922486,
+        "frameMs": 17.807418397626112,
+        "p95Ms": 18.300000071525574,
+        "p99Ms": 18.600000023841858,
+        "cpuMs": 1.9942467396511019,
+        "gpuMs": 6.938540085510692,
+        "frame": 110528,
+        "calls": 114,
+        "triangles": 1903860,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1685,
+        "gpuSamples": 1684
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 16,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          34,
+          84,
+          124
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.28249999999995,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Aurora on",
+      "camera": "aurora",
+      "settings": {
+        "auroraEnabled": true
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.17846414404762,
+        "frameMs": 17.800415430295363,
+        "p95Ms": 18.299999952316284,
+        "p99Ms": 18.600000023841858,
+        "cpuMs": 1.9074139972598527,
+        "gpuMs": 6.773004769596199,
+        "frame": 121352,
+        "calls": 114,
+        "triangles": 1903860,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1685,
+        "gpuSamples": 1684
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 173994,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 12,
+        "closeBatches": 0,
+        "farBatches": 12,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 16,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          34,
+          84,
+          124
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.27549999999985,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Forest off",
+      "camera": "forest",
+      "settings": {
+        "forestEnabled": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.151880004976654,
+        "frameMs": 17.808842729956176,
+        "p95Ms": 18.300000071525574,
+        "p99Ms": 18.59999990463257,
+        "cpuMs": 1.2304270426573702,
+        "gpuMs": 5.583446859880241,
+        "frame": 132170,
+        "calls": 25,
+        "triangles": 551714,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1685,
+        "gpuSamples": 1670
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 0,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 0,
+        "closeBatches": 0,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 17,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          0,
+          0,
+          0
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.2723,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Forest on",
+      "camera": "forest",
+      "settings": {
+        "forestEnabled": true
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.217239953675154,
+        "frameMs": 17.788137603767684,
+        "p95Ms": 18.300000071525574,
+        "p99Ms": 18.600000023841858,
+        "cpuMs": 1.6268524021245914,
+        "gpuMs": 6.401854746587536,
+        "frame": 142994,
+        "calls": 87,
+        "triangles": 1191578,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1686,
+        "gpuSamples": 1685
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 0,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 0,
+        "closeBatches": 0,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 17,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          26,
+          88,
+          110
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.24769999999993,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Smoke off",
+      "camera": "chimney",
+      "settings": {
+        "chimneySmoke": false
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.11440269678136,
+        "frameMs": 17.820736779531977,
+        "p95Ms": 18.300000071525574,
+        "p99Ms": 18.5,
+        "cpuMs": 1.7043942977583606,
+        "gpuMs": 6.500234571598328,
+        "frame": 153794,
+        "calls": 81,
+        "triangles": 650874,
+        "points": 1000,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1683,
+        "gpuSamples": 1683
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 0,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 0,
+        "closeBatches": 0,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 18,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          24,
+          54,
+          97
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 0,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.28289999999989,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    },
+    {
+      "name": "Smoke on",
+      "camera": "chimney",
+      "settings": {
+        "chimneySmoke": true
+      },
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "stats": {
+        "fps": 56.14025729826627,
+        "frameMs": 17.812529691253875,
+        "p95Ms": 18.299999952316284,
+        "p99Ms": 18.5,
+        "cpuMs": 1.7236201784377283,
+        "gpuMs": 6.4448291876484465,
+        "frame": 164606,
+        "calls": 82,
+        "triangles": 650874,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "samples": 1684,
+        "gpuSamples": 1684
+      },
+      "tree": {
+        "seed": 20261204,
+        "signature": "m2.1-79dcfe06",
+        "height": 4.5,
+        "width": 2.9556014843638847,
+        "primary": 126,
+        "secondary": 1500,
+        "tertiary": 9799,
+        "logicalNeedles": 680175,
+        "generatedNeedles": 200000,
+        "renderedNeedles": 0,
+        "snowPatches": 326,
+        "attachments": 61,
+        "generationMs": 321.7999999523163,
+        "assemblyMs": 0.2999999523162842,
+        "visibleBatches": 0,
+        "closeBatches": 0,
+        "farBatches": 0,
+        "quality": "High"
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "cssCanvas": [
+        1920,
+        1080
+      ],
+      "hdr": true,
+      "bloom": true,
+      "msaaSamples": 4,
+      "shadows": true,
+      "effects": {
+        "hdr": true,
+        "bloom": true,
+        "ao": true,
+        "dof": false,
+        "samples": 4,
+        "aoSamples": 8,
+        "focusDistance": 1,
+        "fallback": false
+      },
+      "lights": {
+        "preset": "Winter Night",
+        "environment": "Winter sky PMREM",
+        "shadows": true,
+        "shadowDirty": false,
+        "shadowUpdates": 18,
+        "shadowSize": 2048
+      },
+      "registrations": {
+        "geometries": 48,
+        "textures": 16,
+        "programs": 42
+      },
+      "environment": {
+        "enabled": true,
+        "seed": 128305,
+        "signature": "9761977c",
+        "quality": "High",
+        "logicalTrees": 1831,
+        "forestInstances": 760,
+        "forestLod": [
+          24,
+          54,
+          97
+        ],
+        "terrainChunks": 1,
+        "smokePoints": 34,
+        "terrainTexture": 192,
+        "layoutMs": 0,
+        "assemblyMs": 153.19999992847443
+      },
+      "particles": {
+        "allocated": {
+          "ribbon": 3350,
+          "sparkles": 960,
+          "far": 4350,
+          "mid": 3300,
+          "near": 610
+        },
+        "submitted": {
+          "ribbon": 2250,
+          "sparkles": 650,
+          "far": 2593,
+          "mid": 1870,
+          "near": 357
+        },
+        "visible": null,
+        "drawCalls": 5,
+        "pathSamples": 513,
+        "time": 33.276799999999966,
+        "wind": 0.55,
+        "quality": "High",
+        "active": true,
+        "state": "Active"
+      },
+      "glError": 0
+    }
+  ],
+  "errors": [],
+  "soak": {
+    "seconds": 300,
+    "slices": [
+      {
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "programs": 42,
+        "stats": {
+          "fps": 55.985816927001395,
+          "frameMs": 17.861666666467986,
+          "p95Ms": 18.200000047683716,
+          "p99Ms": 18.40000009536743,
+          "cpuMs": 1.7000000476837158,
+          "gpuMs": 8.669184,
+          "frame": 185528,
+          "calls": 129,
+          "triangles": 2534008,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lighting": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 19,
+          "shadowSize": 2048
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            69,
+            83,
+            160
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 0,
+          "assemblyMs": 153.19999992847443
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 63.270699999999586,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "position": [
+            -1.9337526809650578,
+            4.900000000000021,
+            -25.08666062322508
+          ],
+          "target": [
+            1.6,
+            2.7,
+            -4.2
+          ],
+          "quaternion": [
+            0.004328952286304,
+            0.9951572270419305,
+            0.05153718037690477,
+            -0.0835899077467894
+          ]
+        },
+        "timer": {
+          "fps": 56.17359474332935,
+          "frameMs": 17.80195845698037,
+          "p95Ms": 18.299999952316284,
+          "p99Ms": 18.600000023841858,
+          "cpuMs": 2.189884305141758,
+          "gpuMs": 8.064758495990505,
+          "frame": 185522,
+          "calls": 129,
+          "triangles": 2534008,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 3370,
+          "gpuSamples": 3367
+        }
+      },
+      {
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "programs": 42,
+        "stats": {
+          "fps": 59.994000598509786,
+          "frameMs": 16.668333333730697,
+          "p95Ms": 17,
+          "p99Ms": 17.300000071525574,
+          "cpuMs": 8.399999976158142,
+          "gpuMs": 9.137152,
+          "frame": 206324,
+          "calls": 159,
+          "triangles": 1871966,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lighting": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 19,
+          "shadowSize": 2048
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            20,
+            69,
+            299
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 0,
+          "assemblyMs": 153.19999992847443
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 123.13710000000553,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "position": [
+            -63.66627766063791,
+            7.045274090032702,
+            26.536482582538024
+          ],
+          "target": [
+            1.6,
+            2.7,
+            -4.2
+          ],
+          "quaternion": [
+            -0.025395964313322136,
+            -0.5354547124334479,
+            -0.016111295364240684,
+            0.8440282709074953
+          ]
+        },
+        "timer": {
+          "fps": 57.75596811663654,
+          "frameMs": 17.314227994248636,
+          "p95Ms": 18.200000047683716,
+          "p99Ms": 18.59999990463257,
+          "cpuMs": 2.443075591851987,
+          "gpuMs": 7.6061989213220045,
+          "frame": 206324,
+          "calls": 159,
+          "triangles": 1871966,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 3465,
+          "gpuSamples": 3419
+        }
+      },
+      {
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "programs": 42,
+        "stats": {
+          "fps": 60.006000601490804,
+          "frameMs": 16.664999999602635,
+          "p95Ms": 17.100000023841858,
+          "p99Ms": 17.300000071525574,
+          "cpuMs": 5,
+          "gpuMs": 9.653248,
+          "frame": 227936,
+          "calls": 154,
+          "triangles": 1954814,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lighting": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 19,
+          "shadowSize": 2048
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            30,
+            24,
+            305
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 0,
+          "assemblyMs": 153.19999992847443
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 183.1712000000189,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "position": [
+            36.652107472736596,
+            7.045274090032627,
+            -67.25369238150681
+          ],
+          "target": [
+            1.6,
+            2.7,
+            -4.2
+          ],
+          "quaternion": [
+            -0.007548078767704908,
+            0.9675564668737008,
+            0.029112803860738952,
+            0.2508584353159444
+          ]
+        },
+        "timer": {
+          "fps": 59.99923313008897,
+          "frameMs": 16.66687968880907,
+          "p95Ms": 17.100000023841858,
+          "p99Ms": 17.300000071525574,
+          "cpuMs": 4.1591944441861575,
+          "gpuMs": 7.70391564141123,
+          "frame": 227930,
+          "calls": 154,
+          "triangles": 1954814,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 3599,
+          "gpuSamples": 3458
+        }
+      },
+      {
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "programs": 42,
+        "stats": {
+          "fps": 59.979007345998895,
+          "frameMs": 16.672500000397363,
+          "p95Ms": 17.299999952316284,
+          "p99Ms": 17.800000071525574,
+          "cpuMs": 1.399999976158142,
+          "gpuMs": 7.14752,
+          "frame": 249542,
+          "calls": 155,
+          "triangles": 1856642,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lighting": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 19,
+          "shadowSize": 2048
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            21,
+            63,
+            278
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 0,
+          "assemblyMs": 153.19999992847443
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 243.18890000003248,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "position": [
+            10.119002601018694,
+            7.045274090032626,
+            67.43689660995794
+          ],
+          "target": [
+            1.6,
+            2.7,
+            -4.2
+          ],
+          "quaternion": [
+            -0.030022732283599595,
+            0.05912037038027426,
+            0.0017788726611651443,
+            0.9977977014226791
+          ]
+        },
+        "timer": {
+          "fps": 59.998933055951724,
+          "frameMs": 16.666963045283733,
+          "p95Ms": 17.100000023841858,
+          "p99Ms": 17.399999976158142,
+          "cpuMs": 3.291861111621062,
+          "gpuMs": 7.085495181818183,
+          "frame": 249536,
+          "calls": 155,
+          "triangles": 1856642,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 3599,
+          "gpuSamples": 3520
+        }
+      },
+      {
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "programs": 42,
+        "stats": {
+          "fps": 60.00300014714619,
+          "frameMs": 16.665833334128063,
+          "p95Ms": 17.100000023841858,
+          "p99Ms": 17.200000047683716,
+          "cpuMs": 6.099999904632568,
+          "gpuMs": 8.572928,
+          "frame": 271142,
+          "calls": 156,
+          "triangles": 1808976,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1
+        },
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lighting": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 19,
+          "shadowSize": 2048
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            21,
+            69,
+            295
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 0,
+          "assemblyMs": 153.19999992847443
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 303.18990000004607,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "position": [
+            -47.39203056911087,
+            7.045274090032627,
+            -57.154691028626274
+          ],
+          "target": [
+            1.6,
+            2.7,
+            -4.2
+          ],
+          "quaternion": [
+            0.010967465824548476,
+            0.9307172412779385,
+            0.028004348503485953,
+            -0.3645008750967084
+          ]
+        },
+        "timer": {
+          "fps": 59.99893305583249,
+          "frameMs": 16.666963045316855,
+          "p95Ms": 17.100000023841858,
+          "p99Ms": 17.399999976158142,
+          "cpuMs": 3.553611110150814,
+          "gpuMs": 7.72839410026701,
+          "frame": 271142,
+          "calls": 156,
+          "triangles": 1808976,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 48,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 3599,
+          "gpuSamples": 3371
+        }
+      }
+    ]
+  },
+  "stability": {
+    "snapshots": [
+      {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31,
+        "signature": "9761977c",
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        }
+      },
+      {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31,
+        "signature": "9761977c",
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        }
+      },
+      {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31,
+        "signature": "9761977c",
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        }
+      },
+      {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31,
+        "signature": "9761977c",
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        }
+      },
+      {
+        "geometries": 47,
+        "textures": 16,
+        "programs": 31,
+        "signature": "9761977c",
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        }
+      }
+    ],
+    "restored": {
+      "geometries": 45,
+      "textures": 16,
+      "programs": 23,
+      "signature": "9761977c",
+      "pose": {
+        "position": [
+          -4.45,
+          1.9600000000000002,
+          9.95
+        ],
+        "target": [
+          0.9900000000000002,
+          2.78,
+          -2.05
+        ],
+        "quaternion": [
+          0.03037231214354554,
+          -0.21110655563002623,
+          0.0065629452417986745,
+          0.9769690233445658
+        ]
+      }
+    },
+    "beforeWarm": {
+      "geometries": 48,
+      "textures": 16,
+      "programs": 34,
+      "signature": "9761977c",
+      "pose": {
+        "position": [
+          -4.45,
+          1.9600000000000002,
+          9.95
+        ],
+        "target": [
+          0.9900000000000002,
+          2.78,
+          -2.05
+        ],
+        "quaternion": [
+          0.03037231214354554,
+          -0.21110655563002623,
+          0.0065629452417986745,
+          0.9769690233445658
+        ]
+      }
+    },
+    "afterWarm": {
+      "geometries": 46,
+      "textures": 16,
+      "programs": 26,
+      "signature": "9761977c",
+      "pose": {
+        "position": [
+          -4.45,
+          1.9600000000000002,
+          9.95
+        ],
+        "target": [
+          0.9900000000000002,
+          2.78,
+          -2.05
+        ],
+        "quaternion": [
+          0.03037231214354554,
+          -0.21110655563002623,
+          0.0065629452417986745,
+          0.9769690233445658
+        ]
+      }
+    },
+    "pixels": {
+      "changed": 0,
+      "totalDifference": 0,
+      "total": 518400
+    }
+  },
+  "acceptance": {
+    "stableCycles": true,
+    "stableRestore": true,
+    "soakStable": true
+  },
+  "status": "Hardware Verified",
+  "initialStability": {
+    "acceptance": {
+      "stableCycles": true,
+      "stableRestore": false,
+      "soakStable": true
+    },
+    "measurements": {
+      "snapshots": [
+        {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 33,
+          "signature": "9761977c",
+          "pose": {
+            "position": [
+              -4.45,
+              1.9600000000000002,
+              9.95
+            ],
+            "target": [
+              0.9900000000000002,
+              2.78,
+              -2.05
+            ],
+            "quaternion": [
+              0.03037231214354554,
+              -0.21110655563002623,
+              0.0065629452417986745,
+              0.9769690233445658
+            ]
+          }
+        },
+        {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 33,
+          "signature": "9761977c",
+          "pose": {
+            "position": [
+              -4.45,
+              1.9600000000000002,
+              9.95
+            ],
+            "target": [
+              0.9900000000000002,
+              2.78,
+              -2.05
+            ],
+            "quaternion": [
+              0.03037231214354554,
+              -0.21110655563002623,
+              0.0065629452417986745,
+              0.9769690233445658
+            ]
+          }
+        },
+        {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 33,
+          "signature": "9761977c",
+          "pose": {
+            "position": [
+              -4.45,
+              1.9600000000000002,
+              9.95
+            ],
+            "target": [
+              0.9900000000000002,
+              2.78,
+              -2.05
+            ],
+            "quaternion": [
+              0.03037231214354554,
+              -0.21110655563002623,
+              0.0065629452417986745,
+              0.9769690233445658
+            ]
+          }
+        },
+        {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 33,
+          "signature": "9761977c",
+          "pose": {
+            "position": [
+              -4.45,
+              1.9600000000000002,
+              9.95
+            ],
+            "target": [
+              0.9900000000000002,
+              2.78,
+              -2.05
+            ],
+            "quaternion": [
+              0.03037231214354554,
+              -0.21110655563002623,
+              0.0065629452417986745,
+              0.9769690233445658
+            ]
+          }
+        },
+        {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 33,
+          "signature": "9761977c",
+          "pose": {
+            "position": [
+              -4.45,
+              1.9600000000000002,
+              9.95
+            ],
+            "target": [
+              0.9900000000000002,
+              2.78,
+              -2.05
+            ],
+            "quaternion": [
+              0.03037231214354554,
+              -0.21110655563002623,
+              0.0065629452417986745,
+              0.9769690233445658
+            ]
+          }
+        }
+      ],
+      "restored": {
+        "geometries": 45,
+        "textures": 16,
+        "programs": 23,
+        "signature": "9761977c",
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        }
+      }
+    }
+  },
+  "headroom": {
+    "renderer": {
+      "webgl2": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "maxTextureSize": 16384,
+      "maxRenderbufferSize": 16384,
+      "maxVertexAttribs": 16,
+      "maxSamples": 8,
+      "hdr": true,
+      "hdrSamples": [
+        8,
+        4,
+        2,
+        1
+      ],
+      "extensions": {
+        "colorFloat": true,
+        "colorHalfFloat": true,
+        "timerQuery": true
+      }
+    },
+    "browser": "158.0.4370.45",
+    "platform": "win32 10.0.26300",
+    "driver": "621.40",
+    "gpuArgs": [
+      "--disable-frame-rate-limit"
+    ],
+    "warmupSeconds": 2,
+    "sampleSeconds": 30,
+    "baselineCommit": "7de9eb11f5567153a22c023c03eb30dea333fe4d59b82fa126f516e0fc2b7c82",
+    "sourceCommit": "fc7110f617af656d242d636b9e3e4dbc7efcc3f050acaa6b29327269c0026498",
+    "displayRefreshHz": 59,
+    "fixedTime": 1.25,
+    "seed": 20261204,
+    "environmentSeed": 128305,
+    "cases": [
+      {
+        "name": "M4 merged baseline",
+        "camera": "three-quarter",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 776.8306986917377,
+          "frameMs": 1.2872817741164224,
+          "p95Ms": 6,
+          "p99Ms": 7.199999928474426,
+          "cpuMs": 1.077229570218533,
+          "gpuMs": 1.2913920000000005,
+          "frame": 159240,
+          "calls": 26,
+          "triangles": 1290426,
+          "points": 0,
+          "lines": 0,
+          "geometries": 11,
+          "textures": 13,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 23313,
+          "gpuSamples": 32
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 357.60000002384186,
+          "assemblyMs": 9.799999952316284,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true,
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 1,
+          "shadowSize": 2048
+        },
+        "registrations": {
+          "geometries": 11,
+          "textures": 13,
+          "programs": 15
+        },
+        "environment": null,
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 25.483800000000958,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0
+      },
+      {
+        "name": "M5 environment off",
+        "camera": "three-quarter",
+        "settings": {
+          "environmentEnabled": false
+        },
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 804.186928871055,
+          "frameMs": 1.2434919843870555,
+          "p95Ms": 6,
+          "p99Ms": 6.700000047683716,
+          "cpuMs": 1.1420200175782356,
+          "gpuMs": 1.2410526896551723,
+          "frame": 160098,
+          "calls": 26,
+          "triangles": 1290426,
+          "points": 0,
+          "lines": 0,
+          "geometries": 47,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 24078,
+          "gpuSamples": 29
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 270.5,
+          "assemblyMs": 2.5,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true,
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 3,
+          "shadowSize": 2048
+        },
+        "registrations": {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 31
+        },
+        "environment": {
+          "enabled": false,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 0,
+          "forestLod": [
+            0,
+            0,
+            0
+          ],
+          "terrainChunks": 0,
+          "smokePoints": 0,
+          "terrainTexture": 0,
+          "layoutMs": 13.800000071525574,
+          "assemblyMs": 135.70000004768372
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 27.64609999999775,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0
+      },
+      {
+        "name": "High 1080p",
+        "camera": "winter",
+        "cssViewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stats": {
+          "fps": 537.602878944387,
+          "frameMs": 1.8601090864013883,
+          "p95Ms": 3.899999976158142,
+          "p99Ms": 5.100000023841858,
+          "cpuMs": 1.7689246975455744,
+          "gpuMs": 1.8190830344827587,
+          "frame": 264024,
+          "calls": 119,
+          "triangles": 1790888,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 47,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "samples": 16134,
+          "gpuSamples": 58
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 270.5,
+          "assemblyMs": 2.5,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "cssCanvas": [
+          1920,
+          1080
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true,
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "registrations": {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 31
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            18,
+            66,
+            163
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 13.800000071525574,
+          "assemblyMs": 135.70000004768372
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 33.21250000000101,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0
+      },
+      {
+        "name": "High 1440p",
+        "width": 2560,
+        "height": 1440,
+        "camera": "winter",
+        "cssViewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "stats": {
+          "fps": 350.16077277753425,
+          "frameMs": 2.8558310288951887,
+          "p95Ms": 6.200000047683716,
+          "p99Ms": 10.399999976158142,
+          "cpuMs": 2.7566361558132733,
+          "gpuMs": 2.910706162162162,
+          "frame": 333006,
+          "calls": 119,
+          "triangles": 1790888,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 47,
+          "textures": 16,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1,
+          "samples": 10487,
+          "gpuSamples": 37
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-79dcfe06",
+          "height": 4.5,
+          "width": 2.9556014843638847,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 200000,
+          "renderedNeedles": 173994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 270.5,
+          "assemblyMs": 2.5,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "High"
+        },
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "cssCanvas": [
+          2560,
+          1440
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 4,
+        "shadows": true,
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 4,
+          "aoSamples": 8,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 4,
+          "shadowSize": 2048
+        },
+        "registrations": {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 31
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "High",
+          "logicalTrees": 1831,
+          "forestInstances": 760,
+          "forestLod": [
+            18,
+            66,
+            163
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 34,
+          "terrainTexture": 192,
+          "layoutMs": 13.800000071525574,
+          "assemblyMs": 135.70000004768372
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 2250,
+            "sparkles": 650,
+            "far": 2593,
+            "mid": 1870,
+            "near": 357
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 30.122800000000705,
+          "wind": 0.55,
+          "quality": "High",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0
+      },
+      {
+        "name": "Ultra 4K",
+        "quality": "Ultra",
+        "width": 3840,
+        "height": 2160,
+        "camera": "winter",
+        "cssViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "stats": {
+          "fps": 121.34182726133805,
+          "frameMs": 8.24118131867477,
+          "p95Ms": 17.90000009536743,
+          "p99Ms": 36.5,
+          "cpuMs": 8.048667947560409,
+          "gpuMs": 8.285269333333334,
+          "frame": 358266,
+          "calls": 124,
+          "triangles": 2893474,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 47,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1,
+          "samples": 3640,
+          "gpuSamples": 12
+        },
+        "tree": {
+          "seed": 20261204,
+          "signature": "m2.1-47f51838",
+          "height": 4.5,
+          "width": 2.94886053871192,
+          "primary": 126,
+          "secondary": 1500,
+          "tertiary": 9799,
+          "logicalNeedles": 680175,
+          "generatedNeedles": 290000,
+          "renderedNeedles": 260994,
+          "snowPatches": 326,
+          "attachments": 61,
+          "generationMs": 431.59999990463257,
+          "assemblyMs": 0.3999999761581421,
+          "visibleBatches": 12,
+          "closeBatches": 0,
+          "farBatches": 12,
+          "quality": "Ultra"
+        },
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "cssCanvas": [
+          3840,
+          2160
+        ],
+        "hdr": true,
+        "bloom": true,
+        "msaaSamples": 8,
+        "shadows": true,
+        "effects": {
+          "hdr": true,
+          "bloom": true,
+          "ao": true,
+          "dof": false,
+          "samples": 8,
+          "aoSamples": 12,
+          "focusDistance": 1,
+          "fallback": false
+        },
+        "lights": {
+          "preset": "Winter Night",
+          "environment": "Winter sky PMREM",
+          "shadows": true,
+          "shadowDirty": false,
+          "shadowUpdates": 6,
+          "shadowSize": 4096
+        },
+        "registrations": {
+          "geometries": 47,
+          "textures": 16,
+          "programs": 31
+        },
+        "environment": {
+          "enabled": true,
+          "seed": 128305,
+          "signature": "9761977c",
+          "quality": "Ultra",
+          "logicalTrees": 1831,
+          "forestInstances": 1000,
+          "forestLod": [
+            51,
+            100,
+            153
+          ],
+          "terrainChunks": 1,
+          "smokePoints": 48,
+          "terrainTexture": 192,
+          "layoutMs": 0,
+          "assemblyMs": 191.79999995231628
+        },
+        "particles": {
+          "allocated": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 4350,
+            "mid": 3300,
+            "near": 610
+          },
+          "submitted": {
+            "ribbon": 3350,
+            "sparkles": 960,
+            "far": 3698,
+            "mid": 2805,
+            "near": 519
+          },
+          "visible": null,
+          "drawCalls": 5,
+          "pathSamples": 513,
+          "time": 25.88980000000007,
+          "wind": 0.55,
+          "quality": "Ultra",
+          "active": true,
+          "state": "Active"
+        },
+        "glError": 0
+      }
+    ],
+    "errors": [],
+    "status": "Unpaced compositor sample"
+  }
+}

@@ -6,11 +6,11 @@ A cinematic, real-time 3D Christmas experience featuring procedural Christmas tr
 
 ## Project status
 
-M4 opens on a seeded procedural fir encircled by crown-following golden light, drifting stardust and layered winter snowfall. It combines instanced needles, textured bark and localized snow with HDR reflections, ambient occlusion and optional depth of field. Drag to orbit, pinch or scroll to zoom, and use **Camera view** for eight overview and close-up presets. **Rendering settings** exposes four quality tiers, four lighting presets, particle controls and advanced diagnostics. To generate a new tree, set the seed, crown style or snow coverage and select **Regenerate tree**.
+M5 opens on a fir clearing in a snowy conifer forest. Follow the lantern trail to a pine cottage with glowing windows and a drifting chimney plume. A procedural moon, seeded stars and curtains of aurora frame the existing fir and its golden particles. Drag to orbit, pinch or scroll to zoom, and choose **Camera view** for the cottage, forest, path, sky or original tree details. In **Rendering settings**, enable **Show diagnostics** to control the separate environment seed and visibility of each layer.
 
-![Winter Night, desktop High](docs/screenshots/m4-tree-three-quarter.png)
+![M5 Winter Overview rendered on a desktop GPU](docs/screenshots/m5-overview.png)
 
-Christmas Rendering Lab offers a material and lighting review at `?scene=lab`. See the [M4 particle milestone](docs/milestones/M4.md), [M4 before-and-after view](docs/screenshots/m4-m3-comparison.png), [M3 acceptance report](docs/milestones/M3.md), [M2 implementation and evidence](docs/milestones/M2.md) and [procedural tree architecture](docs/architecture/procedural-tree.md).
+Use `?scene=tree` for Tree Only and `?scene=lab` for the Christmas Rendering Lab. See the [M5 acceptance report](docs/milestones/M5.md), [matched M4/M5 comparison](docs/screenshots/m5-m4-comparison.png), [animated orbit](docs/screenshots/m5-environment-orbit.webp) and [winter environment architecture](docs/architecture/winter-environment.md).
 
 ## Development specification
 
@@ -51,6 +51,8 @@ npm run preview
 ```
 
 The build writes static files to `dist/`. See [milestone evidence](docs/milestones/STATUS.md) and the [technology selection](docs/architecture/technology-selection.md).
+
+`npm run evidence:m5 -- --gpu-captures` captures the winter world in Microsoft Edge. `npm run perf:m5` uses the production build for the physical GPU matrix, continuous run and graphics recovery. See the [M5 reproduction commands](docs/milestones/M5.md#reproduction).
 
 `npm run evidence:m4 -- --gpu-captures` builds and captures the M4 scene in Microsoft Edge. `npm run perf:m4` samples the physical GPU after a production build. See the [M4 reproduction commands](docs/milestones/M4.md#reproduction) for the matched baseline, soak and resource checks.
 
