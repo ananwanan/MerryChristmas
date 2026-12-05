@@ -7,13 +7,13 @@ export const fixedTime = 1.25;
 export const warmupSeconds = 2;
 export const softwareArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
-export async function withEvidence({ port, gpu, run }) {
+export async function withEvidence({ port, gpu, gpuArgs = [], run }) {
   const server = await preview({ preview: { host: '127.0.0.1', port, strictPort: true } });
   let browser;
   const errors = [];
   try {
     browser = await chromium.launch(gpu
-      ? { channel: 'msedge', headless: false }
+      ? { channel: 'msedge', headless: false, args: gpuArgs }
       : { args: softwareArgs });
     const origin = 'http://127.0.0.1:' + port;
     const open = (viewport, mobile = false, scene = 'tree') => openEvidence(browser, origin, errors, viewport, mobile, scene);

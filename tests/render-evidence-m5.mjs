@@ -1,11 +1,16 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { preview } from 'vite';
 import { fixedTime, measure, openEvidence, requireHardware, seed, warmupSeconds, withEvidence } from './render-evidence-shared.mjs';
 
 const flags = new Set(process.argv.slice(2));
 const hardware = flags.has('--hardware');
+const headroom = flags.has('--headroom');
+const stabilityOnly = flags.has('--stability-only');
+if ((headroom || stabilityOnly) && !hardware) throw new Error('Performance subsets require the hardware entry point');
+if (headroom && stabilityOnly) throw new Error('Choose one performance subset');
+const gpuArgs = headroom ? ['--disable-frame-rate-limit'] : [];
 const useGpu = hardware || flags.has('--gpu-captures');
 const output = '.m5-results';
 const screenshots = flags.has('--draft') ? output + '/draft' : 'docs/screenshots';
@@ -250,6 +255,15 @@ async function stabilization(page) {
       lab.camera('winter');
       snapshots.push(counts());
     }
+    const warm = () => {
+      for (const camera of ['winter', 'wide', 'forest', 'cottage', 'chimney', 'snow', 'aurora', 'winter']) lab.camera(camera);
+      const registration = counts();
+      const rgba = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+      gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+      if (gl.getError()) throw new Error('Recovery pixel capture failed');
+      return { registration, rgba };
+    };
+    const before = warm();
     const extension = gl.getExtension('WEBGL_lose_context');
     if (!extension) throw new Error('WEBGL_lose_context is required for recovery sampling');
     await new Promise((done, reject) => {
@@ -258,8 +272,44 @@ async function stabilization(page) {
       canvas.addEventListener('webglcontextrestored', () => { clearTimeout(timeout); done(); }, { once: true });
       extension.loseContext();
     });
-    return { snapshots, restored: counts() };
+    const restored = counts();
+    const after = warm();
+    let changed = 0, totalDifference = 0;
+    for (let i = 0; i < before.rgba.length; i += 4) {
+      const distance = Math.abs(before.rgba[i] - after.rgba[i]) + Math.abs(before.rgba[i + 1] - after.rgba[i + 1]) +
+        Math.abs(before.rgba[i + 2] - after.rgba[i + 2]);
+      totalDifference += distance;
+      if (distance > 6) changed++;
+    }
+    return { snapshots, restored, beforeWarm: before.registration, afterWarm: after.registration,
+      pixels: { changed, totalDifference, total: before.rgba.length / 4 } };
   }, { fixedTime, environmentSeed, tiers });
+}
+
+function acceptance(report) {
+  const { snapshots, restored, beforeWarm, afterWarm, pixels } = report.stability;
+  const reference = snapshots.at(-1);
+  const stableCycles = snapshots.every(s => s.geometries === reference.geometries && s.textures === reference.textures &&
+    s.programs === reference.programs && s.signature === reference.signature);
+  const pose = (a, b) => a.every((value, i) => Math.abs(value - b[i]) < 1e-6);
+  const stableRestore = restored.signature === reference.signature && afterWarm.signature === beforeWarm.signature &&
+    afterWarm.geometries <= beforeWarm.geometries && afterWarm.textures === beforeWarm.textures &&
+    afterWarm.programs <= beforeWarm.programs && pose(beforeWarm.pose.position, afterWarm.pose.position) &&
+    pose(beforeWarm.pose.target, afterWarm.pose.target) && pixels.changed <= pixels.total * 0.002;
+  const [warmed, ...subsequent] = report.soak.slices;
+  const soakStable = subsequent.every(s => s.stats.geometries === warmed.stats.geometries &&
+    s.stats.textures === warmed.stats.textures && s.programs === warmed.programs);
+  report.acceptance = { stableCycles, stableRestore, soakStable };
+  report.status = stableCycles && stableRestore && soakStable && !report.errors.length ? 'Hardware Verified' : 'Hardware checks require review';
+}
+
+async function readMatchingRun(gpu, sourceCommit) {
+  const full = JSON.parse(await readFile(validation, 'utf8'));
+  const sourceTree = commit => execFileSync('git', ['rev-parse', commit + ':src'], { encoding: 'utf8' }).trim();
+  if (full.renderer.gpu !== gpu || sourceTree(full.sourceCommit) !== sourceTree(sourceCommit)) {
+    throw new Error('The follow-up must match the adapter and rendering source of the full hardware run');
+  }
+  return full;
 }
 
 async function soak(page) {
@@ -291,7 +341,7 @@ async function soak(page) {
 }
 
 await mkdir(output, { recursive: true });
-await withEvidence({ port, gpu: useGpu, run: async (session) => {
+await withEvidence({ port, gpu: useGpu, gpuArgs, run: async (session) => {
   if (!hardware) {
     if (flags.has('--orbit-only')) {
       await mkdir(screenshots, { recursive: true });
@@ -315,13 +365,41 @@ await withEvidence({ port, gpu: useGpu, run: async (session) => {
     const driver = process.env.M5_DRIVER ?? null;
     const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     const refreshHz = process.env.M5_DISPLAY_HZ ? Number(process.env.M5_DISPLAY_HZ) : null;
-    const report = { renderer, browser: browser.version(), platform, driver, warmupSeconds, sampleSeconds: seconds,
+    const report = { renderer, browser: browser.version(), platform, driver, gpuArgs, warmupSeconds, sampleSeconds: seconds,
       baselineCommit: m4Head, sourceCommit, displayRefreshHz: refreshHz, fixedTime, seed, environmentSeed, cases: [], errors };
     const save = (path = output + '/hardware.progress.json') => writeFile(path, JSON.stringify(report, null, 2) + '\n');
+    if (stabilityOnly) {
+      await page.setViewportSize({ width: 960, height: 540 });
+      const full = await readMatchingRun(renderer.gpu, sourceCommit);
+      full.initialStability ??= { acceptance: full.acceptance, measurements: full.stability };
+      full.stability = await stabilization(page);
+      full.errors = [...full.errors, ...errors];
+      acceptance(full);
+      const json = JSON.stringify(full, null, 2) + '\n';
+      await writeFile(output + '/hardware.recovery.json', json);
+      if (!flags.has('--draft')) await writeFile(validation, json);
+      console.log('Recovery | ' + JSON.stringify({ status: full.status, ...full.acceptance, pixels: full.stability.pixels }));
+      if (full.status !== 'Hardware Verified') throw new Error(full.status);
+      return;
+    }
     report.cases.push(await usingBaseline(browser, errors, old => performanceCase(old, { name: 'M4 merged baseline', camera: 'three-quarter' })));
-    for (const scenario of cases) {
+    const selected = headroom
+      ? cases.filter(({ name }) => ['M5 environment off', 'High 1080p', 'High 1440p', 'Ultra 4K'].includes(name))
+      : cases;
+    for (const scenario of selected) {
       report.cases.push(await performanceCase(page, scenario));
-      await save();
+      if (!headroom) await save();
+    }
+    if (headroom) {
+      report.status = 'Unpaced compositor sample';
+      await save(output + '/hardware.headroom.json');
+      if (errors.length) throw new Error(errors.join('\n'));
+      if (!flags.has('--draft')) {
+        const full = await readMatchingRun(renderer.gpu, sourceCommit);
+        full.headroom = report;
+        await writeFile(validation, JSON.stringify(full, null, 2) + '\n');
+      }
+      return;
     }
     if (flags.has('--samples-only')) {
       report.status = 'Performance cases only';
@@ -332,17 +410,7 @@ await withEvidence({ port, gpu: useGpu, run: async (session) => {
     await save();
     await page.setViewportSize({ width: 960, height: 540 });
     report.stability = await stabilization(page);
-    const { snapshots, restored } = report.stability;
-    const reference = snapshots.at(-1);
-    const stableCycles = snapshots.every(s => s.geometries === reference.geometries && s.textures === reference.textures &&
-      s.programs === reference.programs && s.signature === reference.signature);
-    const stableRestore = restored.geometries === reference.geometries && restored.textures === reference.textures &&
-      restored.programs <= reference.programs && restored.signature === reference.signature;
-    const [warmed, ...subsequent] = report.soak.slices;
-    const soakStable = subsequent.every(s => s.stats.geometries === warmed.stats.geometries &&
-      s.stats.textures === warmed.stats.textures && s.programs === warmed.programs);
-    report.acceptance = { stableCycles, stableRestore, soakStable };
-    report.status = stableCycles && stableRestore && soakStable && !errors.length ? 'Hardware Verified' : 'Hardware checks require review';
+    acceptance(report);
     await save(output + '/hardware.json');
     if (errors.length) throw new Error(errors.join('\n'));
     const target = /RTX 4060 Ti/i.test(renderer.gpu) && !flags.has('--draft') && seconds >= 30;
