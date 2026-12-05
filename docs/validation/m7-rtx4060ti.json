@@ -1,0 +1,2025 @@
+{
+  "platform": "win32 10.0.26300",
+  "indexSha256": "4a2ff4c22b20d4aadf50a38729b940a24599f0f977a6e13e09ad3aa2ef18fb2e",
+  "browser": "158.0.4370.45",
+  "mode": "Default requestAnimationFrame pacing",
+  "refreshHz": "Unmeasured",
+  "uncappedThroughput": "Not sampled",
+  "seconds": 8,
+  "results": [
+    {
+      "name": "M6 1080p High",
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 179.8920647595359,
+        "frameMs": 5.55888888893856,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 6,
+        "cpuMs": 3.407702985858851,
+        "gpuMs": 5.409386415686276,
+        "frame": 10758,
+        "calls": 204,
+        "triangles": 1954766,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 22,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1440,
+        "gpuSamples": 255,
+        "cpuPercentiles": {
+          "p50Ms": 3.5,
+          "p95Ms": 4.600000023841858,
+          "p99Ms": 5
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.453824,
+          "p95Ms": 5.556224,
+          "p99Ms": 6.45632
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": null,
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 35,
+      "memory": {
+        "geometries": 118,
+        "textures": 22
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M6 1440p High",
+      "width": 2560,
+      "height": 1440,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.01350101042985,
+        "frameMs": 5.555138888955116,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.699999928474426,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 2.1400416382148313,
+        "gpuMs": 5.279923200000001,
+        "frame": 21744,
+        "calls": 204,
+        "triangles": 1954766,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 22,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 1440,
+        "gpuSamples": 480,
+        "cpuPercentiles": {
+          "p50Ms": 2.100000023841858,
+          "p95Ms": 2.8000000715255737,
+          "p99Ms": 3.299999952316284
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.343232,
+          "p95Ms": 5.532672,
+          "p99Ms": 6.411264
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": null,
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "webglError": 0,
+      "programs": 35,
+      "memory": {
+        "geometries": 118,
+        "textures": 22
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M6 4K Ultra",
+      "width": 3840,
+      "height": 2160,
+      "quality": "Ultra",
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 96.56652360537079,
+        "frameMs": 10.355555555531902,
+        "p50Ms": 11.099999904632568,
+        "p95Ms": 11.400000095367432,
+        "p99Ms": 11.600000023841858,
+        "cpuMs": 4.2444003976372,
+        "gpuMs": 10.133651161676653,
+        "frame": 29088,
+        "calls": 209,
+        "triangles": 3115368,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 22,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1.0000000149011612,
+        "samples": 1008,
+        "gpuSamples": 167,
+        "cpuPercentiles": {
+          "p50Ms": 4.200000047683716,
+          "p95Ms": 5.5,
+          "p99Ms": 6.199999928474426
+        },
+        "gpuPercentiles": {
+          "p50Ms": 10.831872,
+          "p95Ms": 11.199488,
+          "p99Ms": 11.291648
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": null,
+      "drawingBuffer": [
+        3840,
+        2160
+      ],
+      "webglError": 0,
+      "programs": 42,
+      "memory": {
+        "geometries": 118,
+        "textures": 22
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1080p High Off",
+      "settings": {
+        "cocoEnabled": false,
+        "cocoAutonomousBehavior": false
+      },
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.0020078305391,
+        "frameMs": 5.555493586168433,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.899999976158142,
+        "cpuMs": 2.942084726481932,
+        "gpuMs": 5.410045431438128,
+        "frame": 13476,
+        "calls": 204,
+        "triangles": 1954766,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 22,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1793,
+        "gpuSamples": 299,
+        "cpuPercentiles": {
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "p99Ms": 4.400000095367432
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.453824,
+          "p95Ms": 5.54496,
+          "p99Ms": 6.534144
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 0,
+        "triangles": 0,
+        "visible": false,
+        "source": "Off",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 0,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 0
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 35,
+      "memory": {
+        "geometries": 118,
+        "textures": 22
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1080p High Fur Off",
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": false,
+        "cocoAutonomousBehavior": false
+      },
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.01279653403586,
+        "frameMs": 5.555160628877433,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 3.026502732615002,
+        "gpuMs": 4.011266028526146,
+        "frame": 27018,
+        "calls": 239,
+        "triangles": 2046712,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1463,
+        "gpuSamples": 631,
+        "cpuPercentiles": {
+          "p50Ms": 3,
+          "p95Ms": 4.199999928474426,
+          "p99Ms": 4.699999928474426
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.56704,
+          "p95Ms": 5.500928,
+          "p99Ms": 5.64224
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 13.699999999999962,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0.09999990463256836,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 40,
+      "memory": {
+        "geometries": 124,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1080p High Fur On",
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": true,
+        "cocoAutonomousBehavior": false
+      },
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.01077908856817,
+        "frameMs": 5.555222887558217,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.699999928474426,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 3.0628324473633413,
+        "gpuMs": 4.488695017543855,
+        "frame": 38364,
+        "calls": 239,
+        "triangles": 2046712,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1503,
+        "gpuSamples": 684,
+        "cpuPercentiles": {
+          "p50Ms": 3,
+          "p95Ms": 3.899999976158142,
+          "p99Ms": 4.399999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.74112,
+          "p95Ms": 5.472256,
+          "p99Ms": 5.689344
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.699999999999969,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 41,
+      "memory": {
+        "geometries": 124,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1440p High Off",
+      "width": 2560,
+      "height": 1440,
+      "settings": {
+        "cocoEnabled": false,
+        "cocoAutonomousBehavior": false
+      },
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.01249219237977,
+        "frameMs": 5.555170020818876,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.800000071525574,
+        "cpuMs": 2.628640776037674,
+        "gpuMs": 5.322469795275589,
+        "frame": 49224,
+        "calls": 204,
+        "triangles": 1954766,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 22,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 1441,
+        "gpuSamples": 254,
+        "cpuPercentiles": {
+          "p50Ms": 2.600000023841858,
+          "p95Ms": 3.700000047683716,
+          "p99Ms": 4.299999952316284
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.394432,
+          "p95Ms": 5.561344,
+          "p99Ms": 5.942272
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 0,
+        "triangles": 0,
+        "visible": false,
+        "source": "Off",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 0,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0.09999990463256836,
+        "pickables": 0
+      },
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "webglError": 0,
+      "programs": 35,
+      "memory": {
+        "geometries": 118,
+        "textures": 22
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1440p High Fur Off",
+      "width": 2560,
+      "height": 1440,
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": false,
+        "cocoAutonomousBehavior": false
+      },
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.0137319767805,
+        "frameMs": 5.555131761442441,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.902009701943612,
+        "gpuMs": 4.886494260296543,
+        "frame": 60096,
+        "calls": 239,
+        "triangles": 2046712,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 26,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 1442,
+        "gpuSamples": 607,
+        "cpuPercentiles": {
+          "p50Ms": 2.899999976158142,
+          "p95Ms": 3.899999976158142,
+          "p99Ms": 4.399999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.122048,
+          "p95Ms": 5.680128,
+          "p99Ms": 5.834752
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.233333333333304,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0.10000002384185791,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "webglError": 0,
+      "programs": 40,
+      "memory": {
+        "geometries": 124,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1440p High Fur On",
+      "width": 2560,
+      "height": 1440,
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": true,
+        "cocoAutonomousBehavior": false
+      },
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.0135010131125,
+        "frameMs": 5.555138888872332,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.800000071525574,
+        "p99Ms": 6.100000023841858,
+        "cpuMs": 3.4321304664770653,
+        "gpuMs": 5.3975168,
+        "frame": 70830,
+        "calls": 239,
+        "triangles": 2046712,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 26,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 1440,
+        "gpuSamples": 240,
+        "cpuPercentiles": {
+          "p50Ms": 3.3000000715255737,
+          "p95Ms": 4.399999976158142,
+          "p99Ms": 5
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.408768,
+          "p95Ms": 5.746688,
+          "p99Ms": 5.791744
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.233333333333304,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0.10000002384185791,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        2560,
+        1440
+      ],
+      "webglError": 0,
+      "programs": 41,
+      "memory": {
+        "geometries": 124,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 4K Ultra Off",
+      "width": 3840,
+      "height": 2160,
+      "quality": "Ultra",
+      "settings": {
+        "cocoEnabled": false,
+        "cocoAutonomousBehavior": false
+      },
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 95.88219116462311,
+        "frameMs": 10.429465449773348,
+        "p50Ms": 11.100000023841858,
+        "p95Ms": 11.5,
+        "p99Ms": 13.900000095367432,
+        "cpuMs": 4.247526042784254,
+        "gpuMs": 10.096257511811023,
+        "frame": 76782,
+        "calls": 209,
+        "triangles": 3115368,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 22,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1.0000000149011612,
+        "samples": 767,
+        "gpuSamples": 127,
+        "cpuPercentiles": {
+          "p50Ms": 4.100000023841858,
+          "p95Ms": 5.5,
+          "p99Ms": 6.399999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 10.730496,
+          "p95Ms": 10.980352,
+          "p99Ms": 11.009024
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 0,
+        "triangles": 0,
+        "visible": false,
+        "source": "Off",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 0,
+        "cards": 0,
+        "lod": "Ultra",
+        "animationMs": 0.19999992847442627,
+        "pickables": 0
+      },
+      "drawingBuffer": [
+        3840,
+        2160
+      ],
+      "webglError": 0,
+      "programs": 42,
+      "memory": {
+        "geometries": 118,
+        "textures": 22
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 4K Ultra Fur Off",
+      "width": 3840,
+      "height": 2160,
+      "quality": "Ultra",
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": false,
+        "cocoAutonomousBehavior": false
+      },
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 93.5628742509584,
+        "frameMs": 10.688000000061527,
+        "p50Ms": 11.100000023841858,
+        "p95Ms": 11.399999976158142,
+        "p99Ms": 11.700000047683716,
+        "cpuMs": 4.682731958701439,
+        "gpuMs": 10.34956575,
+        "frame": 82644,
+        "calls": 244,
+        "triangles": 3207314,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 26,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1.0000000149011612,
+        "samples": 775,
+        "gpuSamples": 128,
+        "cpuPercentiles": {
+          "p50Ms": 4.899999976158142,
+          "p95Ms": 6.5,
+          "p99Ms": 7.399999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 10.795008,
+          "p95Ms": 10.959872,
+          "p99Ms": 11.237376
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.533333333333303,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "Ultra",
+        "animationMs": 0.2999999523162842,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        3840,
+        2160
+      ],
+      "webglError": 0,
+      "programs": 47,
+      "memory": {
+        "geometries": 124,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 4K Ultra Fur On",
+      "width": 3840,
+      "height": 2160,
+      "quality": "Ultra",
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": true,
+        "cocoAutonomousBehavior": false
+      },
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 92.71820037092247,
+        "frameMs": 10.785368956682337,
+        "p50Ms": 11.100000023841858,
+        "p95Ms": 11.5,
+        "p99Ms": 11.600000023841858,
+        "cpuMs": 4.675349425784818,
+        "gpuMs": 10.44086055384615,
+        "frame": 88590,
+        "calls": 244,
+        "triangles": 3207314,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 26,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1.0000000149011612,
+        "samples": 786,
+        "gpuSamples": 130,
+        "cpuPercentiles": {
+          "p50Ms": 4.899999976158142,
+          "p95Ms": 6.399999976158142,
+          "p99Ms": 7.300000071525574
+        },
+        "gpuPercentiles": {
+          "p50Ms": 10.834944,
+          "p95Ms": 11.025408,
+          "p99Ms": 11.073536
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.866666666666635,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "Ultra",
+        "animationMs": 0.10000002384185791,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        3840,
+        2160
+      ],
+      "webglError": 0,
+      "programs": 48,
+      "memory": {
+        "geometries": 124,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "Portrait static sitting fur on",
+      "camera": "coco-portrait",
+      "pose": "Sitting",
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 179.99955692274145,
+        "frameMs": 5.555569230813247,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.900000095367432,
+        "cpuMs": 3.0253997533816985,
+        "gpuMs": 5.4313489003690005,
+        "frame": 100482,
+        "calls": 146,
+        "triangles": 4080506,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1625,
+        "gpuSamples": 271,
+        "cpuPercentiles": {
+          "p50Ms": 3,
+          "p95Ms": 4,
+          "p99Ms": 4.399999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.458944,
+          "p95Ms": 5.558272,
+          "p99Ms": 6.49728
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 34,
+        "triangles": 91506,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 12.266666666666634,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 2600,
+        "lod": "High",
+        "animationMs": 0.20000004768371582,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 49,
+      "memory": {
+        "geometries": 126,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "Portrait static sitting fur off",
+      "camera": "coco-portrait",
+      "pose": "Sitting",
+      "settings": {
+        "cocoFurEnabled": false
+      },
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.01249219237977,
+        "frameMs": 5.555170020818876,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.4398058251104473,
+        "gpuMs": 3.800458407988588,
+        "frame": 111330,
+        "calls": 145,
+        "triangles": 4077906,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1441,
+        "gpuSamples": 701,
+        "cpuPercentiles": {
+          "p50Ms": 2.399999976158142,
+          "p95Ms": 3.299999952316284,
+          "p99Ms": 3.799999952316284
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.020224,
+          "p95Ms": 5.310464,
+          "p99Ms": 5.504
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.233333333333304,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 50,
+      "memory": {
+        "geometries": 126,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "Watching snow",
+      "camera": "coco-overview",
+      "pose": "WatchingSnow",
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.00971006521095,
+        "frameMs": 5.555255878350876,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 2.4800967517686696,
+        "gpuMs": 4.389236921379306,
+        "frame": 122238,
+        "calls": 204,
+        "triangles": 4104106,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1446,
+        "gpuSamples": 725,
+        "cpuPercentiles": {
+          "p50Ms": 2.4000000953674316,
+          "p95Ms": 3.200000047683716,
+          "p99Ms": 3.600000023841858
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.443136,
+          "p95Ms": 4.854784,
+          "p99Ms": 4.975616
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 34,
+        "triangles": 91506,
+        "visible": true,
+        "source": "Public",
+        "state": "WatchingSnow",
+        "time": 11.266666666666637,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 2600,
+        "lod": "High",
+        "animationMs": 0.10000002384185791,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 50,
+      "memory": {
+        "geometries": 126,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "Gift reaction",
+      "camera": "coco-gifts",
+      "gift": true,
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 180.01125070316894,
+        "frameMs": 5.555208333333334,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.9835530879346965,
+        "gpuMs": 4.087536401433696,
+        "frame": 133080,
+        "calls": 217,
+        "triangles": 4104172,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 128,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 1440,
+        "gpuSamples": 558,
+        "cpuPercentiles": {
+          "p50Ms": 2.899999976158142,
+          "p95Ms": 3.899999976158142,
+          "p99Ms": 4.299999952316284
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.336064,
+          "p95Ms": 5.506048,
+          "p99Ms": 5.55008
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 34,
+        "triangles": 91506,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 11.233333333333304,
+        "position": [
+          0.7939256729003875,
+          -0.13867245905539893,
+          1.991570077450419
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 2600,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 51,
+      "memory": {
+        "geometries": 128,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "Continuous autonomous run",
+      "duration": 300,
+      "settings": {
+        "cocoAutonomousBehavior": true
+      },
+      "width": 1920,
+      "height": 1080,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 161.4380119834332,
+        "frameMs": 6.194328013049493,
+        "p50Ms": 5.700000047683716,
+        "p95Ms": 7.199999928474426,
+        "p99Ms": 7.5,
+        "cpuMs": 3.6130017344884484,
+        "gpuMs": 5.3375643526938505,
+        "frame": 425868,
+        "calls": 236,
+        "triangles": 2263456,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 128,
+        "textures": 26,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 48431,
+        "gpuSamples": 24259,
+        "cpuPercentiles": {
+          "p50Ms": 3.600000023841858,
+          "p95Ms": 4.800000071525574,
+          "p99Ms": 5.5
+        },
+        "gpuPercentiles": {
+          "p50Ms": 5.286912,
+          "p95Ms": 6.55872,
+          "p99Ms": 6.912
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 29,
+        "triangles": 87386,
+        "visible": true,
+        "source": "Public",
+        "state": "Sleeping",
+        "time": 303.2333333333589,
+        "position": [
+          1.8005970979940507,
+          -0.35623440123401795,
+          2.1909022639644546
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 51,
+      "memory": {
+        "geometries": 128,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    }
+  ],
+  "rebuilds": [
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 49,
+      "memory": {
+        "geometries": 127,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 49,
+      "memory": {
+        "geometries": 127,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 49,
+      "memory": {
+        "geometries": 127,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0.19999992847442627,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 49,
+      "memory": {
+        "geometries": 127,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 49,
+      "memory": {
+        "geometries": 127,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    }
+  ],
+  "qualities": [
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 32,
+        "triangles": 42238,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "Low",
+        "animationMs": 0.09999990463256836,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1440,
+        810
+      ],
+      "webglError": 0,
+      "programs": 70,
+      "memory": {
+        "geometries": 119,
+        "textures": 19
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "Ultra",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 79,
+      "memory": {
+        "geometries": 125,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "Medium",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 75,
+      "memory": {
+        "geometries": 125,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 33,
+        "triangles": 88906,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 1.2333333333333338,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 75,
+      "memory": {
+        "geometries": 125,
+        "textures": 26
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    }
+  ],
+  "recovery": {
+    "before": {
+      "draws": 33,
+      "triangles": 88906,
+      "visible": true,
+      "source": "Public",
+      "state": "Sitting",
+      "time": 1.2333333333333338,
+      "position": [
+        1.8,
+        -0.35786811061030604,
+        2.2
+      ],
+      "speed": 0,
+      "bones": 25,
+      "cards": 0,
+      "lod": "High",
+      "animationMs": 0,
+      "pickables": 1
+    },
+    "after": {
+      "draws": 33,
+      "triangles": 88906,
+      "visible": true,
+      "source": "Public",
+      "state": "Sitting",
+      "time": 1.2333333333333338,
+      "position": [
+        1.8,
+        -0.35786811061030604,
+        2.2
+      ],
+      "speed": 0,
+      "bones": 25,
+      "cards": 0,
+      "lod": "High",
+      "animationMs": 0,
+      "pickables": 1
+    }
+  }
+}
