@@ -6,11 +6,11 @@ A cinematic, real-time 3D Christmas experience featuring procedural Christmas tr
 
 ## Project status
 
-M5 opens on a fir clearing in a snowy conifer forest. Follow the lantern trail to a pine cottage with glowing windows and a drifting chimney plume. A procedural moon, seeded stars and curtains of aurora frame the existing fir and its golden particles. Drag to orbit, pinch or scroll to zoom, and choose **Camera view** for the cottage, forest, path, sky or original tree details. In **Rendering settings**, enable **Show diagnostics** to control the separate environment seed and visibility of each layer.
+The default Winter Scene places a decorated fir in a snowy forest clearing. Orbit to see the glass and metal ornaments, follow the fairy lights to the golden star, or click a gift to open it. **Camera view** includes ornament, star, gift and ribbon close-ups. **Rendering settings → Christmas decorations** controls the theme, lights and decoration visibility.
 
-![M5 Winter Overview rendered on a desktop GPU](docs/screenshots/m5-overview.png)
+![M6 decorated winter scene rendered on an RTX 4060 Ti](docs/screenshots/m6-overview.png)
 
-Use `?scene=tree` for Tree Only and `?scene=lab` for the Christmas Rendering Lab. See the [M5 acceptance report](docs/milestones/M5.md), [matched M4/M5 comparison](docs/screenshots/m5-m4-comparison.png), [animated orbit](docs/screenshots/m5-environment-orbit.webp) and [winter environment architecture](docs/architecture/winter-environment.md).
+Use `?scene=tree` for Tree Only and `?scene=lab` for the Christmas Rendering Lab. See the [M6 implementation and acceptance report](docs/milestones/M6.md), [decoration architecture](docs/architecture/decoration-system.md) and [winter environment architecture](docs/architecture/winter-environment.md).
 
 ## Development specification
 

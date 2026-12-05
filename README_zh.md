@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-M5 首页是一处雪松森林里的冬夜空地。金色粒子绕过主树，灯笼照亮通向木屋的雪径，暖窗上方有随风飘散的烟。月亮、星空和缓慢流动的极光构成远景。拖动可环绕，滚轮或双指手势可缩放，**Camera view** 可切换木屋、森林、极光和树体特写。在 **Rendering settings** 中开启 **Show diagnostics** 后，可调整独立的环境种子和各层开关。
+默认冬日场景在雪地空地上摆放了一棵完整装饰的圣诞树。拖动环绕可查看玻璃球、金属球、灯串和立体金星，点击礼物可开启盒盖。**Camera view** 提供彩球、星星、礼物和丝带特写，**Rendering settings → Christmas decorations** 可调整主题、灯光和装饰开关。
 
-![M5 冬夜全景实机渲染](docs/screenshots/m5-overview.png)
+![M6 装饰冬景由 RTX 4060 Ti 实时渲染](docs/screenshots/m6-overview.png)
 
-`?scene=tree` 打开 Tree Only，`?scene=lab` 打开 Christmas Rendering Lab。参见 [M5 验收报告](docs/milestones/M5.md)、[M4 与 M5 同机位对比](docs/screenshots/m5-m4-comparison.png)、[动态环绕](docs/screenshots/m5-environment-orbit.webp)和[冬日环境架构](docs/architecture/winter-environment.md)。
+`?scene=tree` 打开 Tree Only，`?scene=lab` 打开 Christmas Rendering Lab。参见 [M6 实现与验收报告](docs/milestones/M6.md)、[装饰系统架构](docs/architecture/decoration-system.md)和[冬日环境架构](docs/architecture/winter-environment.md)。
 
 ## 开发规范
 

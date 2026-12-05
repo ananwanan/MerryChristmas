@@ -1,0 +1,4029 @@
+{
+  "normal": {
+    "collectedAt": "2026-12-05T03:54:51.660Z",
+    "sourceCommit": "2972e8e316e84e1e0bef92ca7e9cd384ed6f7cfd195027a0378b437dc116d50a",
+    "platform": "win32 10.0.26300",
+    "browser": "158.0.4370.45",
+    "system": [
+      {
+        "Name": "OrayIddDriver Device",
+        "DriverVersion": "17.50.19.949",
+        "CurrentRefreshRate": null,
+        "CurrentHorizontalResolution": null,
+        "CurrentVerticalResolution": null
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 4060 Ti",
+        "DriverVersion": "32.0.16.2140",
+        "CurrentRefreshRate": 59,
+        "CurrentHorizontalResolution": 2048,
+        "CurrentVerticalResolution": 1536
+      }
+    ],
+    "seconds": 30,
+    "measurement": "Observed browser engine cadence with normal launch flags",
+    "baselineCommit": "fd1194d5ab37c0e248fa8b1a62da8db8580466799adb78d727307d917431a33a",
+    "results": [
+      {
+        "name": "M5 1080p High",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.99100043710416,
+          "frameMs": 5.555833333730698,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.2999999523162842,
+          "gpuMs": 5.469184,
+          "frame": 34626,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": null,
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 23,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 179.95132846617997,
+          "frameMs": 5.557058169692478,
+          "p95Ms": 6.399999976158142,
+          "p99Ms": 6.700000047683716,
+          "cpuMs": 1.2091683634212005,
+          "gpuMs": 4.789421827160495,
+          "frame": 34620,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5398,
+          "gpuSamples": 972
+        }
+      },
+      {
+        "name": "M5 1440p High",
+        "width": 2560,
+        "height": 1440,
+        "duration": 30,
+        "warmupSeconds": 2,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.9640071792561,
+          "frameMs": 5.556666667262713,
+          "p95Ms": 6.300000071525574,
+          "p99Ms": 6.5,
+          "cpuMs": 1.399999976158142,
+          "gpuMs": 5.436416,
+          "frame": 69258,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": null,
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 23,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.0090004500225,
+          "frameMs": 5.5552777777777775,
+          "p95Ms": 6.399999976158142,
+          "p99Ms": 6.800000071525574,
+          "cpuMs": 1.1627846679032412,
+          "gpuMs": 4.950043001062698,
+          "frame": 69258,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 5400,
+          "gpuSamples": 941
+        }
+      },
+      {
+        "name": "M5 4K Ultra",
+        "width": 3840,
+        "height": 2160,
+        "quality": "Ultra",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 107.89426361702499,
+          "frameMs": 9.268333333730698,
+          "p95Ms": 16.699999928474426,
+          "p99Ms": 17.40000009536743,
+          "cpuMs": 1,
+          "gpuMs": 9.900032,
+          "frame": 89946,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": null,
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 25,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 107.28247719547666,
+          "frameMs": 9.321186703937919,
+          "p95Ms": 14.099999904632568,
+          "p99Ms": 17.5,
+          "cpuMs": 1.487422359656103,
+          "gpuMs": 8.791702399999998,
+          "frame": 89946,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612,
+          "samples": 3219,
+          "gpuSamples": 540
+        }
+      },
+      {
+        "name": "M6 1080p High off",
+        "settings": {
+          "decorationsEnabled": false
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.9640071792561,
+          "frameMs": 5.556666667262713,
+          "p50Ms": 5.5,
+          "p95Ms": 6.300000071525574,
+          "p99Ms": 6.399999976158142,
+          "cpuMs": 1.399999976158142,
+          "gpuMs": 5.891072,
+          "frame": 34662,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 0,
+          "triangles": 0,
+          "ornaments": 0,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 33.2702700000002,
+          "buildMs": 26.600000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 43,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 179.94412998084618,
+          "frameMs": 5.5572804742585555,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6.400000095367432,
+          "p99Ms": 6.800000071525574,
+          "cpuMs": 1.3080755679071734,
+          "gpuMs": 4.994134322444677,
+          "frame": 34662,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5398,
+          "gpuSamples": 949,
+          "cpuPercentiles": {
+            "p50Ms": 1.2000000476837158,
+            "p95Ms": 2,
+            "p99Ms": 2.4000000953674316
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.445632,
+            "p95Ms": 8.674304,
+            "p99Ms": 10.505216
+          }
+        }
+      },
+      {
+        "name": "M6 1080p High on",
+        "settings": {
+          "decorationsEnabled": true
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180018259344,
+          "frameMs": 5.554999999205271,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6.699999928474426,
+          "p99Ms": 6.800000071525574,
+          "cpuMs": 2.100000023841858,
+          "gpuMs": 5.431296,
+          "frame": 69300,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.287000000000354,
+          "buildMs": 26.600000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 43,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.0099320423109,
+          "frameMs": 5.555249027953371,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6.799999952316284,
+          "p99Ms": 7,
+          "cpuMs": 2.0006108847603628,
+          "gpuMs": 5.686005955461299,
+          "frame": 69294,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 943,
+          "cpuPercentiles": {
+            "p50Ms": 1.899999976158142,
+            "p95Ms": 3.200000047683716,
+            "p99Ms": 3.700000047683716
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.44768,
+            "p95Ms": 11.045888,
+            "p99Ms": 11.137024
+          }
+        }
+      },
+      {
+        "name": "M6 1440p High off",
+        "width": 2560,
+        "height": 1440,
+        "settings": {
+          "decorationsEnabled": false
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.37219730941703,
+          "frameMs": 5.575,
+          "p50Ms": 5.5,
+          "p95Ms": 6.699999928474426,
+          "p99Ms": 7.600000023841858,
+          "cpuMs": 0.8000000715255737,
+          "gpuMs": 5.292032,
+          "frame": 103938,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 0,
+          "triangles": 0,
+          "ornaments": 0,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 33.27590000000034,
+          "buildMs": 26.600000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 43,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 179.9171407903762,
+          "frameMs": 5.558114116348219,
+          "p50Ms": 5.5,
+          "p95Ms": 6.399999976158142,
+          "p99Ms": 7,
+          "cpuMs": 1.3077977409758466,
+          "gpuMs": 5.375595253505941,
+          "frame": 103932,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 5398,
+          "gpuSamples": 927,
+          "cpuPercentiles": {
+            "p50Ms": 1.2000000476837158,
+            "p95Ms": 2,
+            "p99Ms": 2.5
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.388288,
+            "p95Ms": 7.609344,
+            "p99Ms": 10.307584
+          }
+        }
+      },
+      {
+        "name": "M6 1440p High on",
+        "width": 2560,
+        "height": 1440,
+        "settings": {
+          "decorationsEnabled": true
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.800000071525574,
+          "cpuMs": 2.5999999046325684,
+          "gpuMs": 5.43232,
+          "frame": 138570,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.27580000000037,
+          "buildMs": 26.600000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 43,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01053199885095,
+          "frameMs": 5.555230512881231,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6.799999952316284,
+          "p99Ms": 7.100000023841858,
+          "cpuMs": 2.0041466122510387,
+          "gpuMs": 5.455765960784312,
+          "frame": 138570,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 918,
+          "cpuPercentiles": {
+            "p50Ms": 1.7999999523162842,
+            "p95Ms": 3.299999952316284,
+            "p99Ms": 3.899999976158142
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.376,
+            "p95Ms": 7.099392,
+            "p99Ms": 10.369024
+          }
+        }
+      },
+      {
+        "name": "M6 4K Ultra off",
+        "width": 3840,
+        "height": 2160,
+        "quality": "Ultra",
+        "settings": {
+          "decorationsEnabled": false
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 108.00108000848263,
+          "frameMs": 9.25916666686535,
+          "p50Ms": 11,
+          "p95Ms": 13.700000047683716,
+          "p99Ms": 17.600000023841858,
+          "cpuMs": 2.600000023841858,
+          "gpuMs": 10.564608,
+          "frame": 159390,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 46,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "Ultra",
+          "animation": "Gentle Breathing",
+          "draws": 0,
+          "triangles": 0,
+          "ornaments": 0,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 33.28690000000011,
+          "buildMs": 13.299999952316284,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 30,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 107.93477246354708,
+          "frameMs": 9.264854848679382,
+          "p50Ms": 11,
+          "p95Ms": 11.5,
+          "p99Ms": 16.899999976158142,
+          "cpuMs": 1.7807965427315062,
+          "gpuMs": 8.946536474074085,
+          "frame": 159384,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 46,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612,
+          "samples": 3238,
+          "gpuSamples": 540,
+          "cpuPercentiles": {
+            "p50Ms": 1.600000023841858,
+            "p95Ms": 2.899999976158142,
+            "p99Ms": 3.399999976158142
+          },
+          "gpuPercentiles": {
+            "p50Ms": 8.457216,
+            "p95Ms": 10.493952,
+            "p99Ms": 10.847232
+          }
+        }
+      },
+      {
+        "name": "M6 4K Ultra on",
+        "width": 3840,
+        "height": 2160,
+        "quality": "Ultra",
+        "settings": {
+          "decorationsEnabled": true
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 94.72687085035098,
+          "frameMs": 10.556666667262713,
+          "p50Ms": 11.100000023841858,
+          "p95Ms": 12.299999952316284,
+          "p99Ms": 16.699999928474426,
+          "cpuMs": 5.5,
+          "gpuMs": 10.964992,
+          "frame": 177570,
+          "calls": 209,
+          "triangles": 3115368,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "Ultra",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 157860,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 660,
+          "practicals": 3,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.3758000000001,
+          "buildMs": 13.299999952316284,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 50,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 94.9209936038631,
+          "frameMs": 10.535077247224496,
+          "p50Ms": 11.100000023841858,
+          "p95Ms": 12.600000023841858,
+          "p99Ms": 16.800000071525574,
+          "cpuMs": 2.7896805898312227,
+          "gpuMs": 10.16629786947369,
+          "frame": 177570,
+          "calls": 209,
+          "triangles": 3115368,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612,
+          "samples": 2848,
+          "gpuSamples": 475,
+          "cpuPercentiles": {
+            "p50Ms": 2.5,
+            "p95Ms": 4.5,
+            "p99Ms": 5.400000095367432
+          },
+          "gpuPercentiles": {
+            "p50Ms": 10.487808,
+            "p95Ms": 11.073536,
+            "p99Ms": 11.543552
+          }
+        }
+      },
+      {
+        "name": "Low portrait",
+        "quality": "Low",
+        "width": 390,
+        "height": 844,
+        "duration": 30,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.5,
+          "p95Ms": 6,
+          "p99Ms": 6.399999976158142,
+          "cpuMs": 1.7000000476837158,
+          "gpuMs": 5.157888,
+          "frame": 183371,
+          "calls": 147,
+          "triangles": 636012,
+          "points": 342,
+          "lines": 0,
+          "geometries": 113,
+          "textures": 15,
+          "width": 292,
+          "height": 633,
+          "dpr": 0.75
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "Low",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 46700,
+          "ornaments": 34,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 190,
+          "practicals": 0,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.26459000000187,
+          "buildMs": 11.5,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          292,
+          633
+        ],
+        "pose": {
+          "position": [
+            -6.897721025641027,
+            1.5910420512820516,
+            15.349384615384615
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.006562945241798675,
+            0.9769690233445658
+          ]
+        },
+        "programs": 66,
+        "glError": 0,
+        "hdr": false,
+        "timing": {
+          "fps": 179.77865191012734,
+          "frameMs": 5.562395698127202,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6,
+          "p99Ms": 7,
+          "cpuMs": 1.8714868372619087,
+          "gpuMs": 5.392496430570508,
+          "frame": 183371,
+          "calls": 147,
+          "triangles": 636012,
+          "points": 342,
+          "lines": 0,
+          "geometries": 113,
+          "textures": 15,
+          "width": 292,
+          "height": 633,
+          "dpr": 0.75,
+          "samples": 5393,
+          "gpuSamples": 929,
+          "cpuPercentiles": {
+            "p50Ms": 1.7999999523162842,
+            "p95Ms": 3,
+            "p99Ms": 3.5
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.453824,
+            "p95Ms": 5.894144,
+            "p99Ms": 6.483968
+          }
+        }
+      },
+      {
+        "name": "Medium",
+        "quality": "Medium",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.26501341933667,
+          "frameMs": 5.578333334128062,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6.699999928474426,
+          "p99Ms": 6.899999976158142,
+          "cpuMs": 1.0999999046325684,
+          "gpuMs": 5.4016,
+          "frame": 217920,
+          "calls": 189,
+          "triangles": 1283520,
+          "points": 672,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "Medium",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 71036,
+          "ornaments": 42,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 330,
+          "practicals": 1,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.2759000000019,
+          "buildMs": 10.600000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 80,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.00240003185738,
+          "frameMs": 5.555481481485897,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 6.700000047683716,
+          "p99Ms": 7,
+          "cpuMs": 2.003221625399753,
+          "gpuMs": 5.531028447284345,
+          "frame": 217914,
+          "calls": 189,
+          "triangles": 1283520,
+          "points": 672,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5400,
+          "gpuSamples": 939,
+          "cpuPercentiles": {
+            "p50Ms": 1.899999976158142,
+            "p95Ms": 3.100000023841858,
+            "p99Ms": 3.700000047683716
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.435392,
+            "p95Ms": 10.921984,
+            "p99Ms": 11.1872
+          }
+        }
+      },
+      {
+        "name": "Ornament macro",
+        "camera": "ornament",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 162.3376623271904,
+          "frameMs": 6.160000000397364,
+          "p50Ms": 5.600000023841858,
+          "p95Ms": 11.100000023841858,
+          "p99Ms": 11.399999976158142,
+          "cpuMs": 1.600000023841858,
+          "gpuMs": 11.80672,
+          "frame": 249354,
+          "calls": 117,
+          "triangles": 4856908,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.36490000000153,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            0.5752607962043434,
+            1.3474220603667337,
+            1.7870437148007698
+          ],
+          "target": [
+            0.4112615562447104,
+            1.2756432550189056,
+            1.2775812015620611
+          ],
+          "quaternion": [
+            -0.06580386491895056,
+            0.15474269632725152,
+            0.010330321156536025,
+            0.9857067686487211
+          ]
+        },
+        "programs": 72,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 163.57430013387625,
+          "frameMs": 6.11342979417645,
+          "p50Ms": 5.600000023841858,
+          "p95Ms": 11.100000023841858,
+          "p99Ms": 11.400000095367432,
+          "cpuMs": 1.7731866339113815,
+          "gpuMs": 5.822251230046943,
+          "frame": 249354,
+          "calls": 117,
+          "triangles": 4856908,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 4907,
+          "gpuSamples": 852,
+          "cpuPercentiles": {
+            "p50Ms": 1.6999999284744263,
+            "p95Ms": 2.899999976158142,
+            "p99Ms": 3.399999976158142
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.428224,
+            "p95Ms": 11.239424,
+            "p99Ms": 12.036096
+          }
+        }
+      },
+      {
+        "name": "Star close-up",
+        "camera": "star-front",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.5,
+          "p95Ms": 6.5,
+          "p99Ms": 6.899999976158142,
+          "cpuMs": 1.7999999523162842,
+          "gpuMs": 5.180416,
+          "frame": 283956,
+          "calls": 108,
+          "triangles": 2108290,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.26470000000184,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -0.26631820672071166,
+            4.733978671449348,
+            1.0985658273725558
+          ],
+          "target": [
+            -0.05741951733631124,
+            4.69,
+            -0.0009009588611304827
+          ],
+          "quaternion": [
+            -0.019550648339552747,
+            -0.093725052350138,
+            -0.0018408452550070728,
+            0.9954044394115461
+          ]
+        },
+        "programs": 72,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01080064775275,
+          "frameMs": 5.555222222231053,
+          "p50Ms": 5.5,
+          "p95Ms": 6.5,
+          "p99Ms": 6.900000095367432,
+          "cpuMs": 1.6152749491982759,
+          "gpuMs": 5.2695806631016024,
+          "frame": 283956,
+          "calls": 108,
+          "triangles": 2108290,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5400,
+          "gpuSamples": 935,
+          "cpuPercentiles": {
+            "p50Ms": 1.5999999046325684,
+            "p95Ms": 2.399999976158142,
+            "p99Ms": 2.799999952316284
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.451776,
+            "p95Ms": 8.313856,
+            "p99Ms": 10.056704
+          }
+        }
+      },
+      {
+        "name": "Fairy lights off",
+        "camera": "lights",
+        "settings": {
+          "fairyLightsEnabled": false
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 161.2036539546526,
+          "frameMs": 6.203333333134651,
+          "p50Ms": 5.600000023841858,
+          "p95Ms": 11.100000023841858,
+          "p99Ms": 11.899999976158142,
+          "cpuMs": 1.399999976158142,
+          "gpuMs": 5.4272,
+          "frame": 316380,
+          "calls": 107,
+          "triangles": 5361576,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 81,
+          "triangles": 55236,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.364700000001356,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            0.6005656972623734,
+            1.786561139693279,
+            1.8203773940077075
+          ],
+          "target": [
+            0.42354540688621173,
+            1.711330357468625,
+            1.2838103933442246
+          ],
+          "quaternion": [
+            -0.06529896882629481,
+            0.15831372988681736,
+            0.01049332457019619,
+            0.9851714052585018
+          ]
+        },
+        "programs": 83,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 167.8454062488086,
+          "frameMs": 5.9578633836283394,
+          "p50Ms": 5.600000023841858,
+          "p95Ms": 10.900000095367432,
+          "p99Ms": 11.300000071525574,
+          "cpuMs": 1.4687115346389037,
+          "gpuMs": 5.238469528134255,
+          "frame": 316380,
+          "calls": 107,
+          "triangles": 5361576,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5036,
+          "gpuSamples": 1013,
+          "cpuPercentiles": {
+            "p50Ms": 1.399999976158142,
+            "p95Ms": 2.3000000715255737,
+            "p99Ms": 2.799999952316284
+          },
+          "gpuPercentiles": {
+            "p50Ms": 4.79232,
+            "p95Ms": 6.552576,
+            "p99Ms": 11.70944
+          }
+        }
+      },
+      {
+        "name": "Fairy lights on",
+        "camera": "lights",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 159.85080592971016,
+          "frameMs": 6.255833332737287,
+          "p50Ms": 5.600000023841858,
+          "p95Ms": 11,
+          "p99Ms": 11.800000071525574,
+          "cpuMs": 1.7000000476837158,
+          "gpuMs": 6.221824,
+          "frame": 346722,
+          "calls": 110,
+          "triangles": 5419176,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.27580000000112,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            0.6005656972623734,
+            1.786561139693279,
+            1.8203773940077075
+          ],
+          "target": [
+            0.42354540688621173,
+            1.711330357468625,
+            1.2838103933442246
+          ],
+          "quaternion": [
+            -0.06529896882629481,
+            0.15831372988681736,
+            0.01049332457019619,
+            0.9851714052585018
+          ]
+        },
+        "programs": 83,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 157.83912076788693,
+          "frameMs": 6.335564941916823,
+          "p50Ms": 5.600000023841858,
+          "p95Ms": 11.100000023841858,
+          "p99Ms": 11.5,
+          "cpuMs": 1.6409417219409668,
+          "gpuMs": 5.889280628992631,
+          "frame": 346722,
+          "calls": 110,
+          "triangles": 5419176,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 4735,
+          "gpuSamples": 814,
+          "cpuPercentiles": {
+            "p50Ms": 1.5,
+            "p95Ms": 2.600000023841858,
+            "p99Ms": 3.100000023841858
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.426176,
+            "p95Ms": 10.687488,
+            "p99Ms": 11.364352
+          }
+        }
+      },
+      {
+        "name": "Practicals off",
+        "settings": {
+          "practicalLightsEnabled": false
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.5,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.5,
+          "gpuMs": 1.94048,
+          "frame": 381354,
+          "calls": 204,
+          "triangles": 2173028,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 0,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.375900000001195,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 89,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01206300741137,
+          "frameMs": 5.555183265461651,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.8564686279219211,
+          "gpuMs": 2.2785048736349434,
+          "frame": 381348,
+          "calls": 204,
+          "triangles": 2173028,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5402,
+          "gpuSamples": 2564,
+          "cpuPercentiles": {
+            "p50Ms": 1.6999999284744263,
+            "p95Ms": 3,
+            "p99Ms": 3.600000023841858
+          },
+          "gpuPercentiles": {
+            "p50Ms": 1.947648,
+            "p95Ms": 5.354496,
+            "p99Ms": 5.443584
+          }
+        }
+      },
+      {
+        "name": "Practicals on",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.5,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.7999999523162842,
+          "gpuMs": 2.0736,
+          "frame": 415974,
+          "calls": 204,
+          "triangles": 2173028,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.275800000000835,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 89,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01113196010544,
+          "frameMs": 5.555211997787018,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.8710847834620994,
+          "gpuMs": 2.3966739604497818,
+          "frame": 415968,
+          "calls": 204,
+          "triangles": 2173028,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 2579,
+          "cpuPercentiles": {
+            "p50Ms": 1.7000000476837158,
+            "p95Ms": 3,
+            "p99Ms": 3.5
+          },
+          "gpuPercentiles": {
+            "p50Ms": 2.096128,
+            "p95Ms": 5.348352,
+            "p99Ms": 5.599232
+          }
+        }
+      },
+      {
+        "name": "Gifts off",
+        "settings": {
+          "giftsEnabled": false
+        },
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1,
+          "gpuMs": 1.787904,
+          "frame": 450588,
+          "calls": 154,
+          "triangles": 2164908,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 34,
+          "triangles": 104716,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 33.270100000000724,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 89,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01233189461232,
+          "frameMs": 5.555174967598592,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.547186226678839,
+          "gpuMs": 2.1105628416988447,
+          "frame": 450588,
+          "calls": 154,
+          "triangles": 2164908,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 1813,
+          "cpuPercentiles": {
+            "p50Ms": 1.399999976158142,
+            "p95Ms": 2.5999999046325684,
+            "p99Ms": 3.0999999046325684
+          },
+          "gpuPercentiles": {
+            "p50Ms": 2.044928,
+            "p95Ms": 2.33984,
+            "p99Ms": 5.455872
+          }
+        }
+      },
+      {
+        "name": "Gifts on",
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.700000047683716,
+          "cpuMs": 1.899999976158142,
+          "gpuMs": 2.707456,
+          "frame": 485214,
+          "calls": 204,
+          "triangles": 2173028,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.27580000000073,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 89,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01173192535921,
+          "frameMs": 5.555193482692806,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.8480932991931016,
+          "gpuMs": 2.290500785388124,
+          "frame": 485208,
+          "calls": 204,
+          "triangles": 2173028,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 119,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 1752,
+          "cpuPercentiles": {
+            "p50Ms": 1.6999999284744263,
+            "p95Ms": 3,
+            "p99Ms": 3.600000023841858
+          },
+          "gpuPercentiles": {
+            "p50Ms": 2.072576,
+            "p95Ms": 5.435392,
+            "p99Ms": 5.476352
+          }
+        }
+      },
+      {
+        "name": "Repeat gift animation",
+        "camera": "open-gift",
+        "gifts": true,
+        "duration": 30,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.91004497751123,
+          "frameMs": 5.558333333333334,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 2.100000023841858,
+          "gpuMs": 2.420736,
+          "frame": 519828,
+          "calls": 96,
+          "triangles": 3815968,
+          "points": 1068,
+          "lines": 0,
+          "geometries": 121,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 85,
+          "triangles": 112838,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 33.270200000000685,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0.04678611722041883,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -0.2720397342209116,
+            0.8762148615768246,
+            2.0557763012272865
+          ],
+          "target": [
+            -0.10000000000000002,
+            0.42699999999999994,
+            1.1
+          ],
+          "quaternion": [
+            -0.21408542903575806,
+            -0.08685038427514678,
+            -0.019114098577010952,
+            0.9727584957539168
+          ]
+        },
+        "programs": 90,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01113196082068,
+          "frameMs": 5.555211997764946,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.525397999800386,
+          "gpuMs": 2.610812462492946,
+          "frame": 519822,
+          "calls": 96,
+          "triangles": 3815968,
+          "points": 1068,
+          "lines": 0,
+          "geometries": 121,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 5401,
+          "gpuSamples": 1773,
+          "cpuPercentiles": {
+            "p50Ms": 1.399999976158142,
+            "p95Ms": 2.5,
+            "p99Ms": 3
+          },
+          "gpuPercentiles": {
+            "p50Ms": 2.449408,
+            "p95Ms": 2.793472,
+            "p99Ms": 5.49888
+          }
+        }
+      },
+      {
+        "name": "Sustained orbit",
+        "duration": 300,
+        "camera": "decorated",
+        "orbit": true,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 175.43859649122805,
+          "frameMs": 5.7,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 6,
+          "cpuMs": 2,
+          "gpuMs": 2.167808,
+          "frame": 846060,
+          "calls": 204,
+          "triangles": 2081208,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 121,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 85,
+          "triangles": 112838,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 303.27060000005775,
+          "buildMs": 16.100000023841858,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 1,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -8.635657169569505,
+            1.6830999999994591,
+            -11.894555606737903
+          ],
+          "target": [
+            0.99,
+            2.54,
+            -2.05
+          ],
+          "quaternion": [
+            -0.011729676454750019,
+            0.925568873614743,
+            -0.028774368550129728,
+            -0.37730188258255987
+          ]
+        },
+        "programs": 90,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.0108400505726,
+          "frameMs": 5.555221006240836,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.799999952316284,
+          "cpuMs": 1.9449614846377927,
+          "gpuMs": 2.6424252364920635,
+          "frame": 846054,
+          "calls": 204,
+          "triangles": 2081208,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 121,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 54003,
+          "gpuSamples": 16990,
+          "cpuPercentiles": {
+            "p50Ms": 1.7000000476837158,
+            "p95Ms": 3.200000047683716,
+            "p99Ms": 3.8000000715255737
+          },
+          "gpuPercentiles": {
+            "p50Ms": 2.245632,
+            "p95Ms": 5.462016,
+            "p99Ms": 5.685248
+          }
+        }
+      }
+    ],
+    "stability": {
+      "loops": [
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 45,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 45,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 45,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 45,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 45,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        }
+      ],
+      "before": {
+        "geometries": 120,
+        "textures": 22,
+        "programs": 45,
+        "pickables": 8,
+        "signature": "m6-0777a0dc",
+        "glError": 0
+      },
+      "after": {
+        "geometries": 119,
+        "textures": 22,
+        "programs": 35,
+        "pickables": 8,
+        "signature": "m6-0777a0dc",
+        "glError": 0
+      },
+      "posePreserved": true,
+      "giftPreserved": true
+    },
+    "completionNote": "Each timing window and the 300-second orbit finished. Closing the restored scene then logged INVALID_OPERATION from an old GL object. The later recoveryOnly section records verification of the fix."
+  },
+  "recoveryOnly": {
+    "collectedAt": "2026-12-05T03:57:17.206Z",
+    "sourceCommit": "b7ac5bbf7d345ae913c2aa7a19116409088efc77e269564037bdc3724041a12e",
+    "platform": "win32 10.0.26300",
+    "browser": "158.0.4370.45",
+    "system": [
+      {
+        "Name": "OrayIddDriver Device",
+        "DriverVersion": "17.50.19.949",
+        "CurrentRefreshRate": null,
+        "CurrentHorizontalResolution": null,
+        "CurrentVerticalResolution": null
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 4060 Ti",
+        "DriverVersion": "32.0.16.2140",
+        "CurrentRefreshRate": 59,
+        "CurrentHorizontalResolution": 2048,
+        "CurrentVerticalResolution": 1536
+      }
+    ],
+    "seconds": 30,
+    "measurement": "Observed browser engine cadence with normal launch flags",
+    "baselineCommit": "fd1194d5ab37c0e248fa8b1a62da8db8580466799adb78d727307d917431a33a",
+    "results": [],
+    "stability": {
+      "loops": [
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 43,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 43,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 43,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 43,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        },
+        {
+          "geometries": 120,
+          "textures": 22,
+          "programs": 43,
+          "pickables": 8,
+          "signature": "m6-0777a0dc",
+          "glError": 0
+        }
+      ],
+      "before": {
+        "geometries": 120,
+        "textures": 22,
+        "programs": 43,
+        "pickables": 8,
+        "signature": "m6-0777a0dc",
+        "glError": 0
+      },
+      "after": {
+        "geometries": 119,
+        "textures": 22,
+        "programs": 35,
+        "pickables": 8,
+        "signature": "m6-0777a0dc",
+        "glError": 0
+      },
+      "posePreserved": true,
+      "giftPreserved": true
+    }
+  },
+  "matchedOnly": {
+    "collectedAt": "2026-12-05T04:00:33.198Z",
+    "sourceCommit": "b7ac5bbf7d345ae913c2aa7a19116409088efc77e269564037bdc3724041a12e",
+    "platform": "win32 10.0.26300",
+    "browser": "158.0.4370.45",
+    "system": [
+      {
+        "Name": "OrayIddDriver Device",
+        "DriverVersion": "17.50.19.949",
+        "CurrentRefreshRate": null,
+        "CurrentHorizontalResolution": null,
+        "CurrentVerticalResolution": null
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 4060 Ti",
+        "DriverVersion": "32.0.16.2140",
+        "CurrentRefreshRate": 59,
+        "CurrentHorizontalResolution": 2048,
+        "CurrentVerticalResolution": 1536
+      }
+    ],
+    "seconds": 10,
+    "measurement": "Observed browser engine cadence with normal launch flags",
+    "baselineCommit": "fd1194d5ab37c0e248fa8b1a62da8db8580466799adb78d727307d917431a33a",
+    "results": [
+      {
+        "name": "M5 1080p High",
+        "duration": 10,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.91004497751123,
+          "frameMs": 5.558333333333334,
+          "p95Ms": 5.800000071525574,
+          "p99Ms": 6.300000071525574,
+          "cpuMs": 1.1999999284744263,
+          "gpuMs": 5.46304,
+          "frame": 13026,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": null,
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 23,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01440115123373,
+          "frameMs": 5.555111111137602,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6,
+          "cpuMs": 1.3439755701211213,
+          "gpuMs": 5.406021351170569,
+          "frame": 13020,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 1800,
+          "gpuSamples": 299
+        }
+      },
+      {
+        "name": "M5 1440p High",
+        "width": 2560,
+        "height": 1440,
+        "duration": 10,
+        "warmupSeconds": 2,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.99100046928746,
+          "frameMs": 5.555833332737287,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 6.100000023841858,
+          "cpuMs": 1.5,
+          "gpuMs": 5.317632,
+          "frame": 26052,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": null,
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 23,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 179.910794645963,
+          "frameMs": 5.558310172370966,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 5.900000095367432,
+          "cpuMs": 1.2460555558072197,
+          "gpuMs": 5.347067719063545,
+          "frame": 26046,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 1799,
+          "gpuSamples": 299
+        }
+      },
+      {
+        "name": "M5 4K Ultra",
+        "width": 3840,
+        "height": 2160,
+        "quality": "Ultra",
+        "duration": 10,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 108.55798806096276,
+          "frameMs": 9.211666666467984,
+          "p95Ms": 11.5,
+          "p99Ms": 12.300000071525574,
+          "cpuMs": 1.100000023841858,
+          "gpuMs": 8.339456,
+          "frame": 33852,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": null,
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 25,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 106.6488085723938,
+          "frameMs": 9.376569821885957,
+          "p95Ms": 11.400000095367432,
+          "p99Ms": 13.800000071525574,
+          "cpuMs": 1.7915730350249714,
+          "gpuMs": 8.874255909604518,
+          "frame": 33852,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 45,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612,
+          "samples": 1067,
+          "gpuSamples": 177
+        }
+      },
+      {
+        "name": "M6 1080p High off",
+        "settings": {
+          "decorationsEnabled": false
+        },
+        "duration": 10,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.800000071525574,
+          "p99Ms": 6,
+          "cpuMs": 1.2000000476837158,
+          "gpuMs": 5.303296,
+          "frame": 13074,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 0,
+          "triangles": 0,
+          "ornaments": 0,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 13.277070000000082,
+          "buildMs": 27.5,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 45,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01260088292017,
+          "frameMs": 5.555166666640176,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 5.899999976158142,
+          "cpuMs": 1.5131593559398577,
+          "gpuMs": 5.397872213333331,
+          "frame": 13074,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 1800,
+          "gpuSamples": 300,
+          "cpuPercentiles": {
+            "p50Ms": 1.5,
+            "p95Ms": 2.200000047683716,
+            "p99Ms": 2.5999999046325684
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.443584,
+            "p95Ms": 5.489664,
+            "p99Ms": 5.967872
+          }
+        }
+      },
+      {
+        "name": "M6 1080p High on",
+        "settings": {
+          "decorationsEnabled": true
+        },
+        "duration": 10,
+        "warmupSeconds": 2,
+        "width": 1920,
+        "height": 1080,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.58695000215002,
+          "frameMs": 5.568333333730697,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 6.200000047683716,
+          "cpuMs": 2.5,
+          "gpuMs": 4.897792,
+          "frame": 26124,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 13.305199999999973,
+          "buildMs": 27.5,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 47,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.00919025789747,
+          "frameMs": 5.555271920102021,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.899999976158142,
+          "cpuMs": 1.9574597913955756,
+          "gpuMs": 2.8700524791929345,
+          "frame": 26118,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1.0000000149011612,
+          "samples": 1802,
+          "gpuSamples": 793,
+          "cpuPercentiles": {
+            "p50Ms": 1.7000000476837158,
+            "p95Ms": 3.399999976158142,
+            "p99Ms": 3.799999952316284
+          },
+          "gpuPercentiles": {
+            "p50Ms": 2.0224,
+            "p95Ms": 5.449728,
+            "p99Ms": 5.669888
+          }
+        }
+      },
+      {
+        "name": "M6 1440p High off",
+        "width": 2560,
+        "height": 1440,
+        "settings": {
+          "decorationsEnabled": false
+        },
+        "duration": 10,
+        "warmupSeconds": 2,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 180.0180017937414,
+          "frameMs": 5.555000000198683,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.700000047683716,
+          "p99Ms": 5.800000071525574,
+          "cpuMs": 1.899999976158142,
+          "gpuMs": 5.398528,
+          "frame": 39168,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 0,
+          "triangles": 0,
+          "ornaments": 0,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 13.265899999999752,
+          "buildMs": 27.5,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 47,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 180.01080064846806,
+          "frameMs": 5.555222222208977,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6,
+          "cpuMs": 1.5019988885923996,
+          "gpuMs": 5.32522006688963,
+          "frame": 39162,
+          "calls": 119,
+          "triangles": 1841928,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 1800,
+          "gpuSamples": 299,
+          "cpuPercentiles": {
+            "p50Ms": 1.399999976158142,
+            "p95Ms": 2.299999952316284,
+            "p99Ms": 2.8000000715255737
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.357568,
+            "p95Ms": 5.454848,
+            "p99Ms": 6.039552
+          }
+        }
+      },
+      {
+        "name": "M6 1440p High on",
+        "width": 2560,
+        "height": 1440,
+        "settings": {
+          "decorationsEnabled": true
+        },
+        "duration": 10,
+        "warmupSeconds": 2,
+        "quality": "High",
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 179.96400721142973,
+          "frameMs": 5.556666666269303,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6.199999928474426,
+          "cpuMs": 1.7000000476837158,
+          "gpuMs": 5.298176,
+          "frame": 52182,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "High",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 112836,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 500,
+          "practicals": 2,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 13.277099999999761,
+          "buildMs": 27.5,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          2560,
+          1440
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 47,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 179.91439315273908,
+          "frameMs": 5.558198999404377,
+          "p50Ms": 5.599999904632568,
+          "p95Ms": 5.799999952316284,
+          "p99Ms": 6,
+          "cpuMs": 2.2483888892994988,
+          "gpuMs": 5.3609105551839455,
+          "frame": 52176,
+          "calls": 204,
+          "triangles": 1954766,
+          "points": 1034,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 2560,
+          "height": 1440,
+          "dpr": 1.0000000149011612,
+          "samples": 1799,
+          "gpuSamples": 299,
+          "cpuPercentiles": {
+            "p50Ms": 2.100000023841858,
+            "p95Ms": 3.5,
+            "p99Ms": 4
+          },
+          "gpuPercentiles": {
+            "p50Ms": 5.372928,
+            "p95Ms": 5.45792,
+            "p99Ms": 5.878784
+          }
+        }
+      },
+      {
+        "name": "M6 4K Ultra off",
+        "width": 3840,
+        "height": 2160,
+        "quality": "Ultra",
+        "settings": {
+          "decorationsEnabled": false
+        },
+        "duration": 10,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 106.91375623890683,
+          "frameMs": 9.353333333134652,
+          "p50Ms": 11.099999904632568,
+          "p95Ms": 11.399999976158142,
+          "p99Ms": 11.800000071525574,
+          "cpuMs": 2.600000023841858,
+          "gpuMs": 8.45312,
+          "frame": 60072,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 46,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "Ultra",
+          "animation": "Gentle Breathing",
+          "draws": 0,
+          "triangles": 0,
+          "ornaments": 0,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 0,
+          "practicals": 0,
+          "gifts": 0,
+          "pickables": 0,
+          "time": 13.299400000000016,
+          "buildMs": 16.299999952316284,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 30,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 107.88564122133427,
+          "frameMs": 9.26907407398577,
+          "p50Ms": 11,
+          "p95Ms": 11.399999976158142,
+          "p99Ms": 11.800000071525574,
+          "cpuMs": 1.897132284325874,
+          "gpuMs": 9.02317336312849,
+          "frame": 60072,
+          "calls": 124,
+          "triangles": 2957506,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 46,
+          "textures": 16,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612,
+          "samples": 1080,
+          "gpuSamples": 179,
+          "cpuPercentiles": {
+            "p50Ms": 1.7999999523162842,
+            "p95Ms": 3,
+            "p99Ms": 3.700000047683716
+          },
+          "gpuPercentiles": {
+            "p50Ms": 8.544256,
+            "p95Ms": 10.537984,
+            "p99Ms": 10.802176
+          }
+        }
+      },
+      {
+        "name": "M6 4K Ultra on",
+        "width": 3840,
+        "height": 2160,
+        "quality": "Ultra",
+        "settings": {
+          "decorationsEnabled": true
+        },
+        "duration": 10,
+        "warmupSeconds": 2,
+        "renderer": {
+          "webgl2": true,
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384,
+          "maxRenderbufferSize": 16384,
+          "maxVertexAttribs": 16,
+          "maxSamples": 8,
+          "hdr": true,
+          "hdrSamples": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "extensions": {
+            "colorFloat": true,
+            "colorHalfFloat": true,
+            "timerQuery": true
+          }
+        },
+        "stats": {
+          "fps": 92.69988412514485,
+          "frameMs": 10.7875,
+          "p50Ms": 11.100000023841858,
+          "p95Ms": 11.399999976158142,
+          "p99Ms": 11.699999928474426,
+          "cpuMs": 3.8000000715255737,
+          "gpuMs": 10.891264,
+          "frame": 66852,
+          "calls": 209,
+          "triangles": 3115368,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612
+        },
+        "decorations": {
+          "seed": 20261206,
+          "signature": "m6-0777a0dc",
+          "theme": "Classic Christmas",
+          "quality": "Ultra",
+          "animation": "Gentle Breathing",
+          "draws": 84,
+          "triangles": 157860,
+          "ornaments": 48,
+          "valid": 48,
+          "rejected": 7,
+          "collisions": 6,
+          "bulbs": 660,
+          "practicals": 3,
+          "gifts": 10,
+          "pickables": 8,
+          "time": 13.377200000000025,
+          "buildMs": 16.299999952316284,
+          "giftStates": {
+            "gift-0": 0,
+            "gift-1": 0,
+            "gift-2": 0,
+            "gift-3": 0,
+            "gift-4": 0,
+            "gift-5": 0,
+            "gift-6": 0,
+            "gift-7": 0,
+            "gift-8": 0,
+            "gift-9": 0
+          }
+        },
+        "drawingBuffer": [
+          3840,
+          2160
+        ],
+        "pose": {
+          "position": [
+            -4.45,
+            1.9600000000000002,
+            9.95
+          ],
+          "target": [
+            0.9900000000000002,
+            2.78,
+            -2.05
+          ],
+          "quaternion": [
+            0.03037231214354554,
+            -0.21110655563002623,
+            0.0065629452417986745,
+            0.9769690233445658
+          ]
+        },
+        "programs": 50,
+        "glError": 0,
+        "hdr": true,
+        "timing": {
+          "fps": 93.65900517281227,
+          "frameMs": 10.677029914580858,
+          "p50Ms": 11.100000023841858,
+          "p95Ms": 11.399999976158142,
+          "p99Ms": 11.600000023841858,
+          "cpuMs": 2.8673425819983223,
+          "gpuMs": 10.294873187096776,
+          "frame": 66846,
+          "calls": 209,
+          "triangles": 3115368,
+          "points": 1398,
+          "lines": 0,
+          "geometries": 118,
+          "textures": 22,
+          "width": 3840,
+          "height": 2160,
+          "dpr": 1.0000000149011612,
+          "samples": 936,
+          "gpuSamples": 155,
+          "cpuPercentiles": {
+            "p50Ms": 2.5,
+            "p95Ms": 4.899999976158142,
+            "p99Ms": 5.899999976158142
+          },
+          "gpuPercentiles": {
+            "p50Ms": 10.54208,
+            "p95Ms": 11.17184,
+            "p99Ms": 11.355136
+          }
+        }
+      }
+    ],
+    "stability": null
+  }
+}

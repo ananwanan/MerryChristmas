@@ -1,5 +1,7 @@
 import { Engine } from '../core/Engine';
 import { lightingPresets } from '../renderer/lighting/LightingPreset';
+import { decorationCameras } from '../scene/decorations/DecorationSystem';
+import { decorationThemes, lightAnimations } from '../scene/decorations/DecorationTheme';
 import { environmentCameraPresets } from '../scene/environment/EnvironmentCamera';
 import type { EnvironmentConfig } from '../scene/environment/EnvironmentConfig';
 import type { SceneFactories } from '../scene/SceneManager';
@@ -48,12 +50,15 @@ export class Application {
     const requested = this.params.get('scene');
     this.sceneId = requested === 'lab' || requested === 'tree' || requested === 'winter' ? requested : this.captureMode ? 'lab' : 'winter';
     this.settings = new SettingsManager(!this.captureMode);
+    if (this.captureMode && this.params.get('decorations') === 'off') this.settings.update({ decorationsEnabled: false });
     const captureQuality = this.params.get('quality');
     if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
     this.form = root.querySelector('form')!;
     this.form.querySelector('select[name="lightingPreset"]')!.replaceChildren(
       ...Object.keys(lightingPresets).map((preset) => new Option(preset)),
     );
+    this.form.querySelector('select[name="decorationTheme"]')!.replaceChildren(...decorationThemes.map(value => new Option(value)));
+    this.form.querySelector('select[name="fairyLightAnimation"]')!.replaceChildren(...lightAnimations.map(value => new Option(value)));
     this.panel = root.querySelector('#lab-panel')!;
     this.message = root.querySelector('#render-status')!;
     this.retry = root.querySelector('#retry')!;
@@ -62,6 +67,42 @@ export class Application {
     this.treeDebug = root.querySelector('#tree-debug')!;
     this.debug = new DebugPanel(root.querySelector('#statistics')!);
     const options = { signal: this.listeners.signal };
+    let press: { id: number; x: number; y: number } | undefined;
+    const giftAt = (event: PointerEvent) => {
+      const engine = this.engine;
+      const scene = engine?.scenes.current;
+      if (!(scene instanceof ChristmasTreeScene) || !engine || !(event.target instanceof HTMLCanvasElement)) return;
+      const bounds = event.target.getBoundingClientRect();
+      return scene.decorations?.pick((event.clientX - bounds.left) / bounds.width * 2 - 1,
+        1 - (event.clientY - bounds.top) / bounds.height * 2, engine.camera.camera);
+    };
+    root.addEventListener('pointerdown', event => {
+      if (event.target instanceof HTMLCanvasElement && event.isPrimary && event.button === 0) {
+        press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      }
+    }, options);
+    root.addEventListener('pointermove', event => {
+      const scene = this.engine?.scenes.current;
+      if (press || !(scene instanceof ChristmasTreeScene)) return;
+      const id = giftAt(event);
+      const changed = scene.decorations?.hover(id);
+      const canvas = root.querySelector('canvas')!;
+      canvas.style.cursor = id ? 'pointer' : '';
+      if (changed) this.engine?.requestRender();
+    }, options);
+    root.addEventListener('pointerup', event => {
+      const start = press;
+      press = undefined;
+      if (start?.id !== event.pointerId || Math.hypot(start.x - event.clientX, start.y - event.clientY) > 6) return;
+      const id = giftAt(event);
+      if (id) this.toggleGift(id);
+    }, options);
+    root.addEventListener('pointerleave', () => {
+      const scene = this.engine?.scenes.current;
+      if (scene instanceof ChristmasTreeScene && scene.decorations?.hover(undefined)) this.engine?.requestRender();
+      root.querySelector('canvas')!.style.cursor = '';
+    }, options);
+    root.addEventListener('pointercancel', () => { press = undefined; }, options);
     root.querySelector('#reset-camera')!.addEventListener('click', () => {
       this.engine?.resetCamera();
       this.syncTreeControls();
@@ -169,6 +210,11 @@ export class Application {
             this.treeScene.configureEnvironment(patch, force);
             engine.configure(this.settings.current);
           },
+          gift: id => this.toggleGift(id),
+          lightSequence: progress => {
+            this.treeScene.decorations?.setLightingSequence(progress);
+            engine.requestRender();
+          },
           ready: () => this.sceneId !== 'lab' ? this.treeScene.settled() : Promise.resolve(),
         };
         engine.capture(0);
@@ -180,6 +226,19 @@ export class Application {
       this.showStatus('The 3D scene could not start. Try a browser with WebGL 2 enabled.', true);
       console.warn('3D scene initialization failed', error);
     }
+  }
+
+  private toggleGift(id: string) {
+    const scene = this.engine?.scenes.current;
+    if (!(scene instanceof ChristmasTreeScene)) return;
+    const event = scene.decorations?.toggleGift(id, this.motion.matches && !this.captureMode);
+    if (!event) return;
+    const greeting = this.root.querySelector<HTMLElement>('#gift-greeting')!;
+    greeting.textContent = event.opened ? event.greeting : '';
+    greeting.hidden = !event.opened;
+    this.root.dispatchEvent(new CustomEvent('christmas-gift', { detail: event, bubbles: true }));
+    this.engine?.requestRender();
+    return event;
   }
 
   private showStatus(message: string, failed = false) {
@@ -214,6 +273,11 @@ export class Application {
     this.form.querySelector<HTMLElement>('[data-particle-debug]')!.hidden = !settings.debug;
     this.treeDebug.hidden = this.sceneId === 'lab' || !settings.debug;
     this.form.querySelector<HTMLElement>('[data-environment-settings]')!.hidden = this.sceneId !== 'winter' || !settings.debug;
+    this.form.querySelector<HTMLElement>('[data-decoration-settings]')!.hidden = this.sceneId !== 'winter';
+    this.form.querySelector<HTMLElement>('[data-decoration-debug]')!.hidden = !settings.debug;
+    if (this.sceneId !== 'winter' || !settings.decorationsEnabled || !settings.giftsEnabled || !settings.environmentEnabled) {
+      this.root.querySelector<HTMLElement>('#gift-greeting')!.hidden = true;
+    }
     this.syncCameraOptions();
     this.refreshDebug(true);
   }
@@ -261,10 +325,10 @@ export class Application {
 
   private syncCameraOptions() {
     const profile = this.engine?.scenes.current?.cameraProfile;
-    const options = { ...environmentCameraPresets, ...treeCameraPresets };
-    const names = this.sceneId === 'winter' && this.settings.current.environmentEnabled
+    const options: Record<string, string> = { ...environmentCameraPresets, ...treeCameraPresets, ...decorationCameras };
+    const names = profile ? Object.keys(profile.presets) : this.sceneId === 'winter' && this.settings.current.environmentEnabled
       ? Object.keys(options) : Object.keys(treeCameraPresets);
-    if (this.treeCamera.options.length !== names.length) {
+    if (Array.from(this.treeCamera.options, option => option.value).join() !== names.join()) {
       this.treeCamera.replaceChildren(...names.map(id => new Option(options[id as keyof typeof options], id)));
     }
     if (profile && this.engine) this.treeCamera.value = this.engine.camera.presetName;
@@ -287,6 +351,8 @@ declare global {
       treeOptions(patch: Partial<Omit<TreeConfig, 'quality'>>, force?: boolean): Promise<void>;
       treeDebug(patch: Partial<TreeDebugOptions>): void;
       environmentOptions(patch?: Partial<EnvironmentConfig>, force?: boolean): void;
+      gift(id: string): { id: string; opened: boolean; greeting: string } | undefined;
+      lightSequence(progress: number): void;
       ready(): Promise<void>;
     };
   }

@@ -83,6 +83,7 @@ export class RenderStatistics {
     return {
       fps: average ? 1000 / average : null,
       frameMs: average,
+      p50Ms: percentile(sorted, 0.50),
       p95Ms: percentile(sorted, 0.95),
       p99Ms: percentile(sorted, 0.99),
       cpuMs: this.cpu, gpuMs: this.gpu ?? null,
@@ -99,11 +100,17 @@ export class RenderStatistics {
     if (!capture) throw new Error('No frame sample is running');
     const intervals = capture.intervals.sort((a, b) => a - b);
     const frameMs = mean(intervals);
+    const cpu = capture.cpu.sort((a, b) => a - b);
+    const gpu = capture.gpu.sort((a, b) => a - b);
+    const distribution = (sorted: readonly number[]) => ({
+      p50Ms: percentile(sorted, 0.50), p95Ms: percentile(sorted, 0.95), p99Ms: percentile(sorted, 0.99),
+    });
     return {
       ...this.snapshot(), samples: intervals.length, gpuSamples: capture.gpu.length,
       fps: frameMs && 1000 / frameMs, frameMs,
-      p95Ms: percentile(intervals, 0.95), p99Ms: percentile(intervals, 0.99),
-      cpuMs: mean(capture.cpu), gpuMs: mean(capture.gpu),
+      ...distribution(intervals),
+      cpuMs: mean(cpu), gpuMs: mean(gpu),
+      cpuPercentiles: distribution(cpu), gpuPercentiles: distribution(gpu),
     };
   }
 

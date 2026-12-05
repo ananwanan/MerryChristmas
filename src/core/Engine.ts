@@ -166,6 +166,11 @@ export class Engine {
     if (this.loop.time.paused) this.drawCurrent();
   }
 
+  requestRender() {
+    this.needsDraw = true;
+    if (this.loop.time.paused || this.loop.time.timeScale === 0) this.drawCurrent();
+  }
+
   private drawCurrent() { this.draw(0, this.loop.time.elapsedTime, true); }
 
   private draw(delta: number, elapsed: number, force: boolean) {

@@ -43,3 +43,14 @@ Snow density scales each tier's snow counts, with 0.85 as the default. Allocatio
 | Ultra | 224 | 1,000 | 125 m | 31 / 58 m | 1,350 | 3 | 48 |
 
 Forest thresholds apply to spatial region centers with hysteresis. Active counts vary with camera coverage and the instance budget. Low retains the ground, three forest species, cottage, lantern pools, smoke, moon and starfield. It uses the simplified cabin log profiles and cloth folds, the direct path and two forest LODs. Higher tiers use rounded logs and more detailed roof snow. The static scene is generated with the same layout at all four tiers.
+
+## M6 decorations
+
+| Tier | Ornament capacity | Bulbs | Local light spill | Body segments | Paper resolution | Gift burst |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | 34 | 190 | 0 | 12 | 128² | 12 |
+| Medium | 42 | 330 | 1 | 16 | 128² | 22 |
+| High | 112 | 500 | 2 | 22 | 256² | 34 |
+| Ultra | 160 | 660 | 3 | 28 | 256² | 48 |
+
+Actual ornament counts depend on the generated branch attachments. All tiers retain the main gift arrangement, topper and props. Higher tiers increase bevel and ribbon resolution and enable gift shadow casting. The local lights are unshadowed and never follow the camera.

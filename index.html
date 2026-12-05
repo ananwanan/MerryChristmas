@@ -16,6 +16,7 @@
         <p data-lab hidden>A Little Magic for the Winter Night.</p>
       </header>
       <div class="status">
+        <p id="gift-greeting" role="status" hidden></p>
         <p id="render-status" role="status" hidden></p>
         <button id="retry" type="button" hidden>Restart renderer</button>
       </div>
@@ -104,6 +105,21 @@
                 <label>Lanterns <input name="lanternsEnabled" type="checkbox"></label>
               </fieldset>
               <button id="reset-settings" type="button">Restore defaults</button>
+              <details class="advanced" data-decoration-settings hidden>
+                <summary>Christmas decorations</summary>
+                <label><input type="checkbox" name="decorationsEnabled"> Decorations</label>
+                <label>Theme <select name="decorationTheme"></select></label>
+                <label>Arrangement seed <input type="number" name="decorationSeed" min="0" max="4294967295" step="1"></label>
+                <label><input type="checkbox" name="ornamentsEnabled"> Ornaments</label>
+                <label><input type="checkbox" name="fairyLightsEnabled"> Fairy lights</label>
+                <label>Light animation <select name="fairyLightAnimation"></select></label>
+                <label>Light intensity <input type="range" name="fairyLightIntensity" min="0" max="2" step="0.05"></label>
+                <label><input type="checkbox" name="practicalLightsEnabled"> Local light spill</label>
+                <label><input type="checkbox" name="starEnabled"> Star</label>
+                <label><input type="checkbox" name="giftsEnabled"> Gifts</label>
+                <label><input type="checkbox" name="propsEnabled"> Christmas props</label>
+                <label data-decoration-debug hidden><input type="checkbox" name="decorationBounds"> Ornament clearance</label>
+              </details>
             </form>
             <form id="tree-options" data-tree>
               <fieldset>

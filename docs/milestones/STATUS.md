@@ -10,7 +10,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M3 | Materials, lighting and post-processing | Implementation Complete, Local Acceptance Passed, desktop Hardware Verified, Visual Review Passed, CI Passed |
 | M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed, [CI Passed](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783) |
 | M5 | Cinematic winter environment | Implementation Complete, Local Acceptance Passed, Visual Review Passed, RTX 4060 Ti Hardware Verified |
-| M6 | Christmas decorations | Pending |
+| M6 | Christmas decorations | Implemented, visual review and RTX 4060 Ti evidence recorded |
 | M7 | Animated tuxedo cat | Pending |
 | M8 | Cinematic camera and timeline | Pending |
 | M9 | Music and sound effects | Pending |
@@ -73,3 +73,10 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - Local Playwright acceptance covers 44 checks, including seven M5 tests. Two existing quiet-tree checks use the explicit Tree Only entry.
 - [RTX 4060 Ti measurements](../validation/m5-rtx4060ti.json) cover the matched M4 baseline, all four tiers, real 4K, effect pairs, a 300-second orbit, resource cycling and pixel-matched graphics recovery. Physical mobile is **Not Run**.
 - [Overview](../screenshots/m5-overview.png) · [Matched M4 comparison](../screenshots/m5-m4-comparison.png) · [Orbit](../screenshots/m5-environment-orbit.webp) · [Feature branch CI](https://github.com/ananwanan/MerryChristmas/actions/workflows/ci.yml?query=branch%3Afeat%2Fm5-winter-world).
+
+
+## M6 evidence
+
+- The default Winter Scene adds seeded ornaments, fairy lights, a gold topper, procedural gifts and foreground props. [Implementation and verification](M6.md).
+- The 11 focused M6 checks passed locally. [Feature PR and current checks](https://github.com/ananwanan/MerryChristmas/pull/8).
+- [Matched M5 comparison](../screenshots/m6-m5-comparison.png) · [Orbit](../screenshots/m6-orbit.webp) · [RTX 4060 Ti timings and recovery](../validation/m6-rtx4060ti.json).

@@ -4,6 +4,7 @@ import { renderViews, type RenderView } from '../renderer/RenderView';
 
 import { particleViews, type ParticleView } from '../particles/ParticleData';
 import { defaultEnvironmentConfig } from '../scene/environment/EnvironmentConfig';
+import { decorationThemes, lightAnimations, type DecorationTheme, type LightAnimation } from '../scene/decorations/DecorationTheme';
 import { windPresets } from '../particles/WindField';
 
 const key = 'merrychristmas.settings';
@@ -23,6 +24,10 @@ const defaults = {
   chimneySmoke: true, starsEnabled: true, moonEnabled: true, auroraEnabled: true,
   auroraIntensity: defaultEnvironmentConfig.auroraIntensity, cloudEnabled: true,
   fogDensity: defaultEnvironmentConfig.fogDensity, lanternsEnabled: true,
+  decorationsEnabled: true, decorationSeed: 20261206, decorationTheme: 'Classic Christmas' as DecorationTheme,
+  ornamentsEnabled: true, fairyLightsEnabled: true, fairyLightAnimation: 'Gentle Breathing' as LightAnimation,
+  fairyLightIntensity: 1, practicalLightsEnabled: true, starEnabled: true, giftsEnabled: true, propsEnabled: true,
+  decorationBounds: false,
 };
 export type Settings = typeof defaults;
 
@@ -71,6 +76,13 @@ export function validateSettings(value: unknown): Settings {
     starsEnabled: toggle('starsEnabled'), moonEnabled: toggle('moonEnabled'), auroraEnabled: toggle('auroraEnabled'),
     auroraIntensity: numeric('auroraIntensity', 0, 2), cloudEnabled: toggle('cloudEnabled'),
     fogDensity: numeric('fogDensity', 0, 0.085), lanternsEnabled: toggle('lanternsEnabled'),
+    decorationsEnabled: toggle('decorationsEnabled'), decorationSeed: Math.round(numeric('decorationSeed', 0, 0xffffffff)),
+    decorationTheme: decorationThemes.find(theme => theme === data.decorationTheme) ?? defaults.decorationTheme,
+    ornamentsEnabled: toggle('ornamentsEnabled'), fairyLightsEnabled: toggle('fairyLightsEnabled'),
+    fairyLightAnimation: lightAnimations.find(animation => animation === data.fairyLightAnimation) ?? defaults.fairyLightAnimation,
+    fairyLightIntensity: numeric('fairyLightIntensity', 0, 2), practicalLightsEnabled: toggle('practicalLightsEnabled'),
+    starEnabled: toggle('starEnabled'), giftsEnabled: toggle('giftsEnabled'), propsEnabled: toggle('propsEnabled'),
+    decorationBounds: toggle('decorationBounds'),
     particleView: particleViews.find((view) => view === data.particleView) ?? defaults.particleView,
     colorGrading: toggle('colorGrading'), antialiasing: toggle('antialiasing'),
     renderView: renderViews.find((view) => view === data.renderView) ?? defaults.renderView,
