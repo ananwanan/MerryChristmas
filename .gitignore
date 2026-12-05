@@ -11,3 +11,5 @@ config/christmas.local.json
 .env*
 .m4-results/
 .m4-baseline-dist/
+.m5-baseline-dist/
+.m5-results/
