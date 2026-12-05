@@ -13,6 +13,7 @@ export class CinematicDirector {
   story = sampleStory(0);
 
   get active() { return this.scene !== undefined; }
+  get assetsReady() { return this.scene?.coco?.ready; }
 
   enter(scene: unknown, camera: CameraManager) {
     if (!(scene instanceof ChristmasTreeScene) || scene.id !== 'winter') return false;
@@ -42,7 +43,7 @@ export class CinematicDirector {
     const frame = this.path.sample(time, profile, camera.camera.aspect, !!scene.coco?.visible);
     camera.applyFilm(frame);
     this.story = sampleStory(time);
-    scene.setFilm(this.story);
+    scene.setFilm(this.story, 0, this.timeline.state === 'complete');
     this.fade = frame.fade;
     this.greeting = this.story.greeting;
     return this.story;

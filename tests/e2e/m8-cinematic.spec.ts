@@ -32,10 +32,11 @@ test('film pauses with page visibility and stays deterministic after context res
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 390, height: 640 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/?capture&scene=winter&quality=Low&coco=off');
+  await page.goto('/?capture&scene=winter&quality=Low');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 45_000 });
   const restored = await page.evaluate(async () => {
     const lab = window.renderLab!;
+    await lab.ready();
     lab.film.capture(74);
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const { engine } = lab;
@@ -48,11 +49,12 @@ test('film pauses with page visibility and stays deterministic after context res
     const restored = new Promise(resolve => engine.renderer.canvas.addEventListener('webglcontextrestored', resolve, { once: true }));
     extension.loseContext();
     await restored;
-    return { before, after: lab.film.state() };
+    await lab.ready();
+    return before;
   });
   test.skip(!restored, 'WEBGL_lose_context unavailable');
-  expect(restored!.after).toEqual(restored!.before);
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 45_000 });
+  expect(await page.evaluate(() => window.renderLab!.film.state())).toEqual(restored);
   const pause = await page.evaluate(() => {
     const lab = window.renderLab!;
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });

@@ -1,12 +1,17 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { requireHardware } from './render-evidence-shared.mjs';
 
-export async function validateM8(page) {
+export async function validateM8(page, recoveryOnly = false) {
   const adapter = await page.evaluate(() => window.renderLab.engine.renderer.capabilities);
   requireHardware(adapter);
   await page.addStyleTag({ content: 'canvas { height:100%; mask-image:none }' });
   const results = [];
   await mkdir('output/m8', { recursive: true });
+  if (recoveryOnly) {
+    const recovery = await verifyRecovery(page);
+    await writeFile('output/m8/hardware-recovery.json', JSON.stringify({ adapter, recovery }, null, 2));
+    return;
+  }
   for (const scenario of [
     { name: 'Explore', size: [1920, 1080] },
     ...[['Arrival', 3], ['Ignition', 12], ['Needles', 25], ['Coco', 50], ['Gift', 68], ['Finale', 81]]
@@ -60,10 +65,16 @@ export async function validateM8(page) {
   });
   await page.waitForFunction(() => window.m8Soak?.loops === 5, undefined, { timeout: 90_000 });
   const soak = await page.evaluate(() => window.m8Soak);
+  const recovery = await verifyRecovery(page);
+  await writeFile('output/m8/hardware.json', JSON.stringify({ adapter, results, soak, recovery }, null, 2));
+}
+
+async function verifyRecovery(page) {
   const recovery = await page.evaluate(async () => {
     const lab = window.renderLab;
     const { engine } = lab;
     lab.film.capture(54);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const before = lab.film.state();
     const extension = engine.renderer.gl.getExtension('WEBGL_lose_context');
     if (!extension) return { status: 'Not Run: WEBGL_lose_context unavailable' };
@@ -72,7 +83,11 @@ export async function validateM8(page) {
     const restored = new Promise(resolve => canvas.addEventListener('webglcontextrestored', resolve, { once: true }));
     extension.loseContext();
     await restored;
+    await lab.ready();
     return { status: 'Restored', before, after: lab.film.state() };
   });
-  await writeFile('output/m8/hardware.json', JSON.stringify({ adapter, results, soak, recovery }, null, 2));
+  if (recovery.status === 'Restored' && JSON.stringify(recovery.before) !== JSON.stringify(recovery.after)) {
+    throw new Error('Film camera or narrative state changed during WebGL restore');
+  }
+  return recovery;
 }

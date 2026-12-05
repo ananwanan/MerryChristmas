@@ -274,11 +274,12 @@ export class ChristmasTreeScene implements SceneModule {
   }
 
   private film?: ReturnType<typeof sampleStory>;
+  private filmComplete = false;
   private filmGift = 0;
   private filmFog = 0;
   private readonly filmPractical = new Vector3();
 
-  setFilm(frame?: ReturnType<typeof sampleStory>, exploreTime = 0) {
+  setFilm(frame?: ReturnType<typeof sampleStory>, exploreTime = 0, complete = false) {
     if (this.film && !frame) {
       this.coco?.setDirectorMode(false);
       this.coco?.seek(exploreTime);
@@ -301,6 +302,7 @@ export class ChristmasTreeScene implements SceneModule {
     if (this.filmGift !== (frame?.gift ?? 0)) this.lighting.invalidateShadows();
     this.filmGift = frame?.gift ?? 0;
     this.film = frame;
+    this.filmComplete = complete;
   }
 
   update(_delta: number, elapsed: number, camera?: PerspectiveCamera, lens?: ParticleLens) {
@@ -311,6 +313,7 @@ export class ChristmasTreeScene implements SceneModule {
       this.coco?.sampleFilm(elapsed, rest,
         MathUtils.smoothstep(elapsed, 53, 55) * (1 - MathUtils.smoothstep(elapsed, 55, 57)),
         this.decoration?.heroGift?.position, camera);
+      if (this.filmComplete) this.coco?.setDirectorMode(false);
     } else this.coco?.update(elapsed, camera, this.particles.ribbon);
     this.environment?.update(elapsed, this.particles.wind, this.scene.fog as FogExp2, camera, lens, this.film);
     if (camera && this.tree?.update(camera, !!this.film)) this.lighting.invalidateShadows();

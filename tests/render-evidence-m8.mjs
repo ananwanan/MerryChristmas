@@ -8,7 +8,7 @@ import { validateM8 } from './m8-hardware-validation.mjs';
 const hardware = process.argv.includes('--hardware');
 const output = 'docs/screenshots';
 await mkdir(output, { recursive: true });
-await withEvidence({ port: 4198, gpu: hardware || process.argv.includes('--gpu-review'), async run({ browser, open }) {
+await withEvidence({ port: Number(process.env.M8_EVIDENCE_PORT ?? 4198), gpu: hardware || process.argv.includes('--gpu-review'), async run({ browser, open }) {
   const { page, context } = await open({ width: 1280, height: 800 }, false, 'winter');
   const prepare = async page => {
     const source = await page.evaluate(async seed => {
@@ -22,7 +22,7 @@ await withEvidence({ port: 4198, gpu: hardware || process.argv.includes('--gpu-r
   };
   await prepare(page);
   if (hardware) {
-    await validateM8(page);
+    await validateM8(page, process.argv.includes('--recovery-only'));
     return;
   }
   const captures = [

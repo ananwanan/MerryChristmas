@@ -19,6 +19,7 @@ export class Engine {
   readonly loop: FrameLoop;
   readonly film = new CinematicDirector();
   private contextLost = false;
+  private contextGeneration = 0;
   private disposed = false;
   private width = 0;
   private height = 0;
@@ -202,6 +203,7 @@ export class Engine {
   private readonly onLost = (event: Event) => {
     event.preventDefault();
     this.contextLost = true;
+    this.contextGeneration++;
     this.pause('context');
     delete this.canvas.dataset.rendered;
     this.statistics.contextLost();
@@ -217,15 +219,31 @@ export class Engine {
       this.renderer.restore();
       this.statistics.restore();
       this.scenes.restore();
-      this.contextLost = false;
-      this.camera.setProfile(this.scenes.current?.cameraProfile, true);
-      this.configure(this.settings);
-      this.status('');
-      this.resume('context');
+      const generation = this.contextGeneration;
+      const assets = this.film.assetsReady;
+      if (assets) {
+        // Hold the playhead until the character can be sampled again.
+        void assets.then(() => {
+          if (!this.disposed && generation === this.contextGeneration) this.finishRestore();
+        }).catch(this.failRestore);
+      } else this.finishRestore();
     } catch (error) {
-      this.contextLost = true;
-      this.status('Graphics recovery failed. Restart the renderer to try again.', true);
-      console.warn('Graphics recovery failed', error);
+      this.failRestore(error);
     }
+  };
+
+  private finishRestore() {
+    this.contextLost = false;
+    this.camera.setProfile(this.scenes.current?.cameraProfile, true);
+    this.configure(this.settings);
+    this.status('');
+    this.resume('context');
+  }
+
+  private readonly failRestore = (error: unknown) => {
+    if (this.disposed) return;
+    this.contextLost = true;
+    this.status('Graphics recovery failed. Restart the renderer to try again.', true);
+    console.warn('Graphics recovery failed', error);
   };
 }
