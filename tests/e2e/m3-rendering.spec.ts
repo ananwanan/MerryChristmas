@@ -150,13 +150,14 @@ test('active depth effects survive DPR, scene replacement and real context loss 
     const finish = counts();
     const extension = engine.renderer.gl.getExtension('WEBGL_lose_context');
     if (!extension) throw new Error('WEBGL_lose_context required');
-    engine.renderer.canvas.addEventListener('webglcontextlost', () => setTimeout(() => extension.restoreContext(), 500), { once: true });
+    engine.renderer.canvas.addEventListener('test-restore-context', () => extension.restoreContext(), { once: true });
     extension.loseContext();
     window.dispatchEvent(new Event('resize'));
     return { initial, finish };
   });
   expect(result.finish).toEqual(result.initial);
   await expect(page.getByRole('status')).toContainText('connection lost');
+  await page.locator('canvas').dispatchEvent('test-restore-context');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
   const resumed = await pixels(page);
   expect(resumed).toMatchObject({ hdr: true, ao: true, dof: true, bloom: true, fallback: false });

@@ -14,6 +14,7 @@ import type { TreeDebugOptions, TreeOverlay } from '../scene/tree/TreeDebug';
 import { ChristmasLab } from '../scene/validation/ChristmasLab';
 import { SettingsManager, type Settings } from '../settings/SettingsManager';
 import { DebugPanel } from '../ui/DebugPanel';
+import { CinematicControls, chapterTime } from '../ui/CinematicControls';
 
 const instances = new WeakMap<HTMLElement, Application>();
 const scenes = {
@@ -29,6 +30,7 @@ export class Application {
   private readonly motion = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly settings: SettingsManager;
   private readonly debug: DebugPanel;
+  private readonly filmControls: CinematicControls;
   private readonly form: HTMLFormElement;
   private readonly panel: HTMLElement;
   private readonly message: HTMLElement;
@@ -70,11 +72,12 @@ export class Application {
     this.treeDebug = root.querySelector('#tree-debug')!;
     this.debug = new DebugPanel(root.querySelector('#statistics')!);
     const options = { signal: this.listeners.signal };
+    this.filmControls = new CinematicControls(root, () => this.engine, options.signal);
     let press: { id: number; x: number; y: number } | undefined;
     const pickAt = (event: PointerEvent) => {
       const engine = this.engine;
       const scene = engine?.scenes.current;
-      if (!(scene instanceof ChristmasTreeScene) || !engine || !(event.target instanceof HTMLCanvasElement)) return;
+      if (!(scene instanceof ChristmasTreeScene) || !engine || engine.film.active || !(event.target instanceof HTMLCanvasElement)) return;
       const bounds = event.target.getBoundingClientRect();
       return scene.pick((event.clientX - bounds.left) / bounds.width * 2 - 1,
         1 - (event.clientY - bounds.top) / bounds.height * 2, engine.camera.camera);
@@ -85,6 +88,13 @@ export class Application {
       }
     }, options);
     root.addEventListener('pointermove', event => {
+      const engine = this.engine;
+      if (press?.id === event.pointerId && engine?.film.active &&
+          Math.hypot(press.x - event.clientX, press.y - event.clientY) > 6) {
+        engine.film.exit(engine.camera, engine.loop.time.elapsedTime, true);
+        engine.requestRender();
+        this.filmControls.update();
+      }
       const scene = this.engine?.scenes.current;
       if (press || !(scene instanceof ChristmasTreeScene)) return;
       const id = pickAt(event);
@@ -197,7 +207,7 @@ export class Application {
     try {
       const engine = new Engine(canvas, this.settings.current, (message, failed) => {
         this.showStatus(message, failed);
-      }, () => this.refreshDebug(), scenes, this.sceneId, this.captureMode);
+      }, () => { this.refreshDebug(); this.filmControls.update(); }, scenes, this.sceneId, this.captureMode);
       this.engine = engine;
       this.updateSceneUI();
       if (this.sceneId !== 'lab') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});
@@ -208,8 +218,25 @@ export class Application {
       if (this.captureMode) {
         window.renderLab = {
           engine,
+          film: {
+            play: () => this.filmControls.command('play'),
+            pause: () => { engine.film.timeline.pause(); engine.requestRender(); },
+            seek: time => this.filmControls.seek(time),
+            greeting: (title, subtitle) => this.filmControls.setGreeting(title, subtitle),
+            capture: (time = 0) => { engine.pause('capture'); engine.film.timeline.pause(); this.filmControls.seek(time); },
+            chapter: index => {
+              const time = chapterTime(index);
+              if (time !== undefined) { engine.pause('capture'); engine.film.timeline.pause(); this.filmControls.seek(time); }
+            },
+            state: () => ({
+              active: engine.film.active, time: engine.film.timeline.time, playback: engine.film.timeline.state,
+              chapter: engine.film.timeline.chapter.title, camera: engine.camera.state, mode: engine.camera.mode,
+              focus: engine.camera.focusDistance, story: engine.film.story,
+            }),
+          },
           settings: (patch) => { this.settings.update(patch); this.apply(); },
           capture: (seconds = 0) => {
+            engine.film.exit(engine.camera, engine.loop.time.elapsedTime);
             const scene = engine.scenes.current;
             if (scene instanceof ChristmasTreeScene) scene.coco?.seek(seconds);
             engine.capture(seconds);
@@ -329,6 +356,7 @@ export class Application {
   private updateSceneUI() {
     const tree = this.sceneId !== 'lab';
     this.root.dataset.scene = this.sceneId;
+    this.filmControls.update();
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-lab]')) element.hidden = tree;
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-tree]')) element.hidden = !tree;
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-other-scene]')) {
@@ -371,6 +399,15 @@ declare global {
       engine: Engine;
       settings(patch: Partial<Settings>): void;
       capture(seconds?: number): void;
+      film: {
+        play(): void;
+        pause(): void;
+        seek(time: number): void;
+        greeting(title: string, subtitle: string): void;
+        capture(time?: number): void;
+        chapter(index: number): void;
+        state(): object;
+      };
       remount(): Application;
       switchScene(id: SceneId): Promise<void>;
       camera(preset: string): void;

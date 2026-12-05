@@ -247,27 +247,30 @@ export class DecorationSystem {
       this.top.frame.visible || [...this.states.values()].some(state => this.time < state.since + giftDuration && state.from !== state.target));
   }
 
-  update(time: number, camera?: Camera) {
+  update(time: number, camera?: Camera, film?: { bulbs: number; star: number; gift: number; sparkles: number }) {
     if (!Number.isFinite(Math.fround(time))) return;
     this.time = time;
     this.bulbs.uniforms.clock.value = time;
-    this.bulbs.uniforms.sequence.value = this.sequence;
-    this.top.gold.emissiveIntensity = 0.48 + 0.08 * Math.sin(time * 1.22);
+    this.bulbs.uniforms.sequence.value = film?.bulbs ?? this.sequence;
+    this.bulbs.uniforms.mode.value = film ? 4 : lightAnimations.indexOf(this.settings.fairyLightAnimation);
+    this.top.gold.emissiveIntensity = (0.48 + 0.08 * Math.sin(time * 1.22)) * (film?.star ?? 1);
     if (camera) {
       const view = this.bearing.copy(camera.position).sub(this.top.frame.position).normalize();
       const facing = -0.24;
       const alignment = view.x * Math.sin(facing) + view.z * Math.cos(facing);
-      this.top.flare.material.opacity = Math.max(0, alignment) ** 8 * (0.36 + 0.08 * Math.sin(time * 1.22));
+      this.top.flare.material.opacity = Math.max(0, alignment) ** 8 * (0.36 + 0.08 * Math.sin(time * 1.22)) * (film?.star ?? 1);
     }
-    for (const [id, gift] of this.gifts) gift.update(giftProgress(this.states.get(id)!, time));
-    const id = this.lastGift;
+    const hero = film ? this.heroGift?.id : undefined;
+    for (const [id, gift] of this.gifts) gift.update(film ? id === hero ? film.gift : 0 : giftProgress(this.states.get(id)!, time));
+    const id = film ? hero : this.lastGift;
     const state = id ? this.states.get(id) : undefined;
-    const age = state ? time - state.since : -1;
-    this.sparkles.visible = Boolean(state?.target && age >= 0 && age < 1.35 && this.settings.giftsEnabled && this.settings.particlesEnabled);
+    const age = film ? (time - 69) / 6 : state ? time - state.since : -1;
+    this.sparkles.visible = Boolean((film ? film.sparkles > 0 : state?.target && age >= 0 && age < 1.35)
+      && this.settings.giftsEnabled && this.settings.particlesEnabled);
     if (id && this.sparkles.visible) {
       const origin = this.gifts.get(id)!.placement;
       const data = this.sparkles.geometry.getAttribute('position');
-      this.sparkles.material.opacity = Math.sin(Math.PI * age / 1.35) * 0.88;
+      this.sparkles.material.opacity = (film?.sparkles ?? Math.sin(Math.PI * age / 1.35)) * 0.88;
       for (let i = 0; i < this.particleCapacity; i++) {
         const rng = new SeededRandom(this.layout.seed).fork(i);
         const angle = rng.range(0, Math.PI * 2);

@@ -11,8 +11,8 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed, [CI Passed](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783) |
 | M5 | Cinematic winter environment | Implementation Complete, Local Acceptance Passed, Visual Review Passed, RTX 4060 Ti Hardware Verified |
 | M6 | Christmas decorations | Implemented, visual review and RTX 4060 Ti evidence recorded |
-| M7 | Animated tuxedo cat | Candidate in development, visual refinement pending |
-| M8 | Cinematic camera and timeline | Pending |
+| M7 | Animated tuxedo cat | Merged candidate, M7.1 visual approval pending |
+| M8 | Cinematic camera and timeline | Maintainer confirmed mobile verification and visual approval. CI pending |
 | M9 | Music and sound effects | Pending |
 | M10 | UI and interaction | Pending |
 | M11 | Personalized greeting cards | Pending |

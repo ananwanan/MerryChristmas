@@ -18,11 +18,11 @@ Read [PROJECT_PROMPT.md](PROJECT_PROMPT.md) for the full development brief, tech
 
 The current stack is TypeScript, Three.js, WebGL 2, Vite, npm and Playwright.
 
-## Planned modes
+## Modes
 
-- **Cinema Mode:** a 60–90 second real-time cinematic journey.
+- **Cinema Mode:** a 90-second real-time film in Winter Scene.
 - **Explore Mode:** interactive camera, scene exploration and screenshots.
-- **Gift Mode:** personalized digital Christmas greetings and interactive gifts.
+- **Gift Mode:** planned personalized digital Christmas greetings.
 
 ## Roadmap
 
@@ -57,6 +57,10 @@ The build writes static files to `dist/`. See [milestone evidence](docs/mileston
 `npm run evidence:m4 -- --gpu-captures` builds and captures the M4 scene in Microsoft Edge. `npm run perf:m4` samples the physical GPU after a production build. See the [M4 reproduction commands](docs/milestones/M4.md#reproduction) for the matched baseline, soak and resource checks.
 
 `npm run evidence:m3` builds and captures the production scene with Playwright. Add `-- --gpu-captures` for captures in installed Microsoft Edge. After building, `npm run perf:m3` measures physical-GPU performance in Edge and saves the raw results in `.m3-results/`. The corresponding M2 commands remain available for use at the M2 baseline.
+
+### Christmas film
+
+Open Winter Scene and select **Play Film** to watch *A Little Magic for the Winter Night*. Use the timeline or the Left and Right arrow keys to seek, Space to pause, Home to return to the start and Escape to exit. The Greeting Card control opens the last frame as a still. See the [M8 milestone](docs/milestones/M8.md) for capture and validation.
 
 ### Coco in Winter Scene
 

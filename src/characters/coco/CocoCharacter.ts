@@ -225,6 +225,22 @@ export class CocoCharacter {
 
   setEnabled(value: boolean) { this.enabled = value; this.sync(); this.redraw(); }
   setDirectorMode(value: boolean) { this.behavior.director = value; if (!value) this.manualLook = false; }
+  sampleFilm(time: number, lie: number, reach: number, gift?: Vector3, camera?: Camera) {
+    const b = this.behavior;
+    const settings = this.settings;
+    if (!b.navigation || !settings || !this.visible) return;
+    b.director = true;
+    b.position.copy(b.navigation.home);
+    b.time = time;
+    b.since = 0;
+    b.speed = b.travelled = 0;
+    b.yaw = -.21;
+    b.state = lie > .95 ? 'Sleeping' : 'WatchingLights';
+    b.look.copy(b.position).add(this.scratch.set(.09 + .13 * Math.sin(time * .64), .59, .82));
+    if (gift) b.look.lerp(gift, Math.max(0, 1 - Math.abs(time - 72) / 5));
+    this.animation?.pose(b, 0, settings.cocoAnimationEnabled, settings.windStrength, settings.keyIntensity, { lie, reach });
+    if (camera && this.asset?.fur) this.asset.fur.visible = settings.cocoFurEnabled && camera.position.distanceToSquared(b.position) < 70;
+  }
   setTarget(target: Vector3) { if (target.toArray().every(Number.isFinite)) { this.behavior.moveTo(target); this.redraw(); } }
   setLookTarget(target: Vector3) {
     if (!target.toArray().every(Number.isFinite)) return;

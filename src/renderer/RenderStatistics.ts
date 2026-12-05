@@ -109,6 +109,8 @@ export class RenderStatistics {
       ...this.snapshot(), samples: intervals.length, gpuSamples: capture.gpu.length,
       fps: frameMs && 1000 / frameMs, frameMs,
       ...distribution(intervals),
+      maxFrameMs: intervals.at(-1) ?? 0,
+      longFrameRatio: intervals.length ? intervals.filter(ms => ms > 50).length / intervals.length : 0,
       cpuMs: mean(cpu), gpuMs: mean(gpu),
       cpuPercentiles: distribution(cpu), gpuPercentiles: distribution(gpu),
     };

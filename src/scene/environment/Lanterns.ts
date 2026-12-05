@@ -33,12 +33,16 @@ export function makeLanterns(owner: ResourceManager, library: MaterialLibrary, l
     group.add(batch);
   }
   // Two spaced practicals cast local bounce without creating additional shadow maps.
-  for (const index of [1, 3]) {
+  const practicals = [1, 3].map(index => {
     const point = layout.lanterns[index];
     const light = new PointLight('#ffa351', 3.6, 3.3);
     light.name = 'Lantern spill';
     light.position.set(point.x, layout.terrain.heightAt(point.x, point.z) + 0.54, point.z);
     group.add(light);
-  }
-  return group;
+    return light;
+  });
+  return { group, sample(intensity: number) {
+    glass.emissiveIntensity = 2.3 * intensity;
+    for (const practical of practicals) practical.intensity = 3.6 * intensity;
+  } };
 }

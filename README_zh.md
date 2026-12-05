@@ -18,9 +18,9 @@
 
 ## 三种模式
 
-- Cinema Mode：60–90 秒实时电影式展示。
+- Cinema Mode：在冬日场景播放 90 秒实时短片。
 - Explore Mode：自由探索、相机控制、互动和截图。
-- Gift Mode：个性化数字贺卡与礼物彩蛋。
+- Gift Mode：规划中的个性化数字贺卡。
 
 ## 开发路线
 
@@ -53,6 +53,10 @@ npm run preview
 `npm run evidence:m4 -- --gpu-captures` 构建并用 Microsoft Edge 截取 M4 画面。构建后运行 `npm run perf:m4` 可以测量实际 GPU 性能。对照测试、长时运行和资源切换命令见 [M4 复现步骤](docs/milestones/M4.md#reproduction)。
 
 `npm run evidence:m3` 构建并截图。加上 `-- --gpu-captures` 可用已安装的 Microsoft Edge 截图。构建后运行 `npm run perf:m3` 可在 Edge 中测量物理 GPU，并将实际渲染器、绘制分辨率和原始采样写入 `.m3-results/`。M2 基线仍可使用对应的 M2 命令复现。
+
+### 圣诞短片
+
+在冬日场景选择 **Play Film** 播放约 90 秒的实时短片。可用进度条或左右方向键定位，空格暂停或继续，Home 回到开场，Esc 退出。**Greeting Card** 可直接打开静态终章。截图、性能验证及音频 Cue 接口见 [M8 里程碑](docs/milestones/M8.md)。
 
 ### 冬日场景中的可可
 

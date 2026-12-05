@@ -47,7 +47,7 @@ class Graphics {
       // Both magical emitters borrow the same texture and path uniforms.
       const uniforms = {
         ribbonPath: { value: texture }, topAnchor: { value: model.topAnchor },
-        scale: { value: model.height / 4.5 }, intensity: { value: 1 },
+        scale: { value: model.height / 4.5 }, intensity: { value: 1 }, coverage: { value: 1 },
         pathSamples: { value: path.count }, pathStride: { value: 1 },
       };
       this.snow = new SnowSystem(this.owner, seed, capacity, volumes);
@@ -185,14 +185,24 @@ export class ParticleSystem {
     graphics.debugVolumes(mode === 'volumes' && settings.renderView === 'beauty', this.wind);
   }
 
-  update(elapsed: number, lens?: ParticleLens) {
+  update(elapsed: number, lens?: ParticleLens, film?: { ribbon: number; ribbonCoverage: number; snow: number }) {
     if (!this.settings || !this.graphics) return;
     const seconds = elapsed * this.settings.particleSpeed;
     this.time = Number.isFinite(Math.fround(seconds)) ? seconds : 0;
-    if (this.drawCalls === 0) return;
+    if (this.drawCalls === 0 && !film) return;
     for (const kind of particleKinds) {
-      const { uniforms } = this.graphics.emitters[kind];
+      const batch = this.graphics.emitters[kind];
+      const { uniforms } = batch;
       uniforms.time.value = this.time;
+      if (uniforms.ribbonPath) {
+        uniforms.intensity.value = this.settings.magicIntensity * (film?.ribbon ?? 1);
+        uniforms.coverage.value = film?.ribbonCoverage ?? 1;
+      } else {
+        const settings = this.settings;
+        const density = settings.particlesEnabled && settings.snowEnabled && settings.renderView === 'beauty'
+          ? settings.snowDensity * (film?.snow ?? 1) : 0;
+        batch.submit(Math.round(qualityPresets[settings.quality].particles[kind] * density));
+      }
       if (!lens) continue;
       uniforms.bufferHeight.value = lens.height;
       uniforms.lensFocus.value = lens.focus;

@@ -48,6 +48,7 @@ const pathShader = /* glsl */ `
   uniform int pathStride;
   uniform vec3 topAnchor;
   uniform float intensity;
+  uniform float coverage;
   vec4 sampleRibbon(float u, out vec3 tangent) {
     float index = clamp(u, 0.0, 1.0) * float(pathSamples - 1);
     int start = min(int(index), pathSamples - 2);
@@ -136,6 +137,9 @@ export const magicVertex = /* glsl */ `
       crystal = detail > 0.5 ? gleam : 0.0;
       dimensions = vec2(size);
       axes = rotation(0.17 + 0.65 * shape.y);
+    #endif
+    #ifdef RIBBON
+      opacity *= 1.0 - smoothstep(coverage, coverage + 0.06, u);
     #endif
     opacity *= min(1.0, intensity);
     tint *= max(1.0, intensity);

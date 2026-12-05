@@ -174,16 +174,20 @@ export class WinterSky {
     uniforms.moonDirection.value.copy(winterMoonDirection(style));
     uniforms.moonOn.value = Number(config.moonEnabled);
     uniforms.phase.value = config.moonPhase;
-    uniforms.aurora.value = layers && config.auroraEnabled ? config.auroraIntensity : 0;
+    this.aurora = layers && config.auroraEnabled ? config.auroraIntensity : 0;
+    uniforms.aurora.value = this.aurora;
     uniforms.auroraLayers.value = Math.min(layers, config.auroraQuality + 1);
     uniforms.flow.value = config.auroraSpeed;
     uniforms.clouds.value = config.cloudCoverage;
     this.stars.visible = config.starsEnabled;
   }
 
-  update(camera: PerspectiveCamera, elapsed: number) {
+  private aurora = 0;
+
+  update(camera: PerspectiveCamera, elapsed: number, aurora = 1) {
     this.dome.position.copy(camera.position);
     this.stars.position.copy(camera.position);
     this.uniforms.time.value = elapsed;
+    this.uniforms.aurora.value = this.aurora * aurora;
   }
 }

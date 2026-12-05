@@ -62,7 +62,7 @@ class EnvironmentGraphics {
       };
       this.group.name = 'Winter environment';
       this.group.add(this.sky.dome, this.sky.stars, this.mountains, this.ground, this.forest.group, this.cottage.group,
-        this.lanterns, this.smoke.points);
+        this.lanterns.group, this.smoke.points);
       this.buildMs = performance.now() - started;
     } catch (error) {
       this.owner.dispose();
@@ -79,7 +79,7 @@ class EnvironmentGraphics {
     this.forest.configure(settings.debug && settings.forestLodDebug, settings.debug && settings.forestBounds);
     this.cottage.configure(config.cottageEnabled, settings.cottageLighting, config.cottageWindowIntensity);
     this.smoke.points.visible = config.cottageEnabled && config.smokeEnabled && settings.renderView === 'beauty';
-    this.lanterns.visible = config.lanternsEnabled;
+    this.lanterns.group.visible = config.lanternsEnabled;
     this.sky.configure(config, settings.lightingPreset, q.auroraLayers);
     this.snow.terrain = settings.terrainEnabled;
     this.snow.cottage = config.cottageEnabled;
@@ -109,7 +109,7 @@ export class WinterEnvironment {
   *pickables(): IterableIterator<Object3D> {
     if (!this.enabled) return;
     if (this.graphics?.cottage.group.visible) yield this.graphics.cottage.group;
-    if (this.graphics?.lanterns.visible) yield this.graphics.lanterns;
+    if (this.graphics?.lanterns.group.visible) yield this.graphics.lanterns.group;
     yield* this.selection;
   }
 
@@ -189,13 +189,17 @@ export class WinterEnvironment {
     fog.density = this.config.fogDensity;
   }
 
-  update(elapsed: number, wind: WindField, fog: FogExp2, camera?: PerspectiveCamera, lens?: ParticleLens) {
+  update(elapsed: number, wind: WindField, fog: FogExp2, camera?: PerspectiveCamera, lens?: ParticleLens,
+    film?: { windows: number; lanterns: number; aurora: number }) {
     if (!this.enabled || !this.graphics) return;
     const time = Number.isFinite(Math.fround(elapsed)) ? elapsed : 0;
     if (camera) {
-      this.graphics.sky.update(camera, time);
+      this.graphics.sky.update(camera, time, film?.aurora);
       this.graphics.forest.update(camera);
     }
+    if (this.settings) this.graphics.cottage.configure(this.config.cottageEnabled, this.settings.cottageLighting,
+      this.config.cottageWindowIntensity * (film?.windows ?? 1));
+    this.graphics.lanterns.sample(film?.lanterns ?? 1);
     const smokeTime = time * (this.settings?.particleSpeed ?? 1);
     this.graphics.smoke.update(smokeTime, wind, fog.color, fog.density, lens);
   }

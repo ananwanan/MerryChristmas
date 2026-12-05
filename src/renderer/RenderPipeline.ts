@@ -104,9 +104,9 @@ export class RenderPipeline {
     this.post.bloom.resize(width, height, preset.bloomScale);
   }
 
-  updateFocus(target: number, delta: number) {
+  updateFocus(target: number, delta: number, cinematic = false) {
     if (!this.dofEnabled || !this.settings) return false;
-    return this.focus.update(this.settings.autoFocus ? target : this.settings.focusDistance, delta);
+    return this.focus.update(cinematic || this.settings.autoFocus ? target : this.settings.focusDistance, delta);
   }
 
   particleLens(focusScale: number) {
@@ -121,7 +121,7 @@ export class RenderPipeline {
 
   resetFocus() { this.focus.reset(); }
 
-  render(scene: Scene, camera: PerspectiveCamera, focusScale: number, displayPixelRatio: number) {
+  render(scene: Scene, camera: PerspectiveCamera, focusScale: number, displayPixelRatio: number, filmBloom = 1) {
     if (this.active && this.post && this.settings && this.preset) {
       const { three, gl } = this.renderer;
       const { source, depth, screen, ao, bloom, output } = this.post;
@@ -147,7 +147,7 @@ export class RenderPipeline {
         input.aoStrength.value = this.aoEnabled ? settings.aoStrength : 0;
         input.aoAvailable.value = this.aoEnabled;
         input.bloomTexture.value = this.bloomEnabled ? bloom.texture : null;
-        input.bloomStrength.value = this.bloomEnabled ? settings.strength : 0;
+        input.bloomStrength.value = this.bloomEnabled ? settings.strength * filmBloom : 0;
         input.dofTaps.value = this.dofEnabled ? preset.dofSamples : 0;
         input.focusDistance.value = this.focus.value;
         input.aperture.value = settings.aperture * focusScale;

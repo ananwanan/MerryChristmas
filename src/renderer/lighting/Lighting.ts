@@ -63,6 +63,15 @@ export class Lighting {
 
   useFoliage(foliage: FoliageLighting) { this.foliage = foliage; }
 
+  sampleFilm(warmth = 1, moon = 1, giftGlow = 0) {
+    if (!this.settings) return;
+    const style = lightingPresets[this.settings.lightingPreset];
+    this.practical.intensity = style.practicalIntensity * warmth + giftGlow;
+    this.moon.intensity = style.moonIntensity * moon;
+    this.fill.intensity = style.fillIntensity * (.8 + .2 * warmth);
+    this.updateFoliage();
+  }
+
   configure(settings: Readonly<Settings>, preset: { shadow: boolean; shadowSize: number }) {
     const style = lightingPresets[settings.lightingPreset];
     const changed = this.settings?.lightingPreset !== settings.lightingPreset;

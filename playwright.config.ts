@@ -9,7 +9,7 @@ export default defineConfig({
   expect: { timeout: process.env.CI ? 15000 : 5000 },
   globalSetup: './tests/preview.ts',
   use: {
-    baseURL: 'http://127.0.0.1:4180',
+    baseURL: 'http://127.0.0.1:' + (process.env.PLAYWRIGHT_PREVIEW_PORT ?? '4180'),
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },
 });

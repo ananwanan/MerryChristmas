@@ -1,0 +1,611 @@
+{
+  "adapter": {
+    "webgl2": true,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "maxTextureSize": 16384,
+    "maxRenderbufferSize": 16384,
+    "maxVertexAttribs": 16,
+    "maxSamples": 8,
+    "hdr": true,
+    "hdrSamples": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "extensions": {
+      "colorFloat": true,
+      "colorHalfFloat": true,
+      "timerQuery": true
+    }
+  },
+  "paths": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "frames": 901,
+      "terrain": 0.7028753969406355,
+      "crown": 0.24
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 720
+      },
+      "frames": 901,
+      "terrain": 0.714301567947466,
+      "crown": 0.24
+    }
+  ],
+  "results": [
+    {
+      "name": "Explore",
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.0044583051903,
+        "frameMs": 5.555417956951602,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.02129629769443,
+        "gpuMs": 3.2761576727272717,
+        "frame": 2586,
+        "calls": 179,
+        "triangles": 2062792,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 323,
+        "gpuSamples": 110,
+        "maxFrameMs": 7,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 1.7999999523162842,
+          "p95Ms": 3.5,
+          "p99Ms": 4
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.418688,
+          "p95Ms": 5.516288,
+          "p99Ms": 5.721088
+        }
+      }
+    },
+    {
+      "name": "Arrival",
+      "time": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.01000055797087,
+        "frameMs": 5.555246913506661,
+        "p50Ms": 5.5,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 6,
+        "cpuMs": 2.432615383221553,
+        "gpuMs": 2.306257910447761,
+        "frame": 5100,
+        "calls": 237,
+        "triangles": 2277508,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 324,
+        "gpuSamples": 134,
+        "maxFrameMs": 6.299999952316284,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.200000047683716,
+          "p95Ms": 3.799999952316284,
+          "p99Ms": 4.399999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.055872,
+          "p95Ms": 4.728832,
+          "p99Ms": 5.558272
+        }
+      }
+    },
+    {
+      "name": "Ignition",
+      "time": 12,
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 179.9955693374549,
+        "frameMs": 5.555692307765668,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.800000071525574,
+        "cpuMs": 2.26104294339572,
+        "gpuMs": 2.1897214598540145,
+        "frame": 7614,
+        "calls": 232,
+        "triangles": 2039224,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 325,
+        "gpuSamples": 137,
+        "maxFrameMs": 5.800000071525574,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.100000023841858,
+          "p95Ms": 3.3000000715255737,
+          "p99Ms": 3.9000000953674316
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.084864,
+          "p95Ms": 4.488192,
+          "p99Ms": 5.368832
+        }
+      }
+    },
+    {
+      "name": "Needles",
+      "time": 25,
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.02000221531503,
+        "frameMs": 5.554938271825696,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 1.5584615344267625,
+        "gpuMs": 3.935711378640777,
+        "frame": 10134,
+        "calls": 58,
+        "triangles": 5189186,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 130,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 324,
+        "gpuSamples": 103,
+        "maxFrameMs": 6,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 1.5,
+          "p95Ms": 2.299999952316284,
+          "p99Ms": 2.799999952316284
+        },
+        "gpuPercentiles": {
+          "p50Ms": 3.90656,
+          "p95Ms": 4.082688,
+          "p99Ms": 4.175584
+        }
+      }
+    },
+    {
+      "name": "Coco",
+      "time": 50,
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 179.99442741710783,
+        "frameMs": 5.555727554179566,
+        "p50Ms": 5.5,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 2.3354938287793856,
+        "gpuMs": 2.40115768224299,
+        "frame": 12636,
+        "calls": 198,
+        "triangles": 4365612,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 130,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 323,
+        "gpuSamples": 107,
+        "maxFrameMs": 5.799999952316284,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.299999952316284,
+          "p95Ms": 3.200000047683716,
+          "p99Ms": 4
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.42176,
+          "p95Ms": 2.566752,
+          "p99Ms": 2.628224
+        }
+      }
+    },
+    {
+      "name": "Gift",
+      "time": 68,
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.0200022272386,
+        "frameMs": 5.554938271457766,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.800000071525574,
+        "cpuMs": 2.234769229888916,
+        "gpuMs": 3.3492731650485448,
+        "frame": 15156,
+        "calls": 181,
+        "triangles": 8774064,
+        "points": 1068,
+        "lines": 0,
+        "geometries": 132,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 324,
+        "gpuSamples": 103,
+        "maxFrameMs": 9.400000095367432,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2,
+          "p95Ms": 3.399999976158142,
+          "p99Ms": 3.9000000953674316
+        },
+        "gpuPercentiles": {
+          "p50Ms": 3.33824,
+          "p95Ms": 3.504128,
+          "p99Ms": 3.51232
+        }
+      }
+    },
+    {
+      "name": "Finale",
+      "time": 81,
+      "size": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.02000221531503,
+        "frameMs": 5.554938271825696,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.2255384610249447,
+        "gpuMs": 2.067114264150944,
+        "frame": 17688,
+        "calls": 232,
+        "triangles": 2477416,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 132,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 324,
+        "gpuSamples": 106,
+        "maxFrameMs": 6.299999952316284,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.0999999046325684,
+          "p95Ms": 3.200000047683716,
+          "p99Ms": 3.899999976158142
+        },
+        "gpuPercentiles": {
+          "p50Ms": 1.862656,
+          "p95Ms": 2.29376,
+          "p99Ms": 6.55872
+        }
+      }
+    },
+    {
+      "name": "1440p High",
+      "time": 79,
+      "size": [
+        2560,
+        1440
+      ],
+      "buffer": [
+        2560,
+        1440
+      ],
+      "stats": {
+        "fps": 180.0110436223081,
+        "frameMs": 5.5552147239263805,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.899999976158142,
+        "cpuMs": 1.881957185013214,
+        "gpuMs": 3.279298990654205,
+        "frame": 20232,
+        "calls": 235,
+        "triangles": 2262608,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 132,
+        "textures": 25,
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1.0000000149011612,
+        "samples": 326,
+        "gpuSamples": 107,
+        "maxFrameMs": 6.400000095367432,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 1.7000000476837158,
+          "p95Ms": 3.100000023841858,
+          "p99Ms": 4.100000023841858
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.92864,
+          "p95Ms": 4.5568,
+          "p99Ms": 5.097472
+        }
+      }
+    },
+    {
+      "name": "4K Ultra",
+      "time": 79,
+      "size": [
+        3840,
+        2160
+      ],
+      "quality": "Ultra",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "stats": {
+        "fps": 89.97429305433072,
+        "frameMs": 11.114285714878058,
+        "p50Ms": 11.100000023841858,
+        "p95Ms": 11.5,
+        "p99Ms": 16.600000023841858,
+        "cpuMs": 3.0864197501429804,
+        "gpuMs": 8.677773538461539,
+        "frame": 21558,
+        "calls": 242,
+        "triangles": 3360876,
+        "points": 1398,
+        "lines": 0,
+        "geometries": 130,
+        "textures": 25,
+        "width": 3840,
+        "height": 2160,
+        "dpr": 1.0000000149011612,
+        "samples": 161,
+        "gpuSamples": 26,
+        "maxFrameMs": 26.5,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.5999999046325684,
+          "p95Ms": 5.5,
+          "p99Ms": 6.799999952316284
+        },
+        "gpuPercentiles": {
+          "p50Ms": 8.63632,
+          "p95Ms": 8.947712,
+          "p99Ms": 9.295872
+        }
+      }
+    },
+    {
+      "name": "Portrait Low on desktop GPU",
+      "time": 79,
+      "size": [
+        393,
+        720
+      ],
+      "quality": "Low",
+      "buffer": [
+        295,
+        540
+      ],
+      "stats": {
+        "fps": 180.0155090308474,
+        "frameMs": 5.555076923003564,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.699999928474426,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 1.671472389639521,
+        "gpuMs": 1.4904128000000003,
+        "frame": 21992,
+        "calls": 153,
+        "triangles": 699470,
+        "points": 342,
+        "lines": 0,
+        "geometries": 118,
+        "textures": 18,
+        "width": 295,
+        "height": 540,
+        "dpr": 0.75,
+        "samples": 325,
+        "gpuSamples": 160,
+        "maxFrameMs": 5.899999976158142,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 1.399999976158142,
+          "p95Ms": 3.0999999046325684,
+          "p99Ms": 3.5
+        },
+        "gpuPercentiles": {
+          "p50Ms": 1.33632,
+          "p95Ms": 1.504256,
+          "p99Ms": 5.968896
+        }
+      }
+    }
+  ],
+  "soak": {
+    "loops": 5,
+    "resources": [
+      {
+        "geometries": 132,
+        "textures": 25
+      },
+      {
+        "geometries": 132,
+        "textures": 25
+      },
+      {
+        "geometries": 132,
+        "textures": 25
+      },
+      {
+        "geometries": 132,
+        "textures": 25
+      },
+      {
+        "geometries": 132,
+        "textures": 25
+      }
+    ]
+  },
+  "recovery": {
+    "status": "Restored",
+    "before": {
+      "active": true,
+      "time": 54,
+      "playback": "paused",
+      "chapter": "Coco's Christmas",
+      "camera": {
+        "position": [
+          2.0609905949558742,
+          0.12995843304372068,
+          3.219968860212601
+        ],
+        "target": [
+          1.7807600864628754,
+          0.019047296585679177,
+          2.389533183267581
+        ],
+        "quaternion": [
+          -0.06206643216353582,
+          0.16168750167097548,
+          0.010189890357350732,
+          0.9848355578148021
+        ]
+      },
+      "mode": "Cinematic",
+      "focus": 0.8834329808331771,
+      "story": {
+        "bulbs": 1,
+        "ribbon": 1,
+        "ribbonCoverage": 1,
+        "star": 1,
+        "gift": 0,
+        "sparkles": 0,
+        "warmth": 1,
+        "moon": 1,
+        "fog": 0.9999999999999999,
+        "windows": 1,
+        "lanterns": 1,
+        "aurora": 1,
+        "snow": 1,
+        "bloom": 1,
+        "greeting": 0,
+        "exposure": 1
+      }
+    },
+    "after": {
+      "active": true,
+      "time": 54,
+      "playback": "paused",
+      "chapter": "Coco's Christmas",
+      "camera": {
+        "position": [
+          2.0609905949558742,
+          0.12995843304372068,
+          3.219968860212601
+        ],
+        "target": [
+          1.7807600864628754,
+          0.019047296585679177,
+          2.389533183267581
+        ],
+        "quaternion": [
+          -0.06206643216353582,
+          0.16168750167097548,
+          0.010189890357350732,
+          0.9848355578148021
+        ]
+      },
+      "mode": "Cinematic",
+      "focus": 0.8834329808331771,
+      "story": {
+        "bulbs": 1,
+        "ribbon": 1,
+        "ribbonCoverage": 1,
+        "star": 1,
+        "gift": 0,
+        "sparkles": 0,
+        "warmth": 1,
+        "moon": 1,
+        "fog": 0.9999999999999999,
+        "windows": 1,
+        "lanterns": 1,
+        "aurora": 1,
+        "snow": 1,
+        "bloom": 1,
+        "greeting": 0,
+        "exposure": 1
+      }
+    }
+  }
+}
