@@ -12,6 +12,7 @@ export async function validateM8(page, recoveryOnly = false) {
     await writeFile('output/m8/hardware-recovery.json', JSON.stringify({ adapter, recovery }, null, 2));
     return;
   }
+  const paths = await validatePaths(page);
   for (const scenario of [
     { name: 'Explore', size: [1920, 1080] },
     ...[['Arrival', 3], ['Ignition', 12], ['Needles', 25], ['Coco', 50], ['Gift', 68], ['Finale', 81]]
@@ -66,7 +67,36 @@ export async function validateM8(page, recoveryOnly = false) {
   await page.waitForFunction(() => window.m8Soak?.loops === 5, undefined, { timeout: 90_000 });
   const soak = await page.evaluate(() => window.m8Soak);
   const recovery = await verifyRecovery(page);
-  await writeFile('output/m8/hardware.json', JSON.stringify({ adapter, results, soak, recovery }, null, 2));
+  await writeFile('output/m8/hardware.json', JSON.stringify({ adapter, paths, results, soak, recovery }, null, 2));
+}
+
+async function validatePaths(page) {
+  const paths = [];
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 393, height: 720 }]) {
+    await page.setViewportSize(viewport);
+    const result = await page.evaluate(async () => {
+      const lab = window.renderLab;
+      const { engine } = lab;
+      lab.film.capture(0);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const { model, environment } = engine.scenes.current;
+      const camera = engine.camera.camera;
+      let terrain = Infinity;
+      let crown = Infinity;
+      for (let step = 0; step <= 900; step++) {
+        engine.film.timeline.seek(step / 10);
+        engine.film.sample(engine.camera, 0);
+        const { x, y, z } = camera.position;
+        terrain = Math.min(terrain, y - environment.layout.terrain.heightAt(x, z));
+        crown = Math.min(crown, model.clearance(camera.position));
+      }
+      lab.capture(0);
+      return { frames: 901, terrain, crown };
+    });
+    if (!(result.terrain > 0 && result.crown > 0)) throw new Error('Camera clearance did not pass: ' + JSON.stringify({ viewport, ...result }));
+    paths.push({ viewport, ...result });
+  }
+  return paths;
 }
 
 async function verifyRecovery(page) {

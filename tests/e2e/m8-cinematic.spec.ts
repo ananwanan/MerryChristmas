@@ -39,7 +39,9 @@ test('fixed film capture restores the same pose and releases the camera on scene
     const lab = window.renderLab!;
     lab.film.capture(89.5);
     lab.engine.film.timeline.playbackRate = 16;
-    lab.film.play();
+    lab.engine.film.timeline.play();
+    lab.engine.step();
+    lab.engine.step();
   });
   await expect(page.getByRole('button', { name: 'Replay', exact: true })).toBeVisible();
   await page.evaluate(() => window.renderLab!.switchScene('lab'));
