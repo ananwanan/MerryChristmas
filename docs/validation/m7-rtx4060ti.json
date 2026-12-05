@@ -1,27 +1,27 @@
 {
   "platform": "win32 10.0.26300",
-  "indexSha256": "4a2ff4c22b20d4aadf50a38729b940a24599f0f977a6e13e09ad3aa2ef18fb2e",
+  "indexSha256": "acfb18e5692f1350d19275642850b1eeeb7f95777cbbfd4c81731203e23cc883",
   "browser": "158.0.4370.45",
   "mode": "Default requestAnimationFrame pacing",
   "refreshHz": "Unmeasured",
   "uncappedThroughput": "Not sampled",
-  "seconds": 8,
+  "seconds": 5,
   "results": [
     {
       "name": "M6 1080p High",
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 179.8920647595359,
-        "frameMs": 5.55888888893856,
+        "fps": 180.0162595314576,
+        "frameMs": 5.555053763492133,
         "p50Ms": 5.599999904632568,
         "p95Ms": 5.700000047683716,
-        "p99Ms": 6,
-        "cpuMs": 3.407702985858851,
-        "gpuMs": 5.409386415686276,
-        "frame": 10758,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.067239528952044,
+        "gpuMs": 2.152803586813189,
+        "frame": 7662,
         "calls": 204,
         "triangles": 1954766,
         "points": 1034,
@@ -31,17 +31,17 @@
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1440,
-        "gpuSamples": 255,
+        "samples": 930,
+        "gpuSamples": 455,
         "cpuPercentiles": {
-          "p50Ms": 3.5,
-          "p95Ms": 4.600000023841858,
-          "p99Ms": 5
+          "p50Ms": 2,
+          "p95Ms": 2.600000023841858,
+          "p99Ms": 2.899999976158142
         },
         "gpuPercentiles": {
-          "p50Ms": 5.453824,
-          "p95Ms": 5.556224,
-          "p99Ms": 6.45632
+          "p50Ms": 2.016256,
+          "p95Ms": 2.271232,
+          "p99Ms": 5.459968
         }
       },
       "renderer": {
@@ -81,17 +81,17 @@
       "name": "M6 1440p High",
       "width": 2560,
       "height": 1440,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.01350101042985,
-        "frameMs": 5.555138888955116,
+        "fps": 180.01117585757254,
+        "frameMs": 5.555210643094818,
         "p50Ms": 5.599999904632568,
         "p95Ms": 5.699999928474426,
         "p99Ms": 5.700000047683716,
-        "cpuMs": 2.1400416382148313,
-        "gpuMs": 5.279923200000001,
-        "frame": 21744,
+        "cpuMs": 2.005094128853723,
+        "gpuMs": 5.347213142857144,
+        "frame": 15294,
         "calls": 204,
         "triangles": 1954766,
         "points": 1034,
@@ -101,17 +101,17 @@
         "width": 2560,
         "height": 1440,
         "dpr": 1.0000000149011612,
-        "samples": 1440,
-        "gpuSamples": 480,
+        "samples": 902,
+        "gpuSamples": 224,
         "cpuPercentiles": {
-          "p50Ms": 2.100000023841858,
-          "p95Ms": 2.8000000715255737,
-          "p99Ms": 3.299999952316284
+          "p50Ms": 2,
+          "p95Ms": 2.5,
+          "p99Ms": 2.8000000715255737
         },
         "gpuPercentiles": {
-          "p50Ms": 5.343232,
-          "p95Ms": 5.532672,
-          "p99Ms": 6.411264
+          "p50Ms": 5.41184,
+          "p95Ms": 5.485568,
+          "p99Ms": 5.507072
         }
       },
       "renderer": {
@@ -152,17 +152,17 @@
       "width": 3840,
       "height": 2160,
       "quality": "Ultra",
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 96.56652360537079,
-        "frameMs": 10.355555555531902,
-        "p50Ms": 11.099999904632568,
-        "p95Ms": 11.400000095367432,
-        "p99Ms": 11.600000023841858,
-        "cpuMs": 4.2444003976372,
-        "gpuMs": 10.133651161676653,
-        "frame": 29088,
+        "fps": 104.80628837630307,
+        "frameMs": 9.541412213831457,
+        "p50Ms": 10.400000095367432,
+        "p95Ms": 11.200000047683716,
+        "p99Ms": 11.5,
+        "cpuMs": 2.4451428581419443,
+        "gpuMs": 9.206098022988503,
+        "frame": 19842,
         "calls": 209,
         "triangles": 3115368,
         "points": 1398,
@@ -172,17 +172,17 @@
         "width": 3840,
         "height": 2160,
         "dpr": 1.0000000149011612,
-        "samples": 1008,
-        "gpuSamples": 167,
+        "samples": 524,
+        "gpuSamples": 87,
         "cpuPercentiles": {
-          "p50Ms": 4.200000047683716,
-          "p95Ms": 5.5,
-          "p99Ms": 6.199999928474426
+          "p50Ms": 2.399999976158142,
+          "p95Ms": 2.9000000953674316,
+          "p99Ms": 3.5999999046325684
         },
         "gpuPercentiles": {
-          "p50Ms": 10.831872,
-          "p95Ms": 11.199488,
-          "p99Ms": 11.291648
+          "p50Ms": 8.757248,
+          "p95Ms": 10.848256,
+          "p99Ms": 11.022336
         }
       },
       "renderer": {
@@ -226,17 +226,17 @@
       },
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.0020078305391,
-        "frameMs": 5.555493586168433,
+        "fps": 180.01278670011516,
+        "frameMs": 5.55516093235037,
         "p50Ms": 5.599999904632568,
-        "p95Ms": 5.700000047683716,
-        "p99Ms": 5.899999976158142,
-        "cpuMs": 2.942084726481932,
-        "gpuMs": 5.410045431438128,
-        "frame": 13476,
+        "p95Ms": 5.699999928474426,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 2.042682926697107,
+        "gpuMs": 5.380747454545455,
+        "frame": 7746,
         "calls": 204,
         "triangles": 1954766,
         "points": 1034,
@@ -246,17 +246,19 @@
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1793,
-        "gpuSamples": 299,
+        "samples": 901,
+        "gpuSamples": 176,
+        "maxFrameMs": 5.800000071525574,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 3,
-          "p95Ms": 4,
-          "p99Ms": 4.400000095367432
+          "p50Ms": 2,
+          "p95Ms": 2.5,
+          "p99Ms": 2.799999952316284
         },
         "gpuPercentiles": {
-          "p50Ms": 5.453824,
-          "p95Ms": 5.54496,
-          "p99Ms": 6.534144
+          "p50Ms": 5.446656,
+          "p95Ms": 5.497856,
+          "p99Ms": 6.03648
         }
       },
       "renderer": {
@@ -295,7 +297,7 @@
         "bones": 0,
         "cards": 0,
         "lod": "High",
-        "animationMs": 0,
+        "animationMs": 0.19999992847442627,
         "pickables": 0
       },
       "drawingBuffer": [
@@ -319,130 +321,39 @@
       },
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.01279653403586,
-        "frameMs": 5.555160628877433,
-        "p50Ms": 5.599999904632568,
-        "p95Ms": 5.700000047683716,
-        "p99Ms": 5.799999952316284,
-        "cpuMs": 3.026502732615002,
-        "gpuMs": 4.011266028526146,
-        "frame": 27018,
-        "calls": 239,
-        "triangles": 2046712,
-        "points": 1034,
-        "lines": 0,
-        "geometries": 124,
-        "textures": 26,
-        "width": 1920,
-        "height": 1080,
-        "dpr": 1.0000000149011612,
-        "samples": 1463,
-        "gpuSamples": 631,
-        "cpuPercentiles": {
-          "p50Ms": 3,
-          "p95Ms": 4.199999928474426,
-          "p99Ms": 4.699999928474426
-        },
-        "gpuPercentiles": {
-          "p50Ms": 4.56704,
-          "p95Ms": 5.500928,
-          "p99Ms": 5.64224
-        }
-      },
-      "renderer": {
-        "webgl2": true,
-        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "maxTextureSize": 16384,
-        "maxRenderbufferSize": 16384,
-        "maxVertexAttribs": 16,
-        "maxSamples": 8,
-        "hdr": true,
-        "hdrSamples": [
-          8,
-          4,
-          2,
-          1
-        ],
-        "extensions": {
-          "colorFloat": true,
-          "colorHalfFloat": true,
-          "timerQuery": true
-        }
-      },
-      "coco": {
-        "draws": 33,
-        "triangles": 88906,
-        "visible": true,
-        "source": "Public",
-        "state": "Sitting",
-        "time": 13.699999999999962,
-        "position": [
-          1.8,
-          -0.35786811061030604,
-          2.2
-        ],
-        "speed": 0,
-        "bones": 25,
-        "cards": 0,
-        "lod": "High",
-        "animationMs": 0.09999990463256836,
-        "pickables": 1
-      },
-      "drawingBuffer": [
-        1920,
-        1080
-      ],
-      "webglError": 0,
-      "programs": 40,
-      "memory": {
-        "geometries": 124,
-        "textures": 26
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
-    },
-    {
-      "name": "M7 1080p High Fur On",
-      "settings": {
-        "cocoEnabled": true,
-        "cocoFurEnabled": true,
-        "cocoAutonomousBehavior": false
-      },
-      "width": 1920,
-      "height": 1080,
-      "duration": 8,
-      "warmupSeconds": 2,
-      "statistics": {
-        "fps": 180.01077908856817,
-        "frameMs": 5.555222887558217,
+        "fps": 180.00720028972825,
+        "frameMs": 5.555333333280352,
         "p50Ms": 5.599999904632568,
         "p95Ms": 5.699999928474426,
-        "p99Ms": 5.799999952316284,
-        "cpuMs": 3.0628324473633413,
-        "gpuMs": 4.488695017543855,
-        "frame": 38364,
-        "calls": 239,
-        "triangles": 2046712,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 2.3053274144078464,
+        "gpuMs": 4.7376370376940145,
+        "frame": 15528,
+        "calls": 233,
+        "triangles": 2043892,
         "points": 1034,
         "lines": 0,
-        "geometries": 124,
-        "textures": 26,
+        "geometries": 128,
+        "textures": 25,
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1503,
-        "gpuSamples": 684,
+        "samples": 900,
+        "gpuSamples": 451,
+        "maxFrameMs": 7,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 3,
-          "p95Ms": 3.899999976158142,
-          "p99Ms": 4.399999976158142
+          "p50Ms": 2.200000047683716,
+          "p95Ms": 2.899999976158142,
+          "p99Ms": 3.5
         },
         "gpuPercentiles": {
-          "p50Ms": 4.74112,
-          "p95Ms": 5.472256,
-          "p99Ms": 5.689344
+          "p50Ms": 4.799488,
+          "p95Ms": 5.023744,
+          "p99Ms": 5.13536
         }
       },
       "renderer": {
@@ -466,12 +377,12 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 11.699999999999969,
+        "time": 8.366666666666648,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -491,8 +402,103 @@
       "webglError": 0,
       "programs": 41,
       "memory": {
-        "geometries": 124,
-        "textures": 26
+        "geometries": 128,
+        "textures": 25
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "M7 1080p High Fur On",
+      "settings": {
+        "cocoEnabled": true,
+        "cocoFurEnabled": true,
+        "cocoAutonomousBehavior": false
+      },
+      "width": 1920,
+      "height": 1080,
+      "duration": 5,
+      "warmupSeconds": 2,
+      "statistics": {
+        "fps": 179.8008421338922,
+        "frameMs": 5.561709211880835,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.800000071525574,
+        "cpuMs": 2.460421284788728,
+        "gpuMs": 2.8437747070707067,
+        "frame": 23142,
+        "calls": 233,
+        "triangles": 2043892,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 128,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 901,
+        "gpuSamples": 396,
+        "maxFrameMs": 13.299999952316284,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.399999976158142,
+          "p95Ms": 3,
+          "p99Ms": 3.4000000953674316
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.084864,
+          "p95Ms": 5.368832,
+          "p99Ms": 5.477376
+        }
+      },
+      "renderer": {
+        "webgl2": true,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384,
+        "maxRenderbufferSize": 16384,
+        "maxVertexAttribs": 16,
+        "maxSamples": 8,
+        "hdr": true,
+        "hdrSamples": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "extensions": {
+          "colorFloat": true,
+          "colorHalfFloat": true,
+          "timerQuery": true
+        }
+      },
+      "coco": {
+        "draws": 27,
+        "triangles": 85766,
+        "visible": true,
+        "source": "Public",
+        "state": "Sitting",
+        "time": 8.233333333333315,
+        "position": [
+          1.8,
+          -0.35786811061030604,
+          2.2
+        ],
+        "speed": 0,
+        "bones": 25,
+        "cards": 0,
+        "lod": "High",
+        "animationMs": 0.10000002384185791,
+        "pickables": 1
+      },
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "webglError": 0,
+      "programs": 42,
+      "memory": {
+        "geometries": 128,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -504,17 +510,17 @@
         "cocoEnabled": false,
         "cocoAutonomousBehavior": false
       },
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.01249219237977,
-        "frameMs": 5.555170020818876,
+        "fps": 180.01117585757254,
+        "frameMs": 5.555210643094818,
         "p50Ms": 5.599999904632568,
         "p95Ms": 5.700000047683716,
         "p99Ms": 5.800000071525574,
-        "cpuMs": 2.628640776037674,
-        "gpuMs": 5.322469795275589,
-        "frame": 49224,
+        "cpuMs": 1.9260243623623685,
+        "gpuMs": 4.4028289382716,
+        "frame": 30954,
         "calls": 204,
         "triangles": 1954766,
         "points": 1034,
@@ -524,17 +530,19 @@
         "width": 2560,
         "height": 1440,
         "dpr": 1.0000000149011612,
-        "samples": 1441,
-        "gpuSamples": 254,
+        "samples": 902,
+        "gpuSamples": 324,
+        "maxFrameMs": 10.200000047683716,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 2.600000023841858,
-          "p95Ms": 3.700000047683716,
-          "p99Ms": 4.299999952316284
+          "p50Ms": 1.8000000715255737,
+          "p95Ms": 2.5,
+          "p99Ms": 2.9000000953674316
         },
         "gpuPercentiles": {
-          "p50Ms": 5.394432,
-          "p95Ms": 5.561344,
-          "p99Ms": 5.942272
+          "p50Ms": 5.35552,
+          "p95Ms": 5.484544,
+          "p99Ms": 6.684672
         }
       },
       "renderer": {
@@ -573,7 +581,7 @@
         "bones": 0,
         "cards": 0,
         "lod": "High",
-        "animationMs": 0.09999990463256836,
+        "animationMs": 0,
         "pickables": 0
       },
       "drawingBuffer": [
@@ -597,37 +605,39 @@
         "cocoFurEnabled": false,
         "cocoAutonomousBehavior": false
       },
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.0137319767805,
-        "frameMs": 5.555131761442441,
+        "fps": 180,
+        "frameMs": 5.555555555555555,
         "p50Ms": 5.599999904632568,
         "p95Ms": 5.700000047683716,
         "p99Ms": 5.799999952316284,
-        "cpuMs": 2.902009701943612,
-        "gpuMs": 4.886494260296543,
-        "frame": 60096,
-        "calls": 239,
-        "triangles": 2046712,
+        "cpuMs": 2.447613759919356,
+        "gpuMs": 3.2987313038961075,
+        "frame": 38556,
+        "calls": 233,
+        "triangles": 2043892,
         "points": 1034,
         "lines": 0,
-        "geometries": 124,
-        "textures": 26,
+        "geometries": 128,
+        "textures": 25,
         "width": 2560,
         "height": 1440,
         "dpr": 1.0000000149011612,
-        "samples": 1442,
-        "gpuSamples": 607,
+        "samples": 900,
+        "gpuSamples": 385,
+        "maxFrameMs": 5.899999976158142,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 2.899999976158142,
-          "p95Ms": 3.899999976158142,
-          "p99Ms": 4.399999976158142
+          "p50Ms": 2.399999976158142,
+          "p95Ms": 3.100000023841858,
+          "p99Ms": 3.799999952316284
         },
         "gpuPercentiles": {
-          "p50Ms": 5.122048,
-          "p95Ms": 5.680128,
-          "p99Ms": 5.834752
+          "p50Ms": 3.037184,
+          "p95Ms": 5.377024,
+          "p99Ms": 5.48352
         }
       },
       "renderer": {
@@ -651,12 +661,12 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 11.233333333333304,
+        "time": 8.233333333333315,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -666,7 +676,7 @@
         "bones": 25,
         "cards": 0,
         "lod": "High",
-        "animationMs": 0.10000002384185791,
+        "animationMs": 0,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -674,10 +684,10 @@
         1440
       ],
       "webglError": 0,
-      "programs": 40,
+      "programs": 41,
       "memory": {
-        "geometries": 124,
-        "textures": 26
+        "geometries": 128,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -690,37 +700,39 @@
         "cocoFurEnabled": true,
         "cocoAutonomousBehavior": false
       },
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.0135010131125,
-        "frameMs": 5.555138888872332,
+        "fps": 125.56252008940179,
+        "frameMs": 7.964160000038147,
         "p50Ms": 5.599999904632568,
-        "p95Ms": 5.800000071525574,
-        "p99Ms": 6.100000023841858,
-        "cpuMs": 3.4321304664770653,
-        "gpuMs": 5.3975168,
-        "frame": 70830,
-        "calls": 239,
-        "triangles": 2046712,
+        "p95Ms": 6.899999976158142,
+        "p99Ms": 35.799999952316284,
+        "cpuMs": 5.343929713526473,
+        "gpuMs": 5.012902812903227,
+        "frame": 44520,
+        "calls": 233,
+        "triangles": 2043892,
         "points": 1034,
         "lines": 0,
-        "geometries": 124,
-        "textures": 26,
+        "geometries": 128,
+        "textures": 25,
         "width": 2560,
         "height": 1440,
         "dpr": 1.0000000149011612,
-        "samples": 1440,
-        "gpuSamples": 240,
+        "samples": 625,
+        "gpuSamples": 310,
+        "maxFrameMs": 603.8999999761581,
+        "longFrameRatio": 0.008,
         "cpuPercentiles": {
-          "p50Ms": 3.3000000715255737,
-          "p95Ms": 4.399999976158142,
-          "p99Ms": 5
+          "p50Ms": 2.5,
+          "p95Ms": 5.899999976158142,
+          "p99Ms": 34.799999952316284
         },
         "gpuPercentiles": {
-          "p50Ms": 5.408768,
-          "p95Ms": 5.746688,
-          "p99Ms": 5.791744
+          "p50Ms": 4.18304,
+          "p95Ms": 5.6576,
+          "p99Ms": 10.78272
         }
       },
       "renderer": {
@@ -744,12 +756,12 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 11.233333333333304,
+        "time": 7.36666666666665,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -767,10 +779,10 @@
         1440
       ],
       "webglError": 0,
-      "programs": 41,
+      "programs": 42,
       "memory": {
-        "geometries": 124,
-        "textures": 26
+        "geometries": 128,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -783,17 +795,17 @@
         "cocoEnabled": false,
         "cocoAutonomousBehavior": false
       },
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 95.88219116462311,
-        "frameMs": 10.429465449773348,
-        "p50Ms": 11.100000023841858,
-        "p95Ms": 11.5,
-        "p99Ms": 13.900000095367432,
-        "cpuMs": 4.247526042784254,
-        "gpuMs": 10.096257511811023,
-        "frame": 76782,
+        "fps": 97.12812518643575,
+        "frameMs": 10.295679012443793,
+        "p50Ms": 10.900000095367432,
+        "p95Ms": 17.100000023841858,
+        "p99Ms": 35.299999952316284,
+        "cpuMs": 5.171457905544147,
+        "gpuMs": 10.210648615384615,
+        "frame": 47850,
         "calls": 209,
         "triangles": 3115368,
         "points": 1398,
@@ -803,17 +815,19 @@
         "width": 3840,
         "height": 2160,
         "dpr": 1.0000000149011612,
-        "samples": 767,
-        "gpuSamples": 127,
+        "samples": 486,
+        "gpuSamples": 104,
+        "maxFrameMs": 63.300000071525574,
+        "longFrameRatio": 0.00411522633744856,
         "cpuPercentiles": {
-          "p50Ms": 4.100000023841858,
-          "p95Ms": 5.5,
-          "p99Ms": 6.399999976158142
+          "p50Ms": 2.5,
+          "p95Ms": 15.399999976158142,
+          "p99Ms": 31.5
         },
         "gpuPercentiles": {
-          "p50Ms": 10.730496,
-          "p95Ms": 10.980352,
-          "p99Ms": 11.009024
+          "p50Ms": 9.46176,
+          "p95Ms": 14.010368,
+          "p99Ms": 20.79232
         }
       },
       "renderer": {
@@ -852,7 +866,7 @@
         "bones": 0,
         "cards": 0,
         "lod": "Ultra",
-        "animationMs": 0.19999992847442627,
+        "animationMs": 0,
         "pickables": 0
       },
       "drawingBuffer": [
@@ -877,37 +891,39 @@
         "cocoFurEnabled": false,
         "cocoAutonomousBehavior": false
       },
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 93.5628742509584,
-        "frameMs": 10.688000000061527,
-        "p50Ms": 11.100000023841858,
-        "p95Ms": 11.399999976158142,
-        "p99Ms": 11.700000047683716,
-        "cpuMs": 4.682731958701439,
-        "gpuMs": 10.34956575,
-        "frame": 82644,
-        "calls": 244,
-        "triangles": 3207314,
+        "fps": 100.89113963757598,
+        "frameMs": 9.911673151797357,
+        "p50Ms": 11,
+        "p95Ms": 11.299999952316284,
+        "p99Ms": 11.5,
+        "cpuMs": 2.5681553433242352,
+        "gpuMs": 9.772632847058825,
+        "frame": 52272,
+        "calls": 238,
+        "triangles": 3204494,
         "points": 1398,
         "lines": 0,
-        "geometries": 124,
-        "textures": 26,
+        "geometries": 128,
+        "textures": 25,
         "width": 3840,
         "height": 2160,
         "dpr": 1.0000000149011612,
-        "samples": 775,
-        "gpuSamples": 128,
+        "samples": 514,
+        "gpuSamples": 85,
+        "maxFrameMs": 18.100000023841858,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 4.899999976158142,
-          "p95Ms": 6.5,
-          "p99Ms": 7.399999976158142
+          "p50Ms": 2.5999999046325684,
+          "p95Ms": 3.100000023841858,
+          "p99Ms": 4
         },
         "gpuPercentiles": {
-          "p50Ms": 10.795008,
-          "p95Ms": 10.959872,
-          "p99Ms": 11.237376
+          "p50Ms": 9.831424,
+          "p95Ms": 10.980352,
+          "p99Ms": 11.080704
         }
       },
       "renderer": {
@@ -931,12 +947,12 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 11.533333333333303,
+        "time": 8.49999999999998,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -946,7 +962,7 @@
         "bones": 25,
         "cards": 0,
         "lod": "Ultra",
-        "animationMs": 0.2999999523162842,
+        "animationMs": 0.09999990463256836,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -954,10 +970,10 @@
         2160
       ],
       "webglError": 0,
-      "programs": 47,
+      "programs": 48,
       "memory": {
-        "geometries": 124,
-        "textures": 26
+        "geometries": 128,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -971,37 +987,39 @@
         "cocoFurEnabled": true,
         "cocoAutonomousBehavior": false
       },
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 92.71820037092247,
-        "frameMs": 10.785368956682337,
-        "p50Ms": 11.100000023841858,
-        "p95Ms": 11.5,
-        "p99Ms": 11.600000023841858,
-        "cpuMs": 4.675349425784818,
-        "gpuMs": 10.44086055384615,
-        "frame": 88590,
-        "calls": 244,
-        "triangles": 3207314,
+        "fps": 101.18178727877229,
+        "frameMs": 9.88320158098055,
+        "p50Ms": 11,
+        "p95Ms": 11.299999952316284,
+        "p99Ms": 11.399999976158142,
+        "cpuMs": 2.6220907302062657,
+        "gpuMs": 9.48929828571429,
+        "frame": 56694,
+        "calls": 238,
+        "triangles": 3204494,
         "points": 1398,
         "lines": 0,
-        "geometries": 124,
-        "textures": 26,
+        "geometries": 128,
+        "textures": 25,
         "width": 3840,
         "height": 2160,
         "dpr": 1.0000000149011612,
-        "samples": 786,
-        "gpuSamples": 130,
+        "samples": 506,
+        "gpuSamples": 84,
+        "maxFrameMs": 12.299999952316284,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 4.899999976158142,
-          "p95Ms": 6.399999976158142,
-          "p99Ms": 7.300000071525574
+          "p50Ms": 2.600000023841858,
+          "p95Ms": 3.299999952316284,
+          "p99Ms": 3.799999952316284
         },
         "gpuPercentiles": {
-          "p50Ms": 10.834944,
-          "p95Ms": 11.025408,
-          "p99Ms": 11.073536
+          "p50Ms": 8.767488,
+          "p95Ms": 11.005952,
+          "p99Ms": 11.199488
         }
       },
       "renderer": {
@@ -1025,12 +1043,12 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 11.866666666666635,
+        "time": 8.366666666666648,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -1048,10 +1066,10 @@
         2160
       ],
       "webglError": 0,
-      "programs": 48,
+      "programs": 49,
       "memory": {
-        "geometries": 124,
-        "textures": 26
+        "geometries": 128,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1061,37 +1079,39 @@
       "pose": "Sitting",
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 179.99955692274145,
-        "frameMs": 5.555569230813247,
+        "fps": 180.01278670440252,
+        "frameMs": 5.555160932218063,
         "p50Ms": 5.599999904632568,
-        "p95Ms": 5.700000047683716,
-        "p99Ms": 5.900000095367432,
-        "cpuMs": 3.0253997533816985,
-        "gpuMs": 5.4313489003690005,
-        "frame": 100482,
-        "calls": 146,
-        "triangles": 4080506,
+        "p95Ms": 5.699999928474426,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 1.9638580928356315,
+        "gpuMs": 5.420307200000002,
+        "frame": 64344,
+        "calls": 163,
+        "triangles": 4045988,
         "points": 1034,
         "lines": 0,
-        "geometries": 126,
-        "textures": 26,
+        "geometries": 130,
+        "textures": 25,
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1625,
-        "gpuSamples": 271,
+        "samples": 901,
+        "gpuSamples": 300,
+        "maxFrameMs": 5.899999976158142,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 3,
-          "p95Ms": 4,
-          "p99Ms": 4.399999976158142
+          "p50Ms": 1.899999976158142,
+          "p95Ms": 2.5,
+          "p99Ms": 2.799999952316284
         },
         "gpuPercentiles": {
-          "p50Ms": 5.458944,
-          "p95Ms": 5.558272,
-          "p99Ms": 6.49728
+          "p50Ms": 5.44768,
+          "p95Ms": 5.51936,
+          "p99Ms": 5.553152
         }
       },
       "renderer": {
@@ -1115,12 +1135,12 @@
         }
       },
       "coco": {
-        "draws": 34,
-        "triangles": 91506,
+        "draws": 28,
+        "triangles": 88366,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 12.266666666666634,
+        "time": 8.233333333333315,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -1130,7 +1150,7 @@
         "bones": 25,
         "cards": 2600,
         "lod": "High",
-        "animationMs": 0.20000004768371582,
+        "animationMs": 0,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -1138,10 +1158,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 49,
+      "programs": 50,
       "memory": {
-        "geometries": 126,
-        "textures": 26
+        "geometries": 130,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1154,37 +1174,39 @@
       },
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.01249219237977,
-        "frameMs": 5.555170020818876,
+        "fps": 180.00919026004104,
+        "frameMs": 5.555271920035867,
         "p50Ms": 5.599999904632568,
-        "p95Ms": 5.700000047683716,
-        "p99Ms": 5.799999952316284,
-        "cpuMs": 2.4398058251104473,
-        "gpuMs": 3.800458407988588,
-        "frame": 111330,
-        "calls": 145,
-        "triangles": 4077906,
+        "p95Ms": 5.699999928474426,
+        "p99Ms": 5.700000047683716,
+        "cpuMs": 1.8487804886242767,
+        "gpuMs": 3.91506021052632,
+        "frame": 71970,
+        "calls": 162,
+        "triangles": 4043388,
         "points": 1034,
         "lines": 0,
-        "geometries": 126,
-        "textures": 26,
+        "geometries": 130,
+        "textures": 25,
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1441,
-        "gpuSamples": 701,
+        "samples": 901,
+        "gpuSamples": 475,
+        "maxFrameMs": 6,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 2.399999976158142,
-          "p95Ms": 3.299999952316284,
-          "p99Ms": 3.799999952316284
+          "p50Ms": 1.8000000715255737,
+          "p95Ms": 2.399999976158142,
+          "p99Ms": 2.600000023841858
         },
         "gpuPercentiles": {
-          "p50Ms": 4.020224,
-          "p95Ms": 5.310464,
-          "p99Ms": 5.504
+          "p50Ms": 3.96288,
+          "p95Ms": 4.52096,
+          "p99Ms": 5.044224
         }
       },
       "renderer": {
@@ -1208,12 +1230,12 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
-        "time": 11.233333333333304,
+        "time": 8.233333333333315,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -1231,10 +1253,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 50,
+      "programs": 51,
       "memory": {
-        "geometries": 126,
-        "textures": 26
+        "geometries": 130,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1244,37 +1266,39 @@
       "pose": "WatchingSnow",
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.00971006521095,
-        "frameMs": 5.555255878350876,
+        "fps": 179.4143531516742,
+        "frameMs": 5.573690077931586,
         "p50Ms": 5.599999904632568,
         "p95Ms": 5.700000047683716,
-        "p99Ms": 5.700000047683716,
-        "cpuMs": 2.4800967517686696,
-        "gpuMs": 4.389236921379306,
-        "frame": 122238,
-        "calls": 204,
-        "triangles": 4104106,
+        "p99Ms": 5.800000071525574,
+        "cpuMs": 1.722048995224033,
+        "gpuMs": 3.287494368678629,
+        "frame": 79560,
+        "calls": 198,
+        "triangles": 4101286,
         "points": 1034,
         "lines": 0,
-        "geometries": 126,
-        "textures": 26,
+        "geometries": 130,
+        "textures": 25,
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1446,
-        "gpuSamples": 725,
+        "samples": 897,
+        "gpuSamples": 613,
+        "maxFrameMs": 21.800000071525574,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 2.4000000953674316,
-          "p95Ms": 3.200000047683716,
-          "p99Ms": 3.600000023841858
+          "p50Ms": 1.6999999284744263,
+          "p95Ms": 2.299999952316284,
+          "p99Ms": 2.600000023841858
         },
         "gpuPercentiles": {
-          "p50Ms": 4.443136,
-          "p95Ms": 4.854784,
-          "p99Ms": 4.975616
+          "p50Ms": 2.400256,
+          "p95Ms": 4.862976,
+          "p99Ms": 4.983808
         }
       },
       "renderer": {
@@ -1298,12 +1322,12 @@
         }
       },
       "coco": {
-        "draws": 34,
-        "triangles": 91506,
+        "draws": 28,
+        "triangles": 88366,
         "visible": true,
         "source": "Public",
         "state": "WatchingSnow",
-        "time": 11.266666666666637,
+        "time": 8.233333333333315,
         "position": [
           1.8,
           -0.35786811061030604,
@@ -1321,10 +1345,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 50,
+      "programs": 51,
       "memory": {
-        "geometries": 126,
-        "textures": 26
+        "geometries": 130,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1334,37 +1358,39 @@
       "gift": true,
       "width": 1920,
       "height": 1080,
-      "duration": 8,
+      "duration": 5,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 180.01125070316894,
-        "frameMs": 5.555208333333334,
-        "p50Ms": 5.599999904632568,
+        "fps": 180.01278670440252,
+        "frameMs": 5.555160932218063,
+        "p50Ms": 5.5,
         "p95Ms": 5.700000047683716,
         "p99Ms": 5.799999952316284,
-        "cpuMs": 2.9835530879346965,
-        "gpuMs": 4.087536401433696,
-        "frame": 133080,
-        "calls": 217,
-        "triangles": 4104172,
+        "cpuMs": 2.032039912074738,
+        "gpuMs": 2.328297757847532,
+        "frame": 87186,
+        "calls": 211,
+        "triangles": 4101352,
         "points": 1034,
         "lines": 0,
-        "geometries": 128,
-        "textures": 26,
+        "geometries": 132,
+        "textures": 25,
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 1440,
-        "gpuSamples": 558,
+        "samples": 901,
+        "gpuSamples": 446,
+        "maxFrameMs": 5.899999976158142,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 2.899999976158142,
-          "p95Ms": 3.899999976158142,
-          "p99Ms": 4.299999952316284
+          "p50Ms": 2,
+          "p95Ms": 2.700000047683716,
+          "p99Ms": 3
         },
         "gpuPercentiles": {
-          "p50Ms": 5.336064,
-          "p95Ms": 5.506048,
-          "p99Ms": 5.55008
+          "p50Ms": 2.290688,
+          "p95Ms": 2.37056,
+          "p99Ms": 5.307392
         }
       },
       "renderer": {
@@ -1388,12 +1414,12 @@
         }
       },
       "coco": {
-        "draws": 34,
-        "triangles": 91506,
+        "draws": 28,
+        "triangles": 88366,
         "visible": true,
         "source": "Public",
-        "state": "Sitting",
-        "time": 11.233333333333304,
+        "state": "InvestigatingGift",
+        "time": 8.233333333333315,
         "position": [
           0.7939256729003875,
           -0.13867245905539893,
@@ -1411,10 +1437,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 51,
+      "programs": 52,
       "memory": {
-        "geometries": 128,
-        "textures": 26
+        "geometries": 132,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1428,34 +1454,36 @@
       "height": 1080,
       "warmupSeconds": 2,
       "statistics": {
-        "fps": 161.4380119834332,
-        "frameMs": 6.194328013049493,
-        "p50Ms": 5.700000047683716,
-        "p95Ms": 7.199999928474426,
-        "p99Ms": 7.5,
-        "cpuMs": 3.6130017344884484,
-        "gpuMs": 5.3375643526938505,
-        "frame": 425868,
-        "calls": 236,
-        "triangles": 2263456,
+        "fps": 179.9774803153185,
+        "frameMs": 5.556250694520289,
+        "p50Ms": 5.599999904632568,
+        "p95Ms": 5.700000047683716,
+        "p99Ms": 5.799999952316284,
+        "cpuMs": 2.1928160016233584,
+        "gpuMs": 2.521325465223185,
+        "frame": 413352,
+        "calls": 232,
+        "triangles": 2260716,
         "points": 1034,
         "lines": 0,
-        "geometries": 128,
-        "textures": 26,
+        "geometries": 132,
+        "textures": 25,
         "width": 1920,
         "height": 1080,
         "dpr": 1.0000000149011612,
-        "samples": 48431,
-        "gpuSamples": 24259,
+        "samples": 53994,
+        "gpuSamples": 25678,
+        "maxFrameMs": 21.600000023841858,
+        "longFrameRatio": 0,
         "cpuPercentiles": {
-          "p50Ms": 3.600000023841858,
-          "p95Ms": 4.800000071525574,
-          "p99Ms": 5.5
+          "p50Ms": 2.1999999284744263,
+          "p95Ms": 2.899999976158142,
+          "p99Ms": 3.3000000715255737
         },
         "gpuPercentiles": {
-          "p50Ms": 5.286912,
-          "p95Ms": 6.55872,
-          "p99Ms": 6.912
+          "p50Ms": 2.13504,
+          "p95Ms": 5.248,
+          "p99Ms": 5.449728
         }
       },
       "renderer": {
@@ -1479,8 +1507,8 @@
         }
       },
       "coco": {
-        "draws": 29,
-        "triangles": 87386,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sleeping",
@@ -1494,7 +1522,7 @@
         "bones": 25,
         "cards": 0,
         "lod": "High",
-        "animationMs": 0,
+        "animationMs": 0.10000002384185791,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -1502,10 +1530,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 51,
+      "programs": 52,
       "memory": {
-        "geometries": 128,
-        "textures": 26
+        "geometries": 132,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     }
@@ -1533,8 +1561,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1556,10 +1584,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 49,
+      "programs": 50,
       "memory": {
-        "geometries": 127,
-        "textures": 26
+        "geometries": 131,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1585,8 +1613,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1608,10 +1636,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 49,
+      "programs": 50,
       "memory": {
-        "geometries": 127,
-        "textures": 26
+        "geometries": 131,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1637,8 +1665,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1660,10 +1688,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 49,
+      "programs": 50,
       "memory": {
-        "geometries": 127,
-        "textures": 26
+        "geometries": 131,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1689,8 +1717,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1704,7 +1732,7 @@
         "bones": 25,
         "cards": 0,
         "lod": "High",
-        "animationMs": 0.19999992847442627,
+        "animationMs": 0,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -1712,10 +1740,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 49,
+      "programs": 50,
       "memory": {
-        "geometries": 127,
-        "textures": 26
+        "geometries": 131,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1741,8 +1769,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1764,10 +1792,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 49,
+      "programs": 50,
       "memory": {
-        "geometries": 127,
-        "textures": 26
+        "geometries": 131,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     }
@@ -1795,8 +1823,8 @@
         }
       },
       "coco": {
-        "draws": 32,
-        "triangles": 42238,
+        "draws": 26,
+        "triangles": 38130,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1810,7 +1838,7 @@
         "bones": 25,
         "cards": 0,
         "lod": "Low",
-        "animationMs": 0.09999990463256836,
+        "animationMs": 0,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -1818,10 +1846,10 @@
         810
       ],
       "webglError": 0,
-      "programs": 70,
+      "programs": 71,
       "memory": {
-        "geometries": 119,
-        "textures": 19
+        "geometries": 123,
+        "textures": 18
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1847,8 +1875,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1870,10 +1898,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 79,
+      "programs": 80,
       "memory": {
-        "geometries": 125,
-        "textures": 26
+        "geometries": 129,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1899,8 +1927,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1922,10 +1950,10 @@
         1080
       ],
       "webglError": 0,
-      "programs": 75,
+      "programs": 76,
       "memory": {
-        "geometries": 125,
-        "textures": 26
+        "geometries": 129,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     },
@@ -1951,8 +1979,8 @@
         }
       },
       "coco": {
-        "draws": 33,
-        "triangles": 88906,
+        "draws": 27,
+        "triangles": 85766,
         "visible": true,
         "source": "Public",
         "state": "Sitting",
@@ -1966,7 +1994,7 @@
         "bones": 25,
         "cards": 0,
         "lod": "High",
-        "animationMs": 0,
+        "animationMs": 0.10000002384185791,
         "pickables": 1
       },
       "drawingBuffer": [
@@ -1974,18 +2002,18 @@
         1080
       ],
       "webglError": 0,
-      "programs": 75,
+      "programs": 76,
       "memory": {
-        "geometries": 125,
-        "textures": 26
+        "geometries": 129,
+        "textures": 25
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
     }
   ],
   "recovery": {
     "before": {
-      "draws": 33,
-      "triangles": 88906,
+      "draws": 27,
+      "triangles": 85766,
       "visible": true,
       "source": "Public",
       "state": "Sitting",
@@ -1999,12 +2027,12 @@
       "bones": 25,
       "cards": 0,
       "lod": "High",
-      "animationMs": 0,
+      "animationMs": 0.10000002384185791,
       "pickables": 1
     },
     "after": {
-      "draws": 33,
-      "triangles": 88906,
+      "draws": 27,
+      "triangles": 85766,
       "visible": true,
       "source": "Public",
       "state": "Sitting",
@@ -2018,7 +2046,7 @@
       "bones": 25,
       "cards": 0,
       "lod": "High",
-      "animationMs": 0,
+      "animationMs": 0.10000002384185791,
       "pickables": 1
     }
   }
