@@ -105,6 +105,19 @@
                 <label>Lanterns <input name="lanternsEnabled" type="checkbox"></label>
               </fieldset>
               <button id="reset-settings" type="button">Restore defaults</button>
+              <details class="advanced" data-coco-settings hidden>
+                <summary>Coco</summary>
+                <label><input name="cocoEnabled" type="checkbox"> Show Coco</label>
+                <label><input name="cocoAutonomousBehavior" type="checkbox"> Autonomous behavior</label>
+                <label><input name="cocoInteractionEnabled" type="checkbox"> Interactions</label>
+                <label><input name="cocoAnimationEnabled" type="checkbox"> Animation</label>
+                <label><input name="cocoFurEnabled" type="checkbox"> Fur detail</label>
+                <label>Appearance <select name="cocoAppearance"><option>Public</option><option>Private</option></select></label>
+                <div data-coco-debug hidden>
+                  <label><input name="cocoDebugBounds" type="checkbox"> Bounds</label>
+                  <label><input name="cocoDebugSkeleton" type="checkbox"> Skeleton</label>
+                </div>
+              </details>
               <details class="advanced" data-decoration-settings hidden>
                 <summary>Christmas decorations</summary>
                 <label><input type="checkbox" name="decorationsEnabled"> Decorations</label>

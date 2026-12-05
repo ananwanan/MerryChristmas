@@ -57,3 +57,7 @@ The build writes static files to `dist/`. See [milestone evidence](docs/mileston
 `npm run evidence:m4 -- --gpu-captures` builds and captures the M4 scene in Microsoft Edge. `npm run perf:m4` samples the physical GPU after a production build. See the [M4 reproduction commands](docs/milestones/M4.md#reproduction) for the matched baseline, soak and resource checks.
 
 `npm run evidence:m3` builds and captures the production scene with Playwright. Add `-- --gpu-captures` for captures in installed Microsoft Edge. After building, `npm run perf:m3` measures physical-GPU performance in Edge and saves the raw results in `.m3-results/`. The corresponding M2 commands remain available for use at the M2 baseline.
+
+### Coco in Winter Scene
+
+Choose a Coco camera from the camera selector to see the public tuxedo cat. The Coco settings contain visibility, autonomous behavior, interaction and fur controls. See [M7 evidence](docs/milestones/M7.md) and the [local private asset workflow](docs/rendering/coco-model.md).

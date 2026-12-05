@@ -8,7 +8,7 @@ export const warmupSeconds = 2;
 export const softwareArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 export async function withEvidence({ port, gpu, gpuArgs = [], run }) {
-  const server = await preview({ preview: { host: '127.0.0.1', port, strictPort: true } });
+  const server = await preview({ build: { outDir: process.env.EVIDENCE_DIST ?? 'dist' }, preview: { host: '127.0.0.1', port, strictPort: true } });
   let browser;
   const errors = [];
   try {

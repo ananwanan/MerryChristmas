@@ -11,7 +11,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M4 | GPU particle systems | Implementation Complete, Local Acceptance Passed, Hardware Verified, Visual Review Passed, [CI Passed](https://github.com/ananwanan/MerryChristmas/actions/runs/47416739783) |
 | M5 | Cinematic winter environment | Implementation Complete, Local Acceptance Passed, Visual Review Passed, RTX 4060 Ti Hardware Verified |
 | M6 | Christmas decorations | Implemented, visual review and RTX 4060 Ti evidence recorded |
-| M7 | Animated tuxedo cat | Pending |
+| M7 | Animated tuxedo cat | Candidate in development, visual refinement pending |
 | M8 | Cinematic camera and timeline | Pending |
 | M9 | Music and sound effects | Pending |
 | M10 | UI and interaction | Pending |
@@ -80,3 +80,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 - The default Winter Scene adds seeded ornaments, fairy lights, a gold topper, procedural gifts and foreground props. [Implementation and verification](M6.md).
 - The 11 focused M6 checks passed locally. [Feature PR and current checks](https://github.com/ananwanan/MerryChristmas/pull/8).
 - [Matched M5 comparison](../screenshots/m6-m5-comparison.png) · [Orbit](../screenshots/m6-orbit.webp) · [RTX 4060 Ti timings and recovery](../validation/m6-rtx4060ti.json).
+
+## M7 evidence
+
+- M6 baseline passed all 55 local checks. [Coco implementation and acceptance](M7.md).

@@ -20,7 +20,9 @@
     "evidence:m5": "npm run build && node tests/render-evidence-m5.mjs",
     "perf:m5": "node tests/render-evidence-m5.mjs --hardware",
     "evidence:m6": "npm run build && node tests/render-evidence-m6.mjs",
-    "perf:m6": "node tests/render-evidence-m6.mjs --hardware"
+    "perf:m6": "node tests/render-evidence-m6.mjs --hardware",
+    "evidence:m7": "npm run build && node tests/render-evidence-m7.mjs",
+    "perf:m7": "node tests/render-evidence-m7.mjs --hardware"
   },
   "dependencies": {
     "three": "0.187.0"

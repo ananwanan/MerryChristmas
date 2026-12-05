@@ -1,0 +1,142 @@
+import { MathUtils, Vector3 } from 'three';
+import type { CocoBehavior } from './CocoBehavior';
+import type { CocoModel } from './CocoModel';
+
+const legs = ['FrontL','FrontR','HindL','HindR'];
+const tau = 2*Math.PI;
+
+export class CocoAnimation {
+  private sit = 1;
+  private lie = 0;
+  private reach = 0;
+  private pitch = 0;
+  private yaw = 0;
+  private readonly target = new Vector3();
+  private readonly ground = new Vector3();
+  private readonly local = new Vector3();
+  private readonly arrays = legs.map(() => ({ base:0, bend:0, a:0, b:0 }));
+  private readonly upper;
+  private readonly lower;
+  private readonly paws;
+  private readonly tail;
+  private readonly pelvisHeight;
+
+  constructor(private readonly model: CocoModel) {
+    this.upper = legs.map(leg => model.bone(leg+'Upper'));
+    this.lower = legs.map(leg => model.bone(leg+'Lower'));
+    this.paws = legs.map(leg => model.bone(leg+'Paw'));
+    this.tail = Array.from({ length:6 }, (_,i) => model.bone('Tail'+(i+1)));
+    this.pelvisHeight = model.bone('Pelvis').position.y;
+    for (let i=0;i<legs.length;i++) {
+      const lower=this.lower[i].position, paw=this.paws[i].position;
+      const base=Math.atan2(lower.z,-lower.y);
+      const bend=Math.atan2(paw.z,-paw.y)-base;
+      this.arrays[i] = { base,bend,a:Math.hypot(lower.z,lower.y),b:Math.hypot(paw.z,paw.y) };
+    }
+  }
+
+  reset() { this.sit=1; this.lie=this.reach=this.pitch=this.yaw=0; }
+
+  pose(behavior: CocoBehavior, dt: number, motion: boolean, wind: number, brightness: number) {
+    const model = this.model, root = model.root;
+    const { state, time, since, speed, travelled, navigation } = behavior;
+    const t = motion ? time : 0;
+    const age = Math.max(0,time-since);
+    const sitting = ['Sitting','LookingAround','WatchingSnow','WatchingLights','Greeting','InvestigatingGift'].includes(state);
+    const lying = state==='Resting' || state==='Sleeping';
+    const reaching = motion && (state==='Playing' || state==='WatchingSnow' || state==='InvestigatingGift')
+      ? Math.sin(Math.PI*MathUtils.smoothstep(age,1,2.65)) : 0;
+    this.sit = MathUtils.damp(this.sit,Number(sitting),5,dt);
+    this.lie = MathUtils.damp(this.lie,Number(lying),3.4,dt);
+    this.reach = MathUtils.damp(this.reach,reaching,7,dt);
+    const sit = this.sit, lie = this.lie;
+    model.model.position.y = 0;
+    root.position.copy(behavior.position);
+    root.rotation.set(0,behavior.yaw,-lie*.74,'YXZ');
+    const cushion = 1-MathUtils.smoothstep(root.position.distanceTo(model.mat.position),.12,.43);
+    model.shadow.position.y = .008+cushion*.056;
+    const pelvis = model.bone('Pelvis');
+    pelvis.position.y = this.pelvisHeight - .129*sit-.162*lie+cushion*.052;
+    pelvis.rotation.x = -.51*sit+.02*lie;
+    const breath = Math.sin(t*(lying ? 1.44 : 2.71))*.009;
+    model.bone('Spine').rotation.x = breath + .025*sit;
+    model.bone('Chest').rotation.x = -.03*sit + .09*lie + breath;
+    model.bone('Neck').rotation.x = .075*sit+.11*lie;
+    model.bone('Neck').rotation.z = -.11*lie;
+
+    const head = model.bone('Head');
+    root.updateWorldMatrix(true,true);
+    this.target.copy(behavior.look);
+    this.target.sub(head.getWorldPosition(this.local));
+    const horizontal = Math.hypot(this.target.x,this.target.z);
+    const desiredYaw = Math.atan2(this.target.x,this.target.z)-behavior.yaw;
+    const lookYaw = MathUtils.clamp(Math.atan2(Math.sin(desiredYaw),Math.cos(desiredYaw)),-.78,.78);
+    const lookPitch = MathUtils.clamp(-Math.atan2(this.target.y,Math.max(.07,horizontal)),-.5,.26);
+    this.pitch = MathUtils.damp(this.pitch,lookPitch,8,dt);
+    this.yaw = MathUtils.damp(this.yaw,lookYaw,8,dt);
+    const stretch = state==='WakingUp' ? Math.sin(Math.PI*MathUtils.smoothstep(age,0,2.1)) : 0;
+    head.rotation.set(this.pitch*(1-lie)+.31*sit+.19*lie+.18*stretch,
+      (this.yaw+(state==='LookingAround' ? .33*Math.sin(age*2) : 0))*(1-lie),
+      .48*lie + (state==='Greeting' ? Math.sin(age*2)*.075 : 0));
+
+    for (let i=0;i<2;i++) {
+      const ear = model.bone(i===0 ? 'Ear_L' : 'Ear_R');
+      const twitch = Math.max(0,Math.sin(t*1.94+i*1.9))**20;
+      ear.rotation.y = (i===0 ? 1 : -1)*(.10*twitch+.16*this.yaw);
+      ear.rotation.z = .10*twitch;
+      const blinkTime = (t+.24+(Math.sin(t*.23)*.51))%4.8;
+      const blink = Math.max(0,1-Math.abs(blinkTime-3.67)/.11);
+      const slow = state==='Greeting' ? Math.sin(Math.PI*MathUtils.smoothstep(age,.18,1.9)) : 0;
+      const open = Math.max(.04,1-Math.max(lie*.99,blink,slow*.95));
+      const eye = model.eyes[i];
+      eye.gaze.scale.y = open;
+      eye.gaze.rotation.set(this.pitch*.17,this.yaw*.15,0);
+      eye.pupil.scale.x = .0039 + .0038*(1-MathUtils.clamp(brightness/3,0,1)) + .001*(state==='Playing' ? 1 : 0);
+      eye.lid.visible = open < .26;
+      eye.gaze.visible = open >= .26;
+    }
+
+    model.whiskers.rotation.y = Math.sin(t*4.1)*wind*.017 + this.reach*.045;
+    for (let i=0;i<this.tail.length;i++) {
+      const phase = t*2.1-i*.39;
+      this.tail[i].rotation.set(.048*Math.cos(phase)+.085*sit+.09*lie, .14*Math.sin(phase)+.23*lie, .038*Math.sin(phase));
+    }
+    root.updateWorldMatrix(true,true);
+    for (let i=0;i<legs.length;i++) {
+      const upper = this.upper[i], lower = this.lower[i], paw = this.paws[i];
+      const { base,bend,a,b } = this.arrays[i];
+      const walk = MathUtils.smoothstep(speed,.009,.22)*(1-lie);
+      const phase = travelled/.152*tau + [0,Math.PI,Math.PI*.52,Math.PI*1.52][i];
+      const stride = -.038*Math.cos(phase)*walk;
+      const lift = .032*Math.max(0,Math.sin(phase))*walk;
+      const action = i===0 ? this.reach : 0;
+      this.ground.set(upper.position.x,0,(i<2 ? .131 : -.195)+stride);
+      root.localToWorld(this.ground);
+      this.ground.y = (navigation?.height(this.ground.x,this.ground.z) ?? behavior.position.y)
+        + cushion*.050 + (i<2 ? .041 : .078) + lift + action*.108;
+      this.ground.z += Math.cos(behavior.yaw)*(.10*action+.085*stretch+lie*(i<2?.086:-.02));
+      this.ground.x += Math.sin(behavior.yaw)*(.10*action+.085*stretch+lie*(i<2?.086:-.02));
+      upper.parent!.worldToLocal(this.ground).sub(upper.position);
+      const down = -this.ground.y, forward = this.ground.z;
+      const length = MathUtils.clamp(Math.hypot(down,forward),Math.abs(a-b)+.001,a+b-.001);
+      const turn = Math.sign(bend)*Math.acos(MathUtils.clamp((length**2-a*a-b*b)/(2*a*b),-1,1));
+      const angle = Math.atan2(forward,down)-Math.atan2(b*Math.sin(turn),a+b*Math.cos(turn));
+      upper.rotation.x = base-angle;
+      lower.rotation.x = bend-turn;
+      const torsoPitch = pelvis.rotation.x + (i<2 ? model.bone('Spine').rotation.x + model.bone('Chest').rotation.x : 0);
+      paw.rotation.x = -(torsoPitch+upper.rotation.x+lower.rotation.x) + action*.75 + lie*.27;
+    }
+    if (lie < .25) {
+      root.updateWorldMatrix(true,true);
+      let clearance = Infinity;
+      for (let i=0;i<model.feet.length;i++) {
+        if (i===0 && this.reach>.05) continue;
+        model.feet[i].getWorldPosition(this.ground);
+        const floor = navigation?.height(this.ground.x,this.ground.z) ?? behavior.position.y;
+        const height = floor + cushion*.052;
+        clearance = Math.min(clearance,this.ground.y-height);
+      }
+      model.model.position.y = -MathUtils.clamp(clearance,-.022,.065);
+    }
+  }
+}
