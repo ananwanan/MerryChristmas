@@ -26,6 +26,7 @@ export class Lighting {
   private foliage?: FoliageLighting;
   private readonly target = new Vector3();
   private readonly moonRay = new Vector3();
+  private worldMoon?: Vector3;
   private readonly rimRay = new Vector3();
   private shadowUpdates = 0;
 
@@ -94,6 +95,12 @@ export class Lighting {
     this.updateFoliage();
   }
 
+  setMoonDirection(direction?: Vector3) {
+    if ((!direction && !this.worldMoon) || (direction && this.worldMoon?.equals(direction))) return;
+    this.worldMoon = direction;
+    this.fit();
+  }
+
   fit(bounds = this.bounds) {
     this.bounds.copy(bounds);
     const center = bounds.getCenter(this.target);
@@ -101,7 +108,12 @@ export class Lighting {
     const span = Math.max(size.y * 0.76, Math.hypot(size.x, size.z) * 0.68, 0.7);
     const scale = Math.max(0.35, size.y / 4.5);
     const style = lightingPresets[this.settings?.lightingPreset ?? 'Winter Night'];
-    this.moon.position.fromArray(style.moonPosition).multiplyScalar(scale).add(center);
+    this.moon.position.fromArray(style.moonPosition);
+    if (this.worldMoon) {
+      const distance = this.moon.position.length();
+      this.moon.position.copy(this.worldMoon).multiplyScalar(distance);
+    }
+    this.moon.position.multiplyScalar(scale).add(center);
     this.key.position.set(-4.6, 3.7, 5.6).multiplyScalar(scale).add(center);
     this.rim.position.set(-3.8, 1.65, -3.4).multiplyScalar(scale).add(center);
     for (const light of [this.moon, this.key, this.rim]) light.target.position.copy(center);

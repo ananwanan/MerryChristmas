@@ -152,24 +152,61 @@ export const snowVertex = /* glsl */ `
   uniform vec3 snowLight;
   uniform vec3 snowFog;
   uniform float fogDensity;
+  uniform bool environmentSnow;
+  uniform bool winterTerrain;
+  uniform bool winterHouse;
+  uniform sampler2D winterHeight;
+  uniform float winterRange;
+  uniform float winterSeed;
+  uniform vec4 houseTransform;
+  uniform vec4 houseRoof;
+
+  float collisionHeight(vec2 p) {
+    float h = -0.19;
+    if (winterTerrain && max(abs(p.x), abs(p.y)) < winterRange) {
+      ivec2 size = textureSize(winterHeight, 0);
+      vec2 samplePos = (p / (winterRange * 2.0) + 0.5) * vec2(size - 1);
+      ivec2 i = clamp(ivec2(samplePos), ivec2(0), size - 2);
+      vec2 f = samplePos - vec2(i);
+      float a = mix(texelFetch(winterHeight, i, 0).r, texelFetch(winterHeight, i + ivec2(1, 0), 0).r, f.x);
+      float b = mix(texelFetch(winterHeight, i + ivec2(0, 1), 0).r, texelFetch(winterHeight, i + ivec2(1, 1), 0).r, f.x);
+      h = mix(a, b, f.y);
+    }
+    vec2 delta = p - houseTransform.xy;
+    vec2 local = mat2(houseTransform.z, houseTransform.w, -houseTransform.w, houseTransform.z) * delta;
+    if (winterHouse && abs(local.x) < houseRoof.y && abs(local.y) < houseRoof.x) {
+      h = max(h, houseRoof.z - abs(local.y) * houseRoof.w);
+    }
+    return h;
+  }
+
   void main() {
     sprite = position.xy;
     tail = 0.0;
     float velocity = mix(0.32, 0.76, pow(shape.x, 1.3)) * SPEED;
-    float lifetime = volumeSize.y / velocity;
+    vec3 extent = volumeSize;
+    if (environmentSnow) extent = vec3(MAX_DISTANCE * 2.1, 11.0, MAX_DISTANCE * 2.1);
+    float lifetime = extent.y / velocity;
     float age = fract(phase.x + time / lifetime);
     float lifeSeconds = age * lifetime;
-    vec3 origin = volumeMin + vec3(phase.y, 1.0, phase.z) * volumeSize;
+    vec3 origin = volumeMin + vec3(phase.y, 1.0, phase.z) * extent;
+    if (environmentSnow) {
+      vec2 seedOffset = fract(vec2(winterSeed * 0.037, winterSeed * 0.093));
+      origin = vec3((fract(vec2(phase.y, phase.z) + seedOffset) - 0.5).x * extent.x,
+        9.8, (fract(vec2(phase.y, phase.z) + seedOffset) - 0.5).y * extent.z);
+    }
     vec3 center = origin;
-    center.y -= volumeSize.y * (age * (0.91 + 0.09 * age));
+    center.y -= extent.y * (age * (0.91 + 0.09 * age));
     vec2 drift = windDisplacement(origin, lifeSeconds, shape.w, RESPONSE);
     drift += 0.19 * vec2(sin(lifeSeconds * 0.57 + shape.z * TAU), cos(lifeSeconds * 0.49 + phase.y * TAU));
-    vec2 uv = fract((center.xz - volumeMin.xz + drift) / volumeSize.xz);
-    center.xz = volumeMin.xz + uv * volumeSize.xz;
+    vec2 lower = environmentSnow ? cameraPosition.xz - extent.xz * 0.5 : volumeMin.xz;
+    vec2 uv = fract((center.xz - lower + drift) / extent.xz);
+    center.xz = lower + uv * extent.xz;
+    float floor = environmentSnow ? collisionHeight(center.xz) : floorHeight;
     float edge = min(min(uv.x, uv.y), min(1.0 - uv.x, 1.0 - uv.y));
     float distance = length((modelViewMatrix * vec4(center, 1.0)).xyz);
     opacity = fadeCycle(age, 0.09, 0.87) * smoothstep(0.0, 0.075, edge) *
-      smoothstep(floorHeight + 0.11, floorHeight + 0.50, center.y) *
+      smoothstep(floor + 0.11, floor + 0.50, center.y) *
       smoothstep(MIN_DISTANCE, ENTER_DISTANCE, distance) *
       (1.0 - smoothstep(LEAVE_DISTANCE, MAX_DISTANCE, distance));
     opacity *= OPACITY * (0.42 + shape.y * 0.58);

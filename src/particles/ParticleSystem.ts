@@ -11,7 +11,7 @@ import { ParticleEmitter } from './ParticleEmitter';
 import { magicVertex } from './ParticleShaders';
 import { RibbonPath } from './RibbonPath';
 import { SnowSystem } from './SnowSystem';
-import { treeSnowVolumes } from './SnowVolume';
+import { treeSnowVolumes, type EnvironmentSnow } from './SnowVolume';
 import { SparkleSystem } from './SparkleSystem';
 import { WindField } from './WindField';
 
@@ -119,7 +119,8 @@ export class ParticleSystem {
   private lost = false;
   private disposed = false;
   private time = 0;
-  private readonly wind = new WindField();
+  readonly wind = new WindField();
+  private environment?: EnvironmentSnow;
 
   constructor(private readonly parent: Object3D) {}
 
@@ -145,10 +146,11 @@ export class ParticleSystem {
     this.applySettings();
   }
 
-  configure(settings: Readonly<Settings>, fog: FogExp2) {
+  configure(settings: Readonly<Settings>, fog: FogExp2, environment?: EnvironmentSnow) {
     const oldStrength = this.wind.strength;
     this.settings = settings;
     this.fog = fog;
+    this.environment = environment;
     this.wind.configure(settings.windStrength);
     this.applySettings();
     if (oldStrength !== this.wind.strength) this.graphics?.updateWindOverlay(this.wind);
@@ -179,6 +181,7 @@ export class ParticleSystem {
       }
     }
     graphics.snow.configureFog(fog);
+    graphics.snow.configureEnvironment(this.environment);
     graphics.debugVolumes(mode === 'volumes' && settings.renderView === 'beauty', this.wind);
   }
 

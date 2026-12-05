@@ -1,8 +1,8 @@
-import { Color, Vector3, type FogExp2 } from 'three';
+import { Color, Vector3, Vector4, type FogExp2 } from 'three';
 import type { ResourceManager } from '../resources/ResourceManager';
 import { ParticleEmitter } from './ParticleEmitter';
 import { snowVertex } from './ParticleShaders';
-import type { SnowLayer, SnowVolume } from './SnowVolume';
+import type { EnvironmentSnow, SnowLayer, SnowVolume } from './SnowVolume';
 
 export const snowLayers = ['far', 'mid', 'near'] as const;
 
@@ -33,8 +33,26 @@ export class SnowSystem {
       }, {
         volumeMin: { value: volume.bounds.min }, volumeSize: { value: volume.bounds.getSize(new Vector3()) },
         floorHeight: { value: volume.floor }, snowLight: { value: ice.clone() }, snowFog: { value: new Color() },
-        fogDensity: { value: 0 },
+        fogDensity: { value: 0 }, environmentSnow: { value: false },
+        winterHeight: { value: null }, winterRange: { value: 1 }, winterSeed: { value: 0 },
+        winterTerrain: { value: false }, winterHouse: { value: false },
+        houseTransform: { value: new Vector4() }, houseRoof: { value: new Vector4() },
       });
+    }
+  }
+
+  configureEnvironment(environment?: EnvironmentSnow) {
+    for (const layer of snowLayers) {
+      const u = this.emitters[layer].uniforms;
+      u.environmentSnow.value = Boolean(environment);
+      u.winterHeight.value = environment?.texture ?? null;
+      if (!environment) continue;
+      u.winterRange.value = environment.range;
+      u.winterSeed.value = environment.seed % 65521;
+      u.winterTerrain.value = environment.terrain;
+      u.winterHouse.value = environment.cottage;
+      u.houseTransform.value.fromArray(environment.houseTransform);
+      u.houseRoof.value.fromArray(environment.houseRoof);
     }
   }
 
