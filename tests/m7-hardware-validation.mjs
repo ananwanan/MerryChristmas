@@ -29,9 +29,9 @@ export async function validateHardware({ browser,open,errors,platform }) {
     const { gl, capabilities, three }=engine.renderer;
     return { renderer:capabilities,coco:engine.scenes.current.coco?.statistics ?? null,
       drawingBuffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],webglError:gl.getError(),
-      programs:three.info.programs?.length,userAgent:navigator.userAgent };
+      programs:three.info.programs?.length,memory:{ ...three.info.memory },userAgent:navigator.userAgent };
   });
-  const sample=async (page,scenario) => {
+  const sampleOnce=async (page,scenario) => {
     const { width=1920,height=1080, duration=seconds }=scenario;
     await page.setViewportSize({ width,height });
     await page.bringToFront();
@@ -62,9 +62,22 @@ export async function validateHardware({ browser,open,errors,platform }) {
     });
     const state=await health(page);
     if (!statistics.samples || state.webglError) throw new Error('Invalid hardware sample: '+scenario.name);
-    results.push({ ...scenario,width,height,duration,warmupSeconds,statistics,...state });
+    return { ...scenario,width,height,duration,warmupSeconds,statistics,...state };
+  };
+  const sample=async (page,scenario) => {
+    let result;
+    try { result=await sampleOnce(page,scenario); }
+    catch (error) {
+      if (!/Execution context was destroyed|Target closed|no frames|Invalid hardware sample/i.test(error.message)) throw error;
+      console.warn('Retrying '+scenario.name+': '+error.message);
+      await page.reload();
+      await page.waitForFunction(()=>window.renderLab && document.querySelector('canvas')?.dataset.rendered);
+      result=await sampleOnce(page,scenario);
+      result.retried=true;
+    }
+    results.push(result);
     await writeFile('.m7-results/hardware-partial.json',JSON.stringify({ platform,results },null,2)+'\n');
-    console.log(scenario.name,statistics.samples,statistics.gpuMs);
+    console.log(scenario.name,result.statistics.samples,result.statistics.gpuMs);
   };
   const resolutions=[{ name:'1080p High' },{ name:'1440p High',width:2560,height:1440 },
     { name:'4K Ultra',width:3840,height:2160,quality:'Ultra' }];
@@ -101,6 +114,10 @@ export async function validateHardware({ browser,open,errors,platform }) {
     });
     rebuilds.push(await health(page));
   }
+  if (!rebuilds.every(state => state.coco?.pickables===1 && state.coco.visible &&
+      JSON.stringify(state.memory)===JSON.stringify(rebuilds[0].memory))) {
+    throw new Error('Coco rebuilds did not return to stable resource counts');
+  }
   const qualities=[];
   for (const quality of ['Low','Ultra','Medium','High']) {
     await configureCoco(page,{ quality });
@@ -112,10 +129,14 @@ export async function validateHardware({ browser,open,errors,platform }) {
     if (!ext) throw new Error('WEBGL_lose_context unavailable');
     const before=scene.coco.statistics;
     const canvas=lab.engine.renderer.canvas;
-    const lost=new Promise(done=>canvas.addEventListener('webglcontextlost',done,{ once:true }));
+    const transition=type=>new Promise((done,fail)=>{
+      const timeout=setTimeout(()=>fail(new Error(type+' timed out')),20_000);
+      canvas.addEventListener(type,()=>{ clearTimeout(timeout); done(); },{ once:true });
+    });
+    const lost=transition('webglcontextlost');
     ext.loseContext();
     await lost;
-    const restored=new Promise(done=>canvas.addEventListener('webglcontextrestored',done,{ once:true }));
+    const restored=transition('webglcontextrestored');
     await new Promise(done=>setTimeout(done,600));
     ext.restoreContext();
     await restored;

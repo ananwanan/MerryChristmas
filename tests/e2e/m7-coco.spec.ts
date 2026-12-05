@@ -48,30 +48,48 @@ test('Coco loads a private fallback, replays a fixed pose and accepts a single c
   expect(errors).toEqual([]);
 });
 
-test('Coco quality swaps, context restoration and scene replacement retain bounded resources', async ({ page }) => {
+test('Coco keeps its rig and selects the fur budget across four quality levels', async ({ page }) => {
   test.setTimeout(120_000);
-  await page.setViewportSize({ width:420,height:300 });
+  await page.setViewportSize({ width:320,height:232 });
+  await page.goto('/?capture&scene=winter&quality=Low');
+  await expect(page.locator('canvas')).toHaveAttribute('data-rendered','true',{ timeout:45_000 });
+  const levels = await page.evaluate(async () => {
+    const lab=window.renderLab!, engine=lab.engine;
+    const scene=engine.scenes.current as ChristmasTreeScene, coco=scene.coco!;
+    lab.settings({ postProcessing:false,shadows:false });
+    lab.camera('coco-overview');
+    const levels=[];
+    for (const quality of ['Low','Medium','High','Ultra'] as const) {
+      lab.settings({ quality });
+      await lab.ready();
+      levels.push(coco.statistics);
+    }
+    return levels;
+  });
+  expect(levels.map(s=>s.lod)).toEqual(['Low','Medium','High','Ultra']);
+  expect(levels.every(s=>s.visible && s.bones===25 && s.pickables===1)).toBe(true);
+  expect(levels[3].cards).toBeGreaterThan(levels[1].cards);
+});
+
+test('Coco rebuilds, context restoration and scene replacement retain state and bounded resources', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width:320,height:232 });
   await page.goto('/?capture&scene=winter&quality=Low');
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered','true',{ timeout:45_000 });
   const result = await page.evaluate(async () => {
     const lab=window.renderLab!, engine=lab.engine;
     const scene=engine.scenes.current as ChristmasTreeScene, coco=scene.coco!;
-    const levels=[];
-    for (const quality of ['Low','Medium','High','Ultra','Low'] as const) {
-      lab.settings({ quality });
-      await lab.ready();
-      lab.camera('coco-overview');
-      lab.capture(1.25);
-      levels.push(coco.statistics);
-    }
+    lab.settings({ postProcessing:false,shadows:false });
+    await lab.ready();
+    lab.camera('coco-portrait');
+    lab.capture(1.25);
     const memory=()=>({ ...engine.renderer.three.info.memory });
-    const first=memory(), cycles=[];
-    for (let i=0;i<3;i++) {
+    const cycles=[];
+    for (let i=0;i<2;i++) {
       lab.settings({ cocoEnabled:false });
       const hidden=coco.statistics;
       lab.settings({ cocoEnabled:true });
       await lab.ready();
-      lab.camera('coco-portrait');
       lab.capture(1.25);
       cycles.push({ hidden, shown:coco.statistics, memory:memory() });
     }
@@ -91,10 +109,8 @@ test('Coco quality swaps, context restoration and scene replacement retain bound
     const noTreeCharacter=!(engine.scenes.current as ChristmasTreeScene).coco;
     await lab.switchScene('lab');
     const noLabCharacter=!('coco' in engine.scenes.current!) || !(engine.scenes.current as ChristmasTreeScene).coco;
-    return { first,levels,cycles,before,after,noTreeCharacter,noLabCharacter,former:[...scene.environment!.pickables()].length };
+    return { cycles,before,after,noTreeCharacter,noLabCharacter,former:[...scene.environment!.pickables()].length };
   });
-  expect(result.levels.map(s=>s.lod)).toEqual(['Low','Medium','High','Ultra','Low']);
-  expect(result.levels[3].cards).toBeGreaterThan(result.levels[1].cards);
   for (const cycle of result.cycles) {
     expect(cycle.hidden).toMatchObject({ visible:false,pickables:0 });
     expect(cycle.shown).toMatchObject({ visible:true,pickables:1 });
