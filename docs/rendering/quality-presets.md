@@ -54,3 +54,7 @@ Forest thresholds apply to spatial region centers with hysteresis. Active counts
 | Ultra | 160 | 660 | 3 | 28 | 256² | 48 |
 
 Actual ornament counts depend on the generated branch attachments. All tiers retain the main gift arrangement, topper and props. Higher tiers increase bevel and ribbon resolution and enable gift shadow casting. The local lights are unshadowed and never follow the camera.
+
+## Coco
+
+Low uses the reduced GLB and plain PBR coat. Medium, High and Ultra support directional coat detail with up to 650, 2,600 and 5,400 near-camera strands respectively. Disabling Coco frees the character rig and unregisters it from selection. [Coco materials](coco-materials.md).

@@ -14,3 +14,6 @@ config/christmas.local.json
 .m5-baseline-dist/
 .m5-results/
 .m6-results/
+assets-private/
+.m7-dist/
+.m7-results/

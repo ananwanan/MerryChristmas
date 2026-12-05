@@ -1,3 +1,5 @@
+import { cocoCameras } from '../characters/coco/CocoCharacter';
+import { Vector3 } from 'three';
 import { Engine } from '../core/Engine';
 import { lightingPresets } from '../renderer/lighting/LightingPreset';
 import { decorationCameras } from '../scene/decorations/DecorationSystem';
@@ -50,6 +52,7 @@ export class Application {
     const requested = this.params.get('scene');
     this.sceneId = requested === 'lab' || requested === 'tree' || requested === 'winter' ? requested : this.captureMode ? 'lab' : 'winter';
     this.settings = new SettingsManager(!this.captureMode);
+    if (this.captureMode && this.params.get('coco') === 'off') this.settings.update({ cocoEnabled: false });
     if (this.captureMode && this.params.get('decorations') === 'off') this.settings.update({ decorationsEnabled: false });
     const captureQuality = this.params.get('quality');
     if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
@@ -68,12 +71,12 @@ export class Application {
     this.debug = new DebugPanel(root.querySelector('#statistics')!);
     const options = { signal: this.listeners.signal };
     let press: { id: number; x: number; y: number } | undefined;
-    const giftAt = (event: PointerEvent) => {
+    const pickAt = (event: PointerEvent) => {
       const engine = this.engine;
       const scene = engine?.scenes.current;
       if (!(scene instanceof ChristmasTreeScene) || !engine || !(event.target instanceof HTMLCanvasElement)) return;
       const bounds = event.target.getBoundingClientRect();
-      return scene.decorations?.pick((event.clientX - bounds.left) / bounds.width * 2 - 1,
+      return scene.pick((event.clientX - bounds.left) / bounds.width * 2 - 1,
         1 - (event.clientY - bounds.top) / bounds.height * 2, engine.camera.camera);
     };
     root.addEventListener('pointerdown', event => {
@@ -84,8 +87,8 @@ export class Application {
     root.addEventListener('pointermove', event => {
       const scene = this.engine?.scenes.current;
       if (press || !(scene instanceof ChristmasTreeScene)) return;
-      const id = giftAt(event);
-      const changed = scene.decorations?.hover(id);
+      const id = pickAt(event);
+      const changed = scene.decorations?.hover(id === 'coco' ? undefined : id);
       const canvas = root.querySelector('canvas')!;
       canvas.style.cursor = id ? 'pointer' : '';
       if (changed) this.engine?.requestRender();
@@ -94,8 +97,20 @@ export class Application {
       const start = press;
       press = undefined;
       if (start?.id !== event.pointerId || Math.hypot(start.x - event.clientX, start.y - event.clientY) > 6) return;
-      const id = giftAt(event);
-      if (id) this.toggleGift(id);
+      const id = pickAt(event);
+      if (id === 'coco') {
+        const engine = this.engine;
+        const scene = engine?.scenes.current;
+        if (scene instanceof ChristmasTreeScene && engine && scene.coco?.click(engine.camera.camera)) {
+          root.dispatchEvent(new CustomEvent('christmas-coco', { detail: { kind: 'greeting' }, bubbles:true }));
+          engine.requestRender();
+        }
+      } else if (id) this.toggleGift(id);
+    }, options);
+    root.addEventListener('christmas-gift', event => {
+      const detail = (event as CustomEvent).detail;
+      const scene = this.engine?.scenes.current;
+      if (scene instanceof ChristmasTreeScene && detail?.position instanceof Vector3) scene.coco?.gift(detail);
     }, options);
     root.addEventListener('pointerleave', () => {
       const scene = this.engine?.scenes.current;
@@ -194,7 +209,11 @@ export class Application {
         window.renderLab = {
           engine,
           settings: (patch) => { this.settings.update(patch); this.apply(); },
-          capture: (seconds = 0) => engine.capture(seconds),
+          capture: (seconds = 0) => {
+            const scene = engine.scenes.current;
+            if (scene instanceof ChristmasTreeScene) scene.coco?.seek(seconds);
+            engine.capture(seconds);
+          },
           remount: () => { this.dispose(); return Application.mount(this.root); },
           switchScene: async (id) => {
             engine.switchScene(id);
@@ -215,7 +234,12 @@ export class Application {
             this.treeScene.decorations?.setLightingSequence(progress);
             engine.requestRender();
           },
-          ready: () => this.sceneId !== 'lab' ? this.treeScene.settled() : Promise.resolve(),
+          ready: async () => {
+            if (this.sceneId === 'lab') return;
+            const scene = this.treeScene;
+            await scene.settled();
+            await scene.coco?.ready;
+          },
         };
         engine.capture(0);
       }
@@ -274,6 +298,8 @@ export class Application {
     this.treeDebug.hidden = this.sceneId === 'lab' || !settings.debug;
     this.form.querySelector<HTMLElement>('[data-environment-settings]')!.hidden = this.sceneId !== 'winter' || !settings.debug;
     this.form.querySelector<HTMLElement>('[data-decoration-settings]')!.hidden = this.sceneId !== 'winter';
+    this.form.querySelector<HTMLElement>('[data-coco-settings]')!.hidden = this.sceneId !== 'winter';
+    this.form.querySelector<HTMLElement>('[data-coco-debug]')!.hidden = !settings.debug;
     this.form.querySelector<HTMLElement>('[data-decoration-debug]')!.hidden = !settings.debug;
     if (this.sceneId !== 'winter' || !settings.decorationsEnabled || !settings.giftsEnabled || !settings.environmentEnabled) {
       this.root.querySelector<HTMLElement>('#gift-greeting')!.hidden = true;
@@ -325,7 +351,7 @@ export class Application {
 
   private syncCameraOptions() {
     const profile = this.engine?.scenes.current?.cameraProfile;
-    const options: Record<string, string> = { ...environmentCameraPresets, ...treeCameraPresets, ...decorationCameras };
+    const options: Record<string, string> = { ...environmentCameraPresets, ...treeCameraPresets, ...decorationCameras, ...cocoCameras };
     const names = profile ? Object.keys(profile.presets) : this.sceneId === 'winter' && this.settings.current.environmentEnabled
       ? Object.keys(options) : Object.keys(treeCameraPresets);
     if (Array.from(this.treeCamera.options, option => option.value).join() !== names.join()) {

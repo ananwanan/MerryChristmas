@@ -28,6 +28,9 @@ const defaults = {
   ornamentsEnabled: true, fairyLightsEnabled: true, fairyLightAnimation: 'Gentle Breathing' as LightAnimation,
   fairyLightIntensity: 1, practicalLightsEnabled: true, starEnabled: true, giftsEnabled: true, propsEnabled: true,
   decorationBounds: false,
+  cocoEnabled: true, cocoSeed: 20261205, cocoAppearance: 'Public' as 'Public' | 'Private',
+  cocoAutonomousBehavior: true, cocoInteractionEnabled: true, cocoAnimationEnabled: true, cocoFurEnabled: true,
+  cocoDebugBounds: false, cocoDebugSkeleton: false,
 };
 export type Settings = typeof defaults;
 
@@ -83,6 +86,11 @@ export function validateSettings(value: unknown): Settings {
     fairyLightIntensity: numeric('fairyLightIntensity', 0, 2), practicalLightsEnabled: toggle('practicalLightsEnabled'),
     starEnabled: toggle('starEnabled'), giftsEnabled: toggle('giftsEnabled'), propsEnabled: toggle('propsEnabled'),
     decorationBounds: toggle('decorationBounds'),
+    cocoEnabled: toggle('cocoEnabled'), cocoSeed: Math.round(numeric('cocoSeed', 0, 0xffffffff)),
+    cocoAppearance: data.cocoAppearance === 'Private' ? 'Private' : 'Public',
+    cocoAutonomousBehavior: toggle('cocoAutonomousBehavior'), cocoInteractionEnabled: toggle('cocoInteractionEnabled'),
+    cocoAnimationEnabled: toggle('cocoAnimationEnabled'), cocoFurEnabled: toggle('cocoFurEnabled'),
+    cocoDebugBounds: toggle('cocoDebugBounds'), cocoDebugSkeleton: toggle('cocoDebugSkeleton'),
     particleView: particleViews.find((view) => view === data.particleView) ?? defaults.particleView,
     colorGrading: toggle('colorGrading'), antialiasing: toggle('antialiasing'),
     renderView: renderViews.find((view) => view === data.renderView) ?? defaults.renderView,

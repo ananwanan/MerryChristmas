@@ -1,5 +1,5 @@
 import {
-  Color, FogExp2, Scene, type PerspectiveCamera,
+  Color, FogExp2, Raycaster, Scene, Vector2, type PerspectiveCamera,
 } from 'three';
 import { ParticleSystem, type ParticleLens } from '../../particles/ParticleSystem';
 import type { CameraProfile } from '../../camera/CameraManager';
@@ -11,6 +11,7 @@ import { ResourceManager } from '../../resources/ResourceManager';
 import { qualityPresets } from '../../settings/QualityPreset';
 import type { Settings } from '../../settings/SettingsManager';
 import type { DiagnosticRow, SceneEvents, SceneModule } from '../SceneManager';
+import { CocoCharacter } from '../../characters/coco/CocoCharacter';
 import { DecorationSystem } from '../decorations/DecorationSystem';
 import { TreeBackdrop } from '../environment/TreeBackdrop';
 import { WinterEnvironment } from '../environment/WinterEnvironment';
@@ -34,6 +35,9 @@ export class ChristmasTreeScene implements SceneModule {
   readonly lighting: Lighting;
   private readonly surfaces: MaterialLibrary;
   readonly environment?: WinterEnvironment;
+  readonly coco?: CocoCharacter;
+  private readonly selectionRay = new Raycaster();
+  private readonly selectionPoint = new Vector2();
   private decoration?: DecorationSystem;
   private decorationsLost = false;
   private backdrop?: TreeBackdrop;
@@ -56,8 +60,18 @@ export class ChristmasTreeScene implements SceneModule {
     this.surfaces = new MaterialLibrary(this.owner, anisotropy);
     if (id === 'winter') {
       this.environment = this.owner.own(new WinterEnvironment(this.scene, anisotropy));
+      this.coco = this.owner.own(new CocoCharacter(this.scene, this.environment, () => this.events.changed(this, false)));
       this.config = treeConfig({ snowCoverage: 0.41 });
     }
+  }
+
+  pick(x: number, y: number, camera: PerspectiveCamera) {
+    if (!this.environment) return;
+    const objects = [...this.environment.pickables()].filter(o => o.userData.coco || o.userData.giftId);
+    this.selectionRay.setFromCamera(this.selectionPoint.set(x,y),camera);
+    let hit: import('three').Object3D | null | undefined = this.selectionRay.intersectObjects(objects,true)[0]?.object;
+    while (hit && !hit.userData.coco && !hit.userData.giftId) hit = hit.parent;
+    return hit?.userData.coco ? 'coco' : hit?.userData.giftId as string | undefined;
   }
 
   get decorations() { return this.decoration; }
@@ -66,7 +80,7 @@ export class ChristmasTreeScene implements SceneModule {
   get model() { return this.tree?.model; }
   get statistics() { return this.tree?.statistics; }
   get ready() { return this.tree !== undefined; }
-  get continuous() { return this.decoration?.continuous === true || this.particles.continuous || this.environment?.continuous === true; }
+  get continuous() { return this.coco?.continuous === true || this.decoration?.continuous === true || this.particles.continuous || this.environment?.continuous === true; }
 
   initialize(settings?: Readonly<Settings>) {
     this.scene.background = new Color(night);
@@ -84,13 +98,15 @@ export class ChristmasTreeScene implements SceneModule {
       void this.regenerate({ quality: settings.quality });
     }
     const reset = this.settings?.environmentEnabled !== settings.environmentEnabled;
+    const cocoChanged = this.settings?.cocoEnabled !== settings.cocoEnabled;
     const changed = this.environment?.configure(settings);
     this.settings = settings;
     this.lighting.configure(settings, qualityPresets[settings.quality]);
     this.surfaces.setView(settings.renderView);
     this.configureAtmosphere(settings);
     const decorChanged = this.refreshDecorations();
-    if (changed || decorChanged) this.refreshEnvironmentCamera(reset);
+    this.coco?.configure(settings, this.decoration);
+    if (changed || decorChanged || cocoChanged) this.refreshEnvironmentCamera(reset);
   }
 
   configureEnvironment(patch: Partial<EnvironmentConfig> = {}, force = false) {
@@ -99,6 +115,7 @@ export class ChristmasTreeScene implements SceneModule {
     if (!this.settings) return;
     this.configureAtmosphere(this.settings);
     const decorChanged = this.refreshDecorations();
+    this.coco?.configure(this.settings, this.decoration);
     if (changed || decorChanged) this.refreshEnvironmentCamera(false);
   }
 
@@ -128,7 +145,8 @@ export class ChristmasTreeScene implements SceneModule {
 
   private sceneCamera(profile: CameraProfile) {
     const base = this.environment?.camera(profile) ?? profile;
-    return this.decoration ? this.decoration.camera(base) : base;
+    const decorated = this.decoration?.camera(base) ?? base;
+    return this.coco?.camera(decorated) ?? decorated;
   }
 
   private configureAtmosphere(settings: Readonly<Settings>) {
@@ -232,6 +250,7 @@ export class ChristmasTreeScene implements SceneModule {
       this.scene.add(next.group);
       this.tree = next;
       this.profile = profile;
+      if (this.settings) this.coco?.configure(this.settings, this.decoration);
       this.view = profile && this.sceneCamera(profile);
       this.config = config;
     } catch (error) {
@@ -254,6 +273,7 @@ export class ChristmasTreeScene implements SceneModule {
   update(_delta: number, elapsed: number, camera?: PerspectiveCamera, lens?: ParticleLens) {
     this.decoration?.update(elapsed, camera);
     this.particles.update(elapsed, lens);
+    this.coco?.update(elapsed, camera, this.particles.ribbon);
     this.environment?.update(elapsed, this.particles.wind, this.scene.fog as FogExp2, camera, lens);
     if (camera && this.tree?.update(camera)) this.lighting.invalidateShadows();
     this.lighting.updateShadowCount();
@@ -273,7 +293,17 @@ export class ChristmasTreeScene implements SceneModule {
       ['Tree signature', stats.signature],
       ...this.particleDiagnostics(),
       ...this.decorationDiagnostics(),
+      ...(this.coco ? this.cocoDiagnostics() : []),
       ...(this.environment?.diagnostics() ?? []),
+    ];
+  }
+
+  private cocoDiagnostics(): DiagnosticRow[] {
+    const stats = this.coco!.statistics;
+    return [
+      ['Coco · asset / behavior', stats.source + ' / ' + stats.state],
+      ['Coco · quality / bones / fur cards', [stats.lod,stats.bones,stats.cards].join(' / ')],
+      ['Coco · animation CPU / pickables', stats.animationMs.toFixed(2) + ' ms / ' + stats.pickables],
     ];
   }
 
@@ -312,12 +342,15 @@ export class ChristmasTreeScene implements SceneModule {
     }
     if (this.settings) this.configureAtmosphere(this.settings);
     this.particles.restore();
+    if (this.settings) this.coco?.configure(this.settings, this.decoration);
+    this.coco?.restore();
     this.lighting.invalidateShadows();
   }
 
   releaseGraphics() {
     this.decorationsLost = true;
     this.decoration?.dispose();
+    this.coco?.releaseGraphics();
     this.tree?.releaseGraphics();
     this.particles.releaseGraphics();
     this.environment?.releaseGraphics();

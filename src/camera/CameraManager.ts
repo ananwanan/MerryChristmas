@@ -23,7 +23,7 @@ export interface CameraProfile {
   readonly maxPolarAngle: number;
   readonly near: number;
   readonly far: number;
-  constrain?(position: Vector3): void;
+  constrain?(position: Vector3, preset: string): void;
 }
 
 const fallbackCamera: CameraProfile = {
@@ -115,7 +115,7 @@ export class CameraManager {
   update(delta: number) {
     this.controls.update(delta);
     if (this.profile.constrain) {
-      this.profile.constrain(this.camera.position);
+      this.profile.constrain(this.camera.position, this.preset);
       this.camera.lookAt(this.controls.target);
     }
   }

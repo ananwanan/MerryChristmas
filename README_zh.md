@@ -53,3 +53,7 @@ npm run preview
 `npm run evidence:m4 -- --gpu-captures` 构建并用 Microsoft Edge 截取 M4 画面。构建后运行 `npm run perf:m4` 可以测量实际 GPU 性能。对照测试、长时运行和资源切换命令见 [M4 复现步骤](docs/milestones/M4.md#reproduction)。
 
 `npm run evidence:m3` 构建并截图。加上 `-- --gpu-captures` 可用已安装的 Microsoft Edge 截图。构建后运行 `npm run perf:m3` 可在 Edge 中测量物理 GPU，并将实际渲染器、绘制分辨率和原始采样写入 `.m3-results/`。M2 基线仍可使用对应的 M2 命令复现。
+
+### 冬日场景中的可可
+
+通过相机选择器切换可可的特写和场景镜头。设置面板中的 Coco 区域可控制角色显示、自主行为、互动和毛发细节。查看 [M7 验收记录](docs/milestones/M7.md)和[本地私人模型流程](docs/rendering/coco-model.md)。
