@@ -93,18 +93,17 @@ export class Engine {
 
   private syncAudioClock() { this.audio.setActive(!this.loop.time.paused); }
 
-  configureAudio(settings: Readonly<Settings>) { this.audio.configure(settings); }
+  configureAudio(settings: Readonly<Settings>) {
+    this.settings = settings;
+    this.audio.configure(settings);
+  }
 
   configure(settings: Readonly<Settings>) {
     this.configureAudio(settings);
-    if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) {
-      this.settings = settings;
-      return;
-    }
+    if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) return;
     const active = this.scenes.current;
     if (!active) return;
     active.configure?.(settings);
-    this.settings = settings;
     this.configurePipeline();
   }
 

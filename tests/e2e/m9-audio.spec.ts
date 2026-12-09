@@ -165,7 +165,9 @@ test('Coco and gift voices follow interactions and release with positioning and 
   expect(gifts.effects['gift-close']).toBeGreaterThan(0);
   expect(gifts.limited).toBeGreaterThan(0);
   expect(gifts.spatial).toBeLessThanOrEqual(6);
-  await page.evaluate(() => window.renderLab!.settings({ spatialAudioEnabled: false }));
+  await page.locator('#audio-panel summary').click();
+  await page.getByRole('checkbox', { name: '3D positioning' }).uncheck();
+  await page.locator('#audio-panel summary').click();
   await expect.poll(async () => (await snapshot(page)).spatial).toBe(0);
   const recovery = await page.evaluate(async () => {
     const lab = window.renderLab!;
