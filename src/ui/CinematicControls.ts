@@ -19,7 +19,8 @@ export class CinematicControls {
   private hidden = false;
   private lastTime = -1;
 
-  constructor(private readonly root: HTMLElement, private readonly engine: () => Engine | undefined, signal: AbortSignal) {
+  constructor(private readonly root: HTMLElement, private readonly engine: () => Engine | undefined, signal: AbortSignal,
+    private readonly onPlay: () => void) {
     this.panel = root.querySelector('#film')!;
     this.range = this.panel.querySelector('input[type=range]')!;
     this.chapter = this.panel.querySelector('output')!;
@@ -83,15 +84,16 @@ export class CinematicControls {
     switch (action) {
       case 'play':
         if (film.enter(engine.scenes.current, camera)) {
-          timeline.play();
+          this.onPlay();
           engine.resume('capture');
+          timeline.play();
         }
         break;
       case 'toggle':
         if (timeline.state === 'playing') timeline.pause();
-        else { timeline.play(); engine.resume('capture'); }
+        else { this.onPlay(); engine.resume('capture'); timeline.play(); }
         break;
-      case 'restart': timeline.restart(); engine.resume('capture'); break;
+      case 'restart': this.onPlay(); engine.resume('capture'); timeline.restart(); break;
       case 'skip': timeline.skip(); break;
       case 'card': timeline.pause(); this.seek(timeline.duration); break;
       case 'exit': film.exit(camera, loop.time.elapsedTime); break;

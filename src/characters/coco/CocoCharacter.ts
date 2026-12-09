@@ -49,6 +49,8 @@ export class CocoCharacter {
 
   get ready() { return this.pending ?? Promise.resolve(); }
   get visible() { return !!this.asset?.root.visible; }
+  get audioPosition() { return this.visible ? this.behavior.position : undefined; }
+  get sleeping() { return this.behavior.state === 'Sleeping'; }
   get continuous() { return this.visible && !!this.settings?.cocoAnimationEnabled; }
 
   configure(settings: Readonly<Settings>, decoration?: DecorationSystem) {
