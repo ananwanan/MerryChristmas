@@ -320,6 +320,9 @@ export class AudioEngine {
       this.exploreOffset = playbackOffset(voice.offset, this.context.currentTime - voice.started, manifest.explore.seconds, true);
     }
     this.beds.delete(id);
+    if (id === 'score' || id === 'explore') {
+      for (const tail of this.voices) if (tail.id === id && tail.retiring) this.retire(tail, 0);
+    }
     this.retire(voice, fade);
   }
 

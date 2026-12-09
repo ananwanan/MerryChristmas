@@ -1,12 +1,15 @@
-import { mkdir, open, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, open, writeFile } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { withEvidence, requireHardware } from './render-evidence-shared.mjs';
 
 const output = 'output/m9';
 const gpu = !process.argv.includes('--software');
+const analyzeOnly = process.argv.includes('--analyze');
 const port = Number(process.env.M9_EVIDENCE_PORT ?? 4197);
 await mkdir(output, { recursive: true });
-await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling'], async run({ browser, platform }) {
+if (!analyzeOnly) await withEvidence({ port, gpu, gpuArgs: [
+  '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+], async run({ browser, platform }) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -59,27 +62,28 @@ await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling
       composed.width = canvas.clientWidth;
       composed.height = canvas.clientHeight;
       const frame = composed.getContext('2d');
-      const video = composed.captureStream(30);
+      const video = composed.captureStream(0);
+      const captureTrack = video.getVideoTracks()[0];
       const audio = lab.engine.audio.recordStream();
       const stream = new MediaStream([...video.getVideoTracks(), ...audio.getAudioTracks()]);
       const recorder = new MediaRecorder(stream, {
         mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 128_000,
       });
-      let chunks = Promise.resolve();
+      const chunks = [];
       recorder.ondataavailable = ({ data }) => {
-        if (!data.size) return;
-        chunks = chunks.then(() => new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const delimiter = ';base64,';
-            const start = reader.result.indexOf(delimiter);
-            if (start < 0) { reject(new Error('Recorder chunk did not encode as base64')); return; }
-            window.writeM9Chunk(reader.result.slice(start + delimiter.length)).then(resolve, reject);
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(data);
-        }));
+        if (data.size) chunks.push(data);
       };
+      const writeChunk = data => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const delimiter = ';base64,';
+          const start = reader.result.indexOf(delimiter);
+          if (start < 0) { reject(new Error('Recorder chunk did not encode as base64')); return; }
+          window.writeM9Chunk(reader.result.slice(start + delimiter.length)).then(resolve, reject);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(data);
+      });
       const stopped = new Promise((resolve, reject) => {
         recorder.onstop = resolve;
         recorder.onerror = reject;
@@ -97,8 +101,8 @@ await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling
       let renderRequest;
       const compose = now => {
         renderRequest = requestAnimationFrame(compose);
-        if (now - previousFrame < 1000 / 60 - 1) return;
-        previousFrame = now;
+        if (now - previousFrame < 1000 / 30 - 1) return;
+        previousFrame = Math.max(now - 18, previousFrame + 1000 / 30);
         const timeline = lab.engine.film.timeline;
         frame.globalAlpha = 1;
         frame.drawImage(canvas, 0, 0, composed.width, composed.height);
@@ -118,6 +122,7 @@ await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling
           frame.fillText(line.textContent, bounds.x + bounds.width / 2, bounds.y + bounds.height / 2, composed.width * .92);
           frame.shadowBlur = 0;
         }
+        captureTrack.requestFrame();
         if (previousChapter !== timeline.chapter.title) {
           previousChapter = timeline.chapter.title;
           chapters.push({ title: previousChapter, film: timeline.time });
@@ -145,7 +150,7 @@ await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling
         cancelAnimationFrame(renderRequest);
         if (recorder.state !== 'inactive') recorder.stop();
         await stopped;
-        await chunks;
+        for (const chunk of chunks) await writeChunk(chunk);
         video.getTracks().forEach(track => track.stop());
       }
       return { chapters, cues, samples, audio: lab.engine.audio.diagnostics(), elapsedMs: performance.now() - origin,
@@ -154,9 +159,12 @@ await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling
     if (errors.length) throw new Error(errors.join('\n'));
     if (offset < 100_000 || result.chapters.length !== 7 || result.cues.length !== 8 || result.audio.failed ||
         !result.samples.some(sample => sample.music > 0)) throw new Error('Incomplete film or audio evidence');
+    const drift = result.samples.flatMap(sample => sample.driftMs === null ? [] : [Math.abs(sample.driftMs)]).sort((a, b) => a - b);
+    const quantile = p => drift.length ? drift[Math.floor((drift.length - 1) * p)] : null;
     await writeFile(output + '/audio-sync-report.json', JSON.stringify({
       platform, renderer: renderer.gpu, clock: 'Internal Web Audio clock vs visual timeline, excluding display and speaker latency',
       recording: 'One MediaRecorder captures the application mixer and rendered canvas; fade and greeting use the live film state and DOM typography',
+      driftMs: { sampledP50: quantile(.5), sampledP95: quantile(.95), sampledP99: quantile(.99), frameMax: result.audio.maxDriftMs },
       ...result,
     }, null, 2) + '\n');
   } finally {
@@ -177,4 +185,18 @@ if (ffmpeg) {
     { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
   if (analysis.status !== 0) throw new Error(analysis.stderr);
   await writeFile(output + '/audio-mix-report.txt', analysis.stderr);
+  const overall = analysis.stderr.split('] Overall').at(-1);
+  const read = (pattern, source = overall) => {
+    const match = source.match(pattern);
+    return match ? Number(match[1]) : null;
+  };
+  const decodedSamples = read(/Number of samples:\s+(\d+)/);
+  const audioRate = read(/Audio: opus, (\d+) Hz/, analysis.stderr);
+  await writeFile(output + '/audio-mix-report.json', JSON.stringify({
+    source: input, decodedSamples, audioRate, seconds: decodedSamples && audioRate ? decodedSamples / audioRate : null,
+    samplePeakDbfs: read(/Peak level dB:\s+(-?[\d.]+)/), rmsDbfs: read(/RMS level dB:\s+(-?[\d.]+)/),
+    integratedLufs: read(/I:\s+(-?[\d.]+) LUFS/), loudnessRangeLu: read(/LRA:\s+([\d.]+) LU/),
+    truePeakDbfs: read(/Peak:\s+(-?[\d.]+) dBFS/),
+  }, null, 2) + '\n');
 }
+await copyFile('docs/validation/m9-audio.json', output + '/audio-resource-report.json');
