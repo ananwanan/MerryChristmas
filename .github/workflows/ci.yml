@@ -5,6 +5,10 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v6.0.3
       - uses: actions/setup-node@v4
@@ -13,4 +17,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npm test -- --shard=${{ matrix.shard }}/3

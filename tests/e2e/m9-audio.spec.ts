@@ -19,7 +19,7 @@ async function enable(page: Page) {
 test('gesture gating, volume and mute persist, and reload remains locked', async ({ page }) => {
   test.setTimeout(100_000);
   await page.setViewportSize({ width: 550, height: 400 });
-  await ready(page, '/?scene=winter');
+  await ready(page, '/?scene=lab');
   await page.locator('#audio-panel summary').click();
   await expect(page.getByRole('button', { name: 'Enable Sound' })).toBeVisible();
   await page.getByRole('button', { name: 'Enable Sound' }).click();
@@ -31,7 +31,7 @@ test('gesture gating, volume and mute persist, and reload remains locked', async
   await expect(page.locator('#mute-sound')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#mute-sound').click();
   await expect(page.locator('#mute-sound')).toHaveAttribute('aria-pressed', 'false');
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.locator('#audio-panel summary').click();
   await expect(page.getByRole('button', { name: 'Enable Sound' })).toBeVisible();
   await expect(page.locator('#sound-masterVolume')).toHaveValue('0.01');
