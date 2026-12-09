@@ -1,0 +1,180 @@
+import { mkdir, open, writeFile } from 'node:fs/promises';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { withEvidence, requireHardware } from './render-evidence-shared.mjs';
+
+const output = 'output/m9';
+const gpu = !process.argv.includes('--software');
+const port = Number(process.env.M9_EVIDENCE_PORT ?? 4197);
+await mkdir(output, { recursive: true });
+await withEvidence({ port, gpu, gpuArgs: ['--disable-background-timer-throttling'], async run({ browser, platform }) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error' || message.type() === 'warning') console.warn(message.text()); });
+  await page.goto(`http://127.0.0.1:${port}/?capture&captureAudio&scene=winter&quality=High`);
+  await page.waitForFunction(() => window.renderLab && document.querySelector('canvas').dataset.rendered, undefined,
+    { timeout: 55_000, polling: 200 }).catch(async error => {
+    throw new Error(JSON.stringify(await page.evaluate(() => ({
+      status: document.querySelector('#render-status').textContent, hidden: document.hidden, lab: !!window.renderLab,
+    }))) + '\n' + error.message);
+  });
+  await page.evaluate(async () => {
+    await window.renderLab.ready();
+    window.renderLab.film.capture(0);
+  });
+  const renderer = await page.evaluate(() => window.renderLab.engine.renderer.capabilities);
+  if (gpu) requireHardware(renderer);
+
+  await page.locator('#audio-panel summary').click();
+  await page.getByRole('button', { name: 'Enable Sound' }).click();
+  await page.locator('#audio-panel summary').click();
+  await page.waitForFunction(() => {
+    const audio = window.renderLab.engine.audio.diagnostics();
+    return audio.unlocked && audio.buffers >= 11 && audio.loading === 0;
+  });
+
+  const video = await open(output + '/christmas-night-with-audio.webm', 'w');
+  let writes = Promise.resolve();
+  let offset = 0;
+  try {
+    await page.exposeBinding('writeM9Chunk', (_source, base64) => {
+      writes = writes.then(async () => {
+        const bytes = Buffer.from(base64, 'base64');
+        let written = 0;
+        while (written < bytes.length) {
+          const result = await video.write(bytes, written, bytes.length - written, offset);
+          if (!result.bytesWritten) throw new Error('Could not write recording chunk');
+          written += result.bytesWritten;
+          offset += result.bytesWritten;
+        }
+      });
+      return writes;
+    });
+    const result = await page.evaluate(async () => {
+      const lab = window.renderLab;
+      const canvas = document.querySelector('main > canvas');
+      const film = document.querySelector('#film');
+      const greeting = film.querySelector('.film-greeting');
+      const composed = document.createElement('canvas');
+      composed.width = canvas.clientWidth;
+      composed.height = canvas.clientHeight;
+      const frame = composed.getContext('2d');
+      const video = composed.captureStream(30);
+      const audio = lab.engine.audio.recordStream();
+      const stream = new MediaStream([...video.getVideoTracks(), ...audio.getAudioTracks()]);
+      const recorder = new MediaRecorder(stream, {
+        mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 128_000,
+      });
+      let chunks = Promise.resolve();
+      recorder.ondataavailable = ({ data }) => {
+        if (!data.size) return;
+        chunks = chunks.then(() => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const delimiter = ';base64,';
+            const start = reader.result.indexOf(delimiter);
+            if (start < 0) { reject(new Error('Recorder chunk did not encode as base64')); return; }
+            window.writeM9Chunk(reader.result.slice(start + delimiter.length)).then(resolve, reject);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(data);
+        }));
+      };
+      const stopped = new Promise((resolve, reject) => {
+        recorder.onstop = resolve;
+        recorder.onerror = reject;
+      });
+      const origin = performance.now();
+      const chapters = [];
+      const cues = [];
+      const samples = [];
+      const off = lab.engine.film.timeline.subscribe(cue => cues.push({
+        id: cue.id, film: cue.time, elapsedMs: performance.now() - origin,
+      }));
+      let previousChapter;
+      let lastSample = -1;
+      let previousFrame = -Infinity;
+      let renderRequest;
+      const compose = now => {
+        renderRequest = requestAnimationFrame(compose);
+        if (now - previousFrame < 1000 / 60 - 1) return;
+        previousFrame = now;
+        const timeline = lab.engine.film.timeline;
+        frame.globalAlpha = 1;
+        frame.drawImage(canvas, 0, 0, composed.width, composed.height);
+        frame.fillStyle = '#030611';
+        frame.globalAlpha = lab.engine.film.fade;
+        frame.fillRect(0, 0, composed.width, composed.height);
+        frame.globalAlpha = lab.engine.film.greeting;
+        for (const line of greeting.children) {
+          const style = getComputedStyle(line);
+          const bounds = line.getBoundingClientRect();
+          frame.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          frame.fillStyle = style.color;
+          frame.textAlign = 'center';
+          frame.textBaseline = 'middle';
+          frame.shadowBlur = 14;
+          frame.shadowColor = '#0e101d';
+          frame.fillText(line.textContent, bounds.x + bounds.width / 2, bounds.y + bounds.height / 2, composed.width * .92);
+          frame.shadowBlur = 0;
+        }
+        if (previousChapter !== timeline.chapter.title) {
+          previousChapter = timeline.chapter.title;
+          chapters.push({ title: previousChapter, film: timeline.time });
+        }
+        if (timeline.time - lastSample >= .25) {
+          lastSample = timeline.time;
+          const state = lab.engine.audio.diagnostics();
+          samples.push({ film: timeline.time, music: state.musicTime, driftMs: state.driftMs, voices: state.active, spatial: state.spatial });
+        }
+      };
+      try {
+        recorder.start(2000);
+        lab.film.play();
+        renderRequest = requestAnimationFrame(compose);
+        await new Promise((resolve, reject) => {
+          const deadline = setTimeout(() => reject(new Error('Film did not complete in 120 seconds')), 120000);
+          const end = lab.engine.film.timeline.onComplete(() => {
+            end();
+            clearTimeout(deadline);
+            setTimeout(resolve, 720);
+          });
+        });
+      } finally {
+        off();
+        cancelAnimationFrame(renderRequest);
+        if (recorder.state !== 'inactive') recorder.stop();
+        await stopped;
+        await chunks;
+        video.getTracks().forEach(track => track.stop());
+      }
+      return { chapters, cues, samples, audio: lab.engine.audio.diagnostics(), elapsedMs: performance.now() - origin,
+        fps: 30, width: composed.width, height: composed.height };
+    });
+    if (errors.length) throw new Error(errors.join('\n'));
+    if (offset < 100_000 || result.chapters.length !== 7 || result.cues.length !== 8 || result.audio.failed ||
+        !result.samples.some(sample => sample.music > 0)) throw new Error('Incomplete film or audio evidence');
+    await writeFile(output + '/audio-sync-report.json', JSON.stringify({
+      platform, renderer: renderer.gpu, clock: 'Internal Web Audio clock vs visual timeline, excluding display and speaker latency',
+      recording: 'One MediaRecorder captures the application mixer and rendered canvas; fade and greeting use the live film state and DOM typography',
+      ...result,
+    }, null, 2) + '\n');
+  } finally {
+    await video.close();
+    await page.close();
+  }
+}});
+const ffmpeg = process.env.M9_FFMPEG;
+if (ffmpeg) {
+  const input = output + '/christmas-night-with-audio.webm';
+  execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', input, '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', output + '/christmas-night-with-audio.mp4'], { stdio: 'inherit' });
+  for (const name of ['score', 'explore']) {
+    execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', `public/audio/${name}.mp3`,
+      output + (name === 'score' ? '/christmas-score.wav' : '/explore-music.wav')]);
+  }
+  const analysis = spawnSync(ffmpeg, ['-i', input, '-af', 'astats=metadata=0:reset=0,ebur128=peak=true', '-f', 'null', '-'],
+    { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+  if (analysis.status !== 0) throw new Error(analysis.stderr);
+  await writeFile(output + '/audio-mix-report.txt', analysis.stderr);
+}
