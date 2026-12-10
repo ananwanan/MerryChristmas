@@ -18,10 +18,11 @@ await mkdir(output, { recursive: true });
 try {
   for (const browserType of [chromium, firefox, webkit]) {
     let browser;
+    let page;
     let phase = 'launch';
     try {
       browser = await browserType.launch(browserType === chromium ? { args: softwareArgs } : {});
-      const page = await browser.newPage({ viewport: { width: 560, height: 400 } });
+      page = await browser.newPage({ viewport: { width: 560, height: 400 } });
       const ready = async url => {
         await page.goto(url);
         await page.locator('canvas[data-rendered=true]').waitFor({ timeout: 45_000 });
@@ -49,15 +50,32 @@ try {
       phase = 'AudioContext unlock and playback';
       await page.locator('#audio-panel summary').click();
       await page.getByRole('button', { name: 'Enable Sound' }).click();
-      await page.waitForFunction(() => window.renderLab.engine.audio.diagnostics().unlocked, undefined,
-        { timeout: 12_000, polling: 100 });
+      await page.waitForFunction(() => {
+        const audio = window.renderLab.engine.audio.diagnostics();
+        return audio.unlocked || audio.failure;
+      }, undefined, { timeout: 12_000, polling: 100 });
       await page.evaluate(() => window.renderLab.film.play());
+      const supportsContext = await page.evaluate(() => Boolean(window.AudioContext || window.webkitAudioContext));
+      if (!supportsContext) {
+        await page.waitForFunction(() => window.renderLab.engine.film.timeline.time > 1, undefined,
+          { timeout: 12_000, polling: 100 });
+        report.browsers.push({ browser: browserType.name(), version: browser.version(), result: 'visual fallback',
+          audio: await page.evaluate(() => window.renderLab.engine.audio.diagnostics()) });
+        continue;
+      }
       await page.waitForFunction(() => window.renderLab.engine.audio.diagnostics().music === 'score', undefined,
         { timeout: 12_000, polling: 100 });
       report.browsers.push({ browser: browserType.name(), version: browser.version(), result: 'passed',
         audio: await page.evaluate(() => window.renderLab.engine.audio.diagnostics()) });
     } catch (error) {
-      report.browsers.push({ browser: browserType.name(), version: browser?.version(), phase, result: 'unverified', error: error.message });
+      const offlineCodec = await page?.evaluate(async () => {
+        const audio = new OfflineAudioContext(2, 32000, 32000);
+        const response = await fetch('audio/score.mp3');
+        const buffer = await audio.decodeAudioData(await response.arrayBuffer());
+        return { seconds: buffer.duration, channels: buffer.numberOfChannels };
+      }).catch(() => undefined);
+      report.browsers.push({ browser: browserType.name(), version: browser?.version(), phase,
+        result: 'unverified', error: error.message, offlineCodec });
     } finally {
       await browser?.close();
       await writeFile(output + '/browser-compatibility.json', JSON.stringify(report, null, 2) + '\n');

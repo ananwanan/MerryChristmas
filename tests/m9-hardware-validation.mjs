@@ -3,26 +3,34 @@ import { preview } from 'vite';
 import { withEvidence, requireHardware } from './render-evidence-shared.mjs';
 
 const output = 'output/m9';
-const port = Number(process.env.M9_PERF_PORT ?? 4196);
+const port = Number(process.env.M9_PERF_PORT ?? 4206);
 const seconds = Number(process.env.M9_PERF_SECONDS ?? 8);
 const soakSeconds = Number(process.env.M9_SOAK_SECONDS ?? 1800);
 const baselineDist = process.env.M9_BASELINE_DIST;
+const widths = process.env.M9_WIDTHS?.split(',').map(Number);
+const reportName = process.env.M9_PERF_REPORT ?? 'performance-comparison.json';
+const resolutions = [[1920, 1080, 'High'], [2560, 1440, 'High'], [3840, 2160, 'Ultra']]
+  .filter(([width]) => !widths || widths.includes(width));
+if (!resolutions.length) throw new Error('No supported M9 performance widths selected');
 await mkdir(output, { recursive: true });
 const baseline = baselineDist && await preview({ build: { outDir: baselineDist },
   preview: { host: '127.0.0.1', port: port + 1, strictPort: true } });
 try {
-  await withEvidence({ port, gpu: true, gpuArgs: ['--disable-backgrounding-occluded-windows'], async run({ browser, platform }) {
+  await withEvidence({ port, gpu: true, gpuArgs: [
+    '--disable-backgrounding-occluded-windows', '--disable-background-timer-throttling',
+    '--disable-features=CalculateNativeWinOcclusion',
+  ], async run({ browser, platform }) {
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const measurements = [];
     let soak;
     let stability;
-    const flush = () => writeFile(output + '/performance-comparison.json', JSON.stringify({
+    const flush = () => writeFile(output + '/' + reportName, JSON.stringify({
       platform, seconds, baselineDist: baselineDist ?? null, measurements, soak, stability, errors,
     }, null, 2) + '\n');
 
-    for (const [width, height, quality] of [[1920, 1080, 'High'], [2560, 1440, 'High'], [3840, 2160, 'Ultra']]) {
+    for (const [width, height, quality] of resolutions) {
       for (const [project, mode, state] of [
         ...(baseline ? [['M8', 'explore', 'silent'], ['M8', 'film', 'silent']] : []),
         ['M9', 'explore', 'silent'], ['M9', 'explore', 'music'], ['M9', 'explore', 'full'],
@@ -30,6 +38,7 @@ try {
       ]) {
         await page.setViewportSize({ width, height });
         await page.goto(`http://127.0.0.1:${project === 'M8' ? port + 1 : port}/?capture&captureAudio&scene=winter&quality=${quality}`);
+        await page.bringToFront();
         await page.waitForFunction(() => window.renderLab && document.querySelector('canvas').dataset.rendered, undefined,
           { timeout: 55_000, polling: 100 });
         await page.evaluate(async () => {

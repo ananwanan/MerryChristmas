@@ -2,7 +2,7 @@ import { copyFile, mkdir, open, writeFile } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { withEvidence, requireHardware } from './render-evidence-shared.mjs';
 
-const output = 'output/m9';
+const output = process.env.M9_OUTPUT_DIR ?? 'output/m9';
 const gpu = !process.argv.includes('--software');
 const analyzeOnly = process.argv.includes('--analyze');
 const port = Number(process.env.M9_EVIDENCE_PORT ?? 4197);
@@ -99,11 +99,14 @@ if (!analyzeOnly) await withEvidence({ port, gpu, gpuArgs: [
       let lastSample = -1;
       let previousFrame = -Infinity;
       let renderRequest;
+      let finalFrame = false;
       const compose = now => {
         renderRequest = requestAnimationFrame(compose);
-        if (now - previousFrame < 1000 / 30 - 1) return;
-        previousFrame = Math.max(now - 18, previousFrame + 1000 / 30);
         const timeline = lab.engine.film.timeline;
+        const complete = timeline.state === 'complete';
+        if (now - previousFrame < 1000 / 30 - 1 && (!complete || finalFrame)) return;
+        previousFrame = Math.max(now - 18, previousFrame + 1000 / 30);
+        if (finalFrame) { captureTrack.requestFrame(); return; }
         frame.globalAlpha = 1;
         frame.drawImage(canvas, 0, 0, composed.width, composed.height);
         frame.fillStyle = '#030611';
@@ -123,6 +126,7 @@ if (!analyzeOnly) await withEvidence({ port, gpu, gpuArgs: [
           frame.shadowBlur = 0;
         }
         captureTrack.requestFrame();
+        finalFrame = complete;
         if (previousChapter !== timeline.chapter.title) {
           previousChapter = timeline.chapter.title;
           chapters.push({ title: previousChapter, film: timeline.time });
@@ -135,6 +139,11 @@ if (!analyzeOnly) await withEvidence({ port, gpu, gpuArgs: [
       };
       try {
         recorder.start(2000);
+        frame.fillStyle = '#080d17';
+        frame.fillRect(0, 0, composed.width, composed.height);
+        captureTrack.requestFrame();
+        // Let both recorder tracks emit packets before the first film frame.
+        await new Promise(resolve => setTimeout(resolve, 250));
         lab.film.play();
         renderRequest = requestAnimationFrame(compose);
         await new Promise((resolve, reject) => {
