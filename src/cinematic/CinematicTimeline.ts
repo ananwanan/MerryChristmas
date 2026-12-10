@@ -34,6 +34,7 @@ export class CinematicTimeline {
   loop = false;
   private position = 0;
   private rate = 1;
+  private revision = 0;
   private played = new Set<string>();
   private listeners = new Set<(cue: FilmCue) => void>();
   private status: 'stopped' | 'playing' | 'paused' | 'complete' = 'stopped';
@@ -41,6 +42,7 @@ export class CinematicTimeline {
   get time() { return this.position; }
   get progress() { return this.position / this.duration; }
   get state() { return this.status; }
+  get transportRevision() { return this.revision; }
   get chapter() {
     let index = chapters.length - 1;
     while (chapters[index].time > this.position) index--;
@@ -48,7 +50,10 @@ export class CinematicTimeline {
   }
   get playbackRate() { return this.rate; }
   set playbackRate(value: number) {
-    if (Number.isFinite(value) && value > 0) this.rate = Math.max(.1, Math.min(16, value));
+    if (!Number.isFinite(value) || value <= 0) return;
+    const rate = Math.max(.1, Math.min(16, value));
+    if (rate !== this.rate) this.revision++;
+    this.rate = rate;
   }
 
   subscribe(listener: (cue: FilmCue) => void) {
@@ -65,12 +70,17 @@ export class CinematicTimeline {
     this.status = 'playing';
     if (this.position === 0) this.emit(-1, 0);
   }
-  pause() { if (this.status === 'playing') this.status = 'paused'; }
-  stop() { this.status = 'stopped'; this.position = 0; this.played.clear(); }
+  pause() {
+    if (this.status !== 'playing') return;
+    this.status = 'paused';
+    this.revision++;
+  }
+  stop() { this.status = 'stopped'; this.position = 0; this.played.clear(); this.revision++; }
   restart() { this.stop(); this.play(); }
   skip() { this.seek(chapters[1].time); }
   seek(value: number) {
     if (!Number.isFinite(value)) return;
+    this.revision++;
     this.position = Math.max(0, Math.min(this.duration, value));
     if (this.status === 'complete' && this.position < this.duration) this.status = 'paused';
   }
@@ -86,6 +96,7 @@ export class CinematicTimeline {
       if (this.position !== this.duration) return;
       if (!this.loop) { this.status = 'complete'; return; }
       this.position = 0;
+      this.revision++;
       this.played.clear();
       this.emit(-1, 0);
     }

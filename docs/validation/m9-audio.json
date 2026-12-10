@@ -1,0 +1,152 @@
+{
+  "score": {
+    "seconds": 90.0,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 1441196,
+    "peak": 0.6069536805152893,
+    "rms": 0.11639922112226486,
+    "clipped": 0,
+    "seam": null
+  },
+  "explore": {
+    "seconds": 144.0,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 2305196,
+    "peak": 0.5415189266204834,
+    "rms": 0.12189127504825592,
+    "clipped": 0,
+    "seam": 0.00215110182762146
+  },
+  "wind": {
+    "seconds": 24.0,
+    "channels": 1,
+    "sampleRate": 32000,
+    "encodedBytes": 168632,
+    "peak": 0.5187792181968689,
+    "rms": 0.07815852761268616,
+    "clipped": 0,
+    "seam": 0.008695736527442932
+  },
+  "forest": {
+    "seconds": 31.0,
+    "channels": 1,
+    "sampleRate": 32000,
+    "encodedBytes": 217772,
+    "peak": 0.5758995413780212,
+    "rms": 0.07541179656982422,
+    "clipped": 0,
+    "seam": 0.03338310867547989
+  },
+  "hearth": {
+    "seconds": 17.0,
+    "channels": 1,
+    "sampleRate": 32000,
+    "encodedBytes": 119744,
+    "peak": 0.5008972883224487,
+    "rms": 0.07172001898288727,
+    "clipped": 0,
+    "seam": 0.000672951340675354
+  },
+  "lights": {
+    "seconds": 2.35,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 39212,
+    "peak": 0.5416965484619141,
+    "rms": 0.12253879755735397,
+    "clipped": 0,
+    "seam": null
+  },
+  "ribbon": {
+    "seconds": 2.75,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 45548,
+    "peak": 0.5414121150970459,
+    "rms": 0.11655028909444809,
+    "clipped": 0,
+    "seam": null
+  },
+  "star": {
+    "seconds": 3.4,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 55916,
+    "peak": 0.5416085124015808,
+    "rms": 0.09344860911369324,
+    "clipped": 0,
+    "seam": null
+  },
+  "greeting": {
+    "seconds": 3.4,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 55916,
+    "peak": 0.5415909886360168,
+    "rms": 0.10108008980751038,
+    "clipped": 0,
+    "seam": null
+  },
+  "gift-open": {
+    "seconds": 2.15,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 35756,
+    "peak": 0.5412165522575378,
+    "rms": 0.11983785778284073,
+    "clipped": 0,
+    "seam": null
+  },
+  "gift-close": {
+    "seconds": 0.38,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 7532,
+    "peak": 0.5660145878791809,
+    "rms": 0.10923734307289124,
+    "clipped": 0,
+    "seam": null
+  },
+  "ui": {
+    "seconds": 0.22,
+    "channels": 2,
+    "sampleRate": 32000,
+    "encodedBytes": 5228,
+    "peak": 0.5415630340576172,
+    "rms": 0.22944751381874084,
+    "clipped": 0,
+    "seam": null
+  },
+  "coco": {
+    "seconds": 0.78,
+    "channels": 1,
+    "sampleRate": 32000,
+    "encodedBytes": 6092,
+    "peak": 0.5189744830131531,
+    "rms": 0.174402117729187,
+    "clipped": 0,
+    "seam": null
+  },
+  "coco-soft": {
+    "seconds": 0.65,
+    "channels": 1,
+    "sampleRate": 32000,
+    "encodedBytes": 5336,
+    "peak": 0.5214791297912598,
+    "rms": 0.1606915295124054,
+    "clipped": 0,
+    "seam": null
+  },
+  "purr": {
+    "seconds": 2.9,
+    "channels": 1,
+    "sampleRate": 32000,
+    "encodedBytes": 20960,
+    "peak": 0.5300923585891724,
+    "rms": 0.14063140749931335,
+    "clipped": 0,
+    "seam": null
+  }
+}

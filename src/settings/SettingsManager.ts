@@ -6,9 +6,11 @@ import { particleViews, type ParticleView } from '../particles/ParticleData';
 import { defaultEnvironmentConfig } from '../scene/environment/EnvironmentConfig';
 import { decorationThemes, lightAnimations, type DecorationTheme, type LightAnimation } from '../scene/decorations/DecorationTheme';
 import { windPresets } from '../particles/WindField';
+import { audioDefaults, validateAudio } from '../audio/AudioSettings';
 
 const key = 'merrychristmas.settings';
 const defaults = {
+  ...audioDefaults,
   version: 1, quality: 'High' as Quality, exposure: 1, postProcessing: true, bloom: true,
   threshold: 1.65, strength: 0.15, radius: 0.28, debug: false, keyIntensity: 2.15, shadows: true,
   lightingPreset: 'Winter Night' as LightingPreset, environmentIntensity: 0.34, foliageTransmission: true,
@@ -48,6 +50,7 @@ export function validateSettings(value: unknown): Settings {
     return typeof candidate === 'boolean' ? candidate : Boolean(defaults[field]);
   }
   return {
+    ...validateAudio(data),
     version: 1,
     quality: typeof data.quality === 'string' && Object.hasOwn(qualityPresets, data.quality)
       ? data.quality as Quality : defaults.quality,

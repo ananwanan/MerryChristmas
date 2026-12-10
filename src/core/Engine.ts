@@ -8,6 +8,8 @@ import { SceneManager, type SceneEvents, type SceneFactories } from '../scene/Sc
 import { qualityPresets } from '../settings/QualityPreset';
 import type { Settings } from '../settings/SettingsManager';
 import { FrameLoop } from './FrameLoop';
+import { AudioEngine } from '../audio/AudioEngine';
+import { ChristmasTreeScene } from '../scene/tree/ChristmasTreeScene';
 
 export class Engine {
   private readonly owner = new ResourceManager();
@@ -18,6 +20,7 @@ export class Engine {
   readonly statistics: RenderStatistics;
   readonly loop: FrameLoop;
   readonly film = new CinematicDirector();
+  readonly audio: AudioEngine;
   private contextLost = false;
   private contextGeneration = 0;
   private disposed = false;
@@ -45,6 +48,7 @@ export class Engine {
       this.scenes = owner.own(new SceneManager());
       this.pipeline = owner.own(new RenderPipeline(this.renderer));
       this.statistics = owner.own(new RenderStatistics(this.renderer));
+      this.audio = owner.own(new AudioEngine(this.film.timeline, settings, this.renderContinuously, this.filmGiftPosition));
       this.loop = owner.own(new FrameLoop((time) => {
         if (window.devicePixelRatio !== this.dpr) this.resize();
         this.draw(time.deltaTime, time.elapsedTime, this.loop.time.paused, time.unscaledDelta);
@@ -81,21 +85,25 @@ export class Engine {
     }
   }
 
-  start() { this.loop.start(); }
-  stop() { this.loop.stop(); }
-  pause(reason?: string) { this.loop.pause(reason); this.statistics.resetTiming(); }
-  resume(reason?: string) { this.loop.resume(reason); }
+  start() { this.loop.start(); this.syncAudioClock(); }
+  stop() { this.loop.stop(); this.syncAudioClock(); }
+  pause(reason?: string) { this.loop.pause(reason); this.syncAudioClock(); this.statistics.resetTiming(); }
+  resume(reason?: string) { this.loop.resume(reason); this.syncAudioClock(); }
   step() { if (!this.contextLost) this.loop.step(); }
 
+  private syncAudioClock() { this.audio.setActive(!this.loop.time.paused); }
+
+  configureAudio(settings: Readonly<Settings>) {
+    this.settings = settings;
+    this.audio.configure(settings);
+  }
+
   configure(settings: Readonly<Settings>) {
-    if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) {
-      this.settings = settings;
-      return;
-    }
+    this.configureAudio(settings);
+    if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) return;
     const active = this.scenes.current;
     if (!active) return;
     active.configure?.(settings);
-    this.settings = settings;
     this.configurePipeline();
   }
 
@@ -115,6 +123,7 @@ export class Engine {
   switchScene(id: string, preserveCamera = false) {
     if (this.contextLost || this.disposed || this.renderer.gl.isContextLost()) return;
     this.film.exit(this.camera, this.loop.time.elapsedTime);
+    this.audio.resetScene();
     // Submit the old scene before initialization starts compiling and releasing scene-local programs.
     if (this.scenes.current) this.renderer.gl.flush();
     this.scenes.load(id, this.settings);
@@ -174,15 +183,36 @@ export class Engine {
 
   requestRender() {
     this.needsDraw = true;
+    this.updateAudio();
     if (this.loop.time.paused || this.loop.time.timeScale === 0) this.drawCurrent();
   }
 
   private drawCurrent() { this.draw(0, this.loop.time.elapsedTime, true); }
 
+  private readonly filmGiftPosition = () => {
+    const scene = this.scenes.current;
+    if (scene instanceof ChristmasTreeScene && this.settings.decorationsEnabled && this.settings.giftsEnabled && scene.environment?.enabled) {
+      return scene.decorations?.heroGift?.position;
+    }
+  };
+
+  private updateAudio() {
+    if (!this.audio.running) return;
+    const scene = this.scenes.current;
+    const winter = scene instanceof ChristmasTreeScene && scene.id === 'winter' && scene.ready !== false;
+    const coco = winter ? scene.coco : undefined;
+    this.audio.update(this.camera.camera, winter, this.film.active, this.settings.windStrength,
+      winter && this.settings.forestEnabled && !!scene.environment?.enabled,
+      winter ? scene.environment?.hearthPosition : undefined, coco?.audioPosition, coco?.sleeping);
+  }
+
   private draw(delta: number, elapsed: number, force: boolean, filmDelta = 0) {
     const current = this.scenes.current;
     if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false || this.renderer.gl.isContextLost()) return;
-    if (this.film.active && this.film.timeline.state !== 'playing' && !force && !this.needsDraw) return;
+    if (this.film.active && this.film.timeline.state !== 'playing' && !force && !this.needsDraw) {
+      this.updateAudio();
+      return;
+    }
     const now = performance.now();
     const film = this.film.sample(this.camera, filmDelta);
     this.renderer.three.toneMappingExposure = this.settings.exposure * (film?.exposure ?? 1);
@@ -194,6 +224,7 @@ export class Engine {
     this.statistics.begin(now);
     try {
       this.scenes.update(delta, film ? this.film.timeline.time : elapsed, this.camera.camera, this.pipeline.particleLens(this.camera.focusScale));
+      this.updateAudio();
       if (current) this.pipeline.render(current.scene, this.camera.camera, this.camera.focusScale, this.renderer.pixelRatio, film?.bloom);
       if (!this.canvas.dataset.rendered) this.canvas.dataset.rendered = 'true';
     } finally { this.statistics.end(now); }

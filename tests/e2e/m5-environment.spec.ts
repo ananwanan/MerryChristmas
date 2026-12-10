@@ -159,7 +159,7 @@ test('snow uses world-space terrain and building heights while wind and smoke sh
 test('regeneration, scene swaps and context restore retain the world, camera and bounded registrations', async ({ page }) => {
   const errors = await open(page, 'Low');
   const cycle = await page.evaluate(async () => {
-    const lab = window.renderLab!, { engine } = lab, { gl, canvas, three } = engine.renderer;
+    const lab = window.renderLab!, { engine } = lab, { gl, three } = engine.renderer;
     const signature = () => (engine.scenes.current as ChristmasTreeScene).environment!.statistics.signature;
     const snap = () => {
       lab.capture(1.25);
@@ -181,25 +181,31 @@ test('regeneration, scene swaps and context restore retain the world, camera and
     lab.settings({ environmentSeed: 128305, cottageEnabled: true });
     lab.camera('winter');
     const before = snap();
-    const extension = gl.getExtension('WEBGL_lose_context')!;
-    await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error('M5 context restore timed out')), 20_000);
-      canvas.addEventListener('webglcontextlost', () => setTimeout(() => extension.restoreContext(), 600), { once: true });
-      canvas.addEventListener('webglcontextrestored', () => { clearTimeout(timeout); resolve(); }, { once: true });
-      extension.loseContext();
-    });
-    const restored = snap();
-    return { start, before, restored, independent, deterministic, changed };
+    gl.finish();
+    return { start, before, independent, deterministic, changed };
+  });
+  const extension = await page.evaluateHandle(() => window.renderLab!.engine.renderer.gl.getExtension('WEBGL_lose_context')!);
+  await extension.evaluate(value => value.loseContext());
+  await expect(page.locator('#render-status')).toContainText('connection lost', { timeout: 25_000 });
+  await extension.evaluate(value => value.restoreContext());
+  await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 45_000 });
+  await expect(page.locator('#render-status')).toBeHidden();
+  const restored = await page.evaluate(() => {
+    const { engine } = window.renderLab!;
+    const { gl, three } = engine.renderer;
+    const environment = (engine.scenes.current as ChristmasTreeScene).environment!;
+    return { ...three.info.memory, signature: environment.statistics.signature, programs: three.info.programs?.length ?? 0,
+      camera: engine.camera.state, error: gl.getError(), lost: gl.isContextLost() };
   });
   expect(cycle).toMatchObject({ independent: true, deterministic: true });
   expect(cycle.changed).not.toBe(cycle.start.signature);
-  expect(cycle.restored).toMatchObject({
+  expect(restored).toMatchObject({
     signature: cycle.start.signature, error: 0, lost: false,
   });
-  cycle.restored.camera.position.forEach((value, i) => expect(value).toBeCloseTo(cycle.before.camera.position[i], 5));
-  expect(cycle.restored.geometries).toBeLessThanOrEqual(cycle.before.geometries);
-  expect(cycle.restored.textures).toBeLessThanOrEqual(cycle.before.textures);
-  expect(cycle.restored.programs).toBeLessThanOrEqual(cycle.before.programs);
+  restored.camera.position.forEach((value, i) => expect(value).toBeCloseTo(cycle.before.camera.position[i], 5));
+  expect(restored.geometries).toBeLessThanOrEqual(cycle.before.geometries);
+  expect(restored.textures).toBeLessThanOrEqual(cycle.before.textures);
+  expect(restored.programs).toBeLessThanOrEqual(cycle.before.programs);
   expect(errors).toEqual([]);
 });
 

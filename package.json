@@ -24,7 +24,9 @@
     "evidence:m7": "npm run build && node tests/render-evidence-m7.mjs",
     "perf:m7": "node tests/render-evidence-m7.mjs --hardware",
     "evidence:m8": "npm run build && node tests/render-evidence-m8.mjs",
-    "perf:m8": "node tests/render-evidence-m8.mjs --hardware"
+    "perf:m8": "node tests/render-evidence-m8.mjs --hardware",
+    "evidence:m9": "npm run build && node tests/audio-evidence-m9.mjs",
+    "perf:m9": "npm run build && node tests/m9-hardware-validation.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

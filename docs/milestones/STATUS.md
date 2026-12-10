@@ -12,8 +12,8 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M5 | Cinematic winter environment | Implementation Complete, Local Acceptance Passed, Visual Review Passed, RTX 4060 Ti Hardware Verified |
 | M6 | Christmas decorations | Implemented, visual review and RTX 4060 Ti evidence recorded |
 | M7 | Animated tuxedo cat | Merged candidate, M7.1 visual approval pending |
-| M8 | Cinematic camera and timeline | Maintainer confirmed mobile verification and visual approval. CI pending |
-| M9 | Music and sound effects | Pending |
+| M8 | Cinematic camera and timeline | Maintainer confirmed mobile verification and visual approval. Post-merge CI passed |
+| M9 | Music and sound effects | [Audio candidate and acceptance](M9.md). CI and RTX 4060 Ti soak verified. Maintainer listening approval pending |
 | M10 | UI and interaction | Pending |
 | M11 | Personalized greeting cards | Pending |
 | M12 | Performance and artistic refinement | Pending |

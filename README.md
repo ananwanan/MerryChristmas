@@ -62,6 +62,8 @@ The build writes static files to `dist/`. See [milestone evidence](docs/mileston
 
 Open Winter Scene and select **Play Film** to watch *A Little Magic for the Winter Night*. Use the timeline or the Left and Right arrow keys to seek, Space to pause, Home to return to the start and Escape to exit. The Greeting Card control opens the last frame as a still. See the [M8 milestone](docs/milestones/M8.md) for capture and validation.
 
+Open **Sound** in the top-right corner and select **Enable Sound** to hear the original exploration music, the film score and the winter soundscape. Use the same panel to mute or adjust individual categories and toggle 3D positioning. Volume preferences persist across visits. Browser audio unlock requires a gesture on each visit. See [Christmas Symphony](docs/milestones/M9.md).
+
 ### Coco in Winter Scene
 
 Choose a Coco camera from the camera selector to see the public tuxedo cat. The Coco settings contain visibility, autonomous behavior, interaction and fur controls. See [M7 evidence](docs/milestones/M7.md) and the [local private asset workflow](docs/rendering/coco-model.md).

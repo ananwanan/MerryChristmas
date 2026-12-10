@@ -58,6 +58,8 @@ npm run preview
 
 在冬日场景选择 **Play Film** 播放约 90 秒的实时短片。可用进度条或左右方向键定位，空格暂停或继续，Home 回到开场，Esc 退出。**Greeting Card** 可直接打开静态终章。截图、性能验证及音频 Cue 接口见 [M8 里程碑](docs/milestones/M8.md)。
 
+打开右上角 **Sound**，选择 **Enable Sound**，即可听到原创探索音乐、电影配乐和冬夜环境声。面板可调节各类音量、静音或关闭三维定位。音量偏好会保留，每次访问仍需通过交互解锁浏览器音频。详见 [M9 圣诞交响](docs/milestones/M9.md)。
+
 ### 冬日场景中的可可
 
 通过相机选择器切换可可的特写和场景镜头。设置面板中的 Coco 区域可控制角色显示、自主行为、互动和毛发细节。查看 [M7 验收记录](docs/milestones/M7.md)和[本地私人模型流程](docs/rendering/coco-model.md)。

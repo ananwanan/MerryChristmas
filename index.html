@@ -11,6 +11,16 @@
     <main data-scene="winter">
       <canvas aria-label="A procedural fir tree rendered in 3D"></canvas>
       <button id="play-film" type="button" hidden>Play Film</button>
+      <details id="audio-panel" hidden>
+        <summary>Sound</summary>
+        <section aria-label="Sound settings">
+          <button id="enable-sound" type="button">Enable Sound</button>
+          <button id="mute-sound" type="button" aria-pressed="false">Mute</button>
+          <p id="audio-status" role="status"></p>
+          <form id="audio-settings"></form>
+          <button id="reset-audio" type="button">Restore sound defaults</button>
+        </section>
+      </details>
       <section id="film" aria-label="Film playback" hidden>
         <div class="film-fade"></div>
         <div class="film-greeting"><strong>Merry Christmas</strong><span>A Little Magic for the Winter Night.</span></div>
@@ -45,7 +55,7 @@
         <details id="lab-panel">
           <summary>Rendering settings</summary>
           <section aria-label="Rendering settings">
-            <form>
+            <form id="render-settings">
               <label>Quality <select name="quality">
                 <option>Low</option><option>Medium</option><option>High</option><option>Ultra</option>
               </select></label>

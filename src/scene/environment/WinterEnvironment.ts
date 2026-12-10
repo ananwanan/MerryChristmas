@@ -105,6 +105,10 @@ export class WinterEnvironment {
   constructor(private readonly scene: Scene, private readonly anisotropy: number) {}
 
   get layout() { return this.logical; }
+  get hearthPosition() {
+    const cottage = this.graphics?.cottage.group;
+    return this.enabled && cottage?.visible ? cottage.position : undefined;
+  }
 
   *pickables(): IterableIterator<Object3D> {
     if (!this.enabled) return;

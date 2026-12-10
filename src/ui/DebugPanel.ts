@@ -14,6 +14,7 @@ export class DebugPanel {
     const number = (value: number | null, suffix = '') => value === null ? 'N/A' : value.toFixed(1) + suffix;
     const { capabilities } = engine.renderer;
     const effects = engine.pipeline.diagnostics;
+    const audio = engine.audio.diagnostics();
     const rows = [
       ['Frame rate', number(info.fps, ' FPS')],
       ['Average / P95', number(info.frameMs, ' ms') + ' / ' + number(info.p95Ms, ' ms')],
@@ -27,6 +28,10 @@ export class DebugPanel {
       ['Lighting / environment', settings.lightingPreset + ' / ' + (engine.scenes.current?.scene.environment?.name || 'Direct lights')],
       ['Anti-aliasing / focus', effects.samples + ' samples / ' + (effects.dof ? effects.focusDistance.toFixed(2) + ' m' : 'off')],
       ['WebGL renderer', capabilities.gpu],
+      ['Sound context / mode', audio.context + ' / ' + audio.mode],
+      ['Sound voices / spatial', audio.active + ' / ' + audio.spatial],
+      ['Sound buffers / decoded', audio.buffers + ' / ' + (audio.bytes / 1048576).toFixed(1) + ' MiB'],
+      ['Film audio offset', number(audio.driftMs, ' ms')],
       ...(engine.scenes.current?.id !== 'lab' ? [[
         'Scene clock', engine.loop.time.paused ? 'Paused' : engine.loop.time.timeScale === 0 ? 'Reduced motion' : 'Running',
       ]] : []),

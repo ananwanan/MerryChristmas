@@ -15,6 +15,7 @@ import { ChristmasLab } from '../scene/validation/ChristmasLab';
 import { SettingsManager, type Settings } from '../settings/SettingsManager';
 import { DebugPanel } from '../ui/DebugPanel';
 import { CinematicControls, chapterTime } from '../ui/CinematicControls';
+import { AudioControls } from '../ui/AudioControls';
 
 const instances = new WeakMap<HTMLElement, Application>();
 const scenes = {
@@ -31,6 +32,7 @@ export class Application {
   private readonly settings: SettingsManager;
   private readonly debug: DebugPanel;
   private readonly filmControls: CinematicControls;
+  private readonly audioControls: AudioControls;
   private readonly form: HTMLFormElement;
   private readonly panel: HTMLElement;
   private readonly message: HTMLElement;
@@ -40,6 +42,7 @@ export class Application {
   private readonly treeDebug: HTMLFormElement;
   private readonly params = new URLSearchParams(location.search);
   private readonly captureMode = this.params.has('capture');
+  private readonly captureAudio = this.captureMode && this.params.has('captureAudio');
   private sceneId: SceneId;
 
   static mount(root: HTMLElement) {
@@ -58,7 +61,7 @@ export class Application {
     if (this.captureMode && this.params.get('decorations') === 'off') this.settings.update({ decorationsEnabled: false });
     const captureQuality = this.params.get('quality');
     if (this.captureMode && captureQuality) this.settings.update({ quality: captureQuality as Settings['quality'] });
-    this.form = root.querySelector('form')!;
+    this.form = root.querySelector('#render-settings')!;
     this.form.querySelector('select[name="lightingPreset"]')!.replaceChildren(
       ...Object.keys(lightingPresets).map((preset) => new Option(preset)),
     );
@@ -72,7 +75,8 @@ export class Application {
     this.treeDebug = root.querySelector('#tree-debug')!;
     this.debug = new DebugPanel(root.querySelector('#statistics')!);
     const options = { signal: this.listeners.signal };
-    this.filmControls = new CinematicControls(root, () => this.engine, options.signal);
+    this.audioControls = new AudioControls(root, this.settings, () => this.engine, this.captureMode && !this.captureAudio, options.signal);
+    this.filmControls = new CinematicControls(root, () => this.engine, options.signal, () => this.audioControls.resumePreferred());
     let press: { id: number; x: number; y: number } | undefined;
     const pickAt = (event: PointerEvent) => {
       const engine = this.engine;
@@ -119,8 +123,20 @@ export class Application {
     }, options);
     root.addEventListener('christmas-gift', event => {
       const detail = (event as CustomEvent).detail;
-      const scene = this.engine?.scenes.current;
-      if (scene instanceof ChristmasTreeScene && detail?.position instanceof Vector3) scene.coco?.gift(detail);
+      const engine = this.engine;
+      const scene = engine?.scenes.current;
+      if (scene instanceof ChristmasTreeScene && detail?.position instanceof Vector3) {
+        scene.coco?.gift(detail);
+        if (!engine?.film.active) engine?.audio.effect(detail.opened ? 'gift-open' : 'gift-close', detail.position,
+          `${detail.opened ? 'open' : 'close'}:${detail.id}`, .28);
+      }
+    }, options);
+    root.addEventListener('christmas-coco', () => {
+      const engine = this.engine;
+      const scene = engine?.scenes.current;
+      if (engine && !engine.film.active && scene instanceof ChristmasTreeScene && scene.coco?.audioPosition) {
+        engine.audio.effect(Math.random() < .55 ? 'coco-soft' : 'coco', scene.coco.audioPosition, 'coco-greet', 2.8);
+      }
     }, options);
     root.addEventListener('pointerleave', () => {
       const scene = this.engine?.scenes.current;
@@ -207,7 +223,7 @@ export class Application {
     try {
       const engine = new Engine(canvas, this.settings.current, (message, failed) => {
         this.showStatus(message, failed);
-      }, () => { this.refreshDebug(); this.filmControls.update(); }, scenes, this.sceneId, this.captureMode);
+      }, () => { this.refreshDebug(); this.filmControls.update(); this.audioControls.refresh(); }, scenes, this.sceneId, this.captureMode);
       this.engine = engine;
       this.updateSceneUI();
       if (this.sceneId !== 'lab') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});
@@ -314,6 +330,7 @@ export class Application {
   private apply() {
     const settings = this.settings.current;
     this.engine?.configure(settings);
+    this.audioControls.refresh(true);
     for (const input of this.form.querySelectorAll('input, select')) {
       const control = input as HTMLInputElement | HTMLSelectElement;
       const value = settings[control.name as keyof Settings];
