@@ -35,6 +35,7 @@ export class ExperienceController {
     q('#notice').hidden = true;
     q('#gift-greeting').hidden = true;
     const help = q<HTMLDialogElement>('dialog');
+    root.addEventListener('christmas-gift', () => { q('#notice').hidden = true; }, { signal });
     this.reset();
     root.removeAttribute('data-recovery');
     this.welcome.hidden = true;
@@ -72,6 +73,7 @@ export class ExperienceController {
     };
     root.addEventListener('click', event => {
       dismiss();
+      if (!(event.target instanceof HTMLCanvasElement)) q('#notice').hidden = true;
       if (!(event.target as Element).closest('#audio-panel, #lab-panel')) close();
       if (root.hasAttribute('data-clean')) clean();
     }, { signal, capture: true });
@@ -204,6 +206,7 @@ export class ExperienceController {
     const dof = this.root.querySelector<HTMLInputElement>('#studio [data-setting=depthOfField]')!;
     dof.disabled = !settings.postProcessing || !['High','Ultra'].includes(settings.quality) || !this.engine()?.renderer.capabilities.hdr;
     dof.title = dof.disabled ? 'Requires HDR post-processing and High or Ultra' : '';
+    this.root.querySelector<HTMLInputElement>('#studio [data-setting=aperture]')!.disabled = dof.disabled || !settings.depthOfField;
     this.root.querySelector<HTMLButtonElement>('#pet')!.disabled = !settings.environmentEnabled || !settings.cocoEnabled || !settings.cocoInteractionEnabled;
     this.root.querySelector<HTMLButtonElement>('#gift')!.disabled = !settings.decorationsEnabled || !settings.giftsEnabled || !settings.environmentEnabled;
   }

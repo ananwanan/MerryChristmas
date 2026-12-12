@@ -62,7 +62,7 @@ main[data-scene=winter] .toolbar { left: var(--edge); right: auto; bottom: calc(
 .welcome { position: absolute; left: var(--edge); bottom: calc(var(--bottom) + 86px); }
 h2 { font: 26px Georgia,serif; margin: 10px 0; }
 dialog::backdrop { background: #040c1d99; }
-#studio { padding: 10px; flex-wrap: wrap; width: min(780px,94vw); }
+#studio { padding: 10px; flex-wrap: wrap; width: min(900px,94vw); }
 #studio label { display: flex; align-items: center; gap: 5px; }
 #postcard { z-index: 5; }
 [data-scene=winter] .status, #notice { pointer-events: none; position: fixed; top: 17%; left: 50%; transform: translateX(-50%); z-index: 8; max-width: 92vw; }
@@ -80,7 +80,7 @@ dialog::backdrop { background: #040c1d99; }
 [data-reduced] * { transition: none !important; }
 @media (max-width: 1150px) {
   main[data-scene=winter] .toolbar,.tools { bottom: calc(var(--bottom) + 68px); }
-  [data-mode=photo] .toolbar { bottom: calc(var(--bottom) + 150px) !important; }
+  [data-mode=photo] .toolbar { bottom: calc(var(--bottom) + 170px) !important; }
   .welcome { bottom: calc(var(--bottom) + 126px); }
 }
 @media (max-width: 680px) {
@@ -120,7 +120,8 @@ main:not([data-mode]):not(:has(canvas[hidden])) #loading {
 [data-scene=winter] #render-settings > details[data-tree] label:has(:is([name=snowEnabled],[name=snowDensity],[name=magicRibbonEnabled])),
 [data-scene=winter] [data-environment-settings] label:has(:is([name=cottageEnabled],[name=auroraEnabled])),
 [data-scene=winter] [data-decoration-settings] label:has([name=fairyLightsEnabled]) { display: none; }
-[data-scene=winter] #studio { max-height: 45dvh; overflow-y: auto; }
+[data-scene=winter] #studio input[type=range] { width: 78px; }
+[data-scene=winter] #studio { max-height: min(160px,45dvh); overflow-y: auto; }
 @media (max-width: 380px) {
   .view select { max-width: 76px; }
   main[data-scene=winter] :is(.tools,.toolbar) :is(button,select) { padding-inline: 4px; }
@@ -131,7 +132,7 @@ main:not([data-mode]):not(:has(canvas[hidden])) #loading {
   [data-scene=winter] .view select { color: transparent; appearance: none; width: 74px; }
   [data-scene=winter] .view option { color: #f5e9d5; background: #081222; }
 }
-@media (min-width: 1151px) and (max-width: 1480px) {
+@media (min-width: 1151px) and (max-width: 1550px) {
   main[data-scene=winter][data-mode=photo] .toolbar { bottom: calc(var(--bottom) + 86px); }
 }
 .shortcuts { display: flex; flex-wrap: wrap; gap: 5px; }

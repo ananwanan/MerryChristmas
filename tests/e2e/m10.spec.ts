@@ -172,4 +172,4 @@ test('photo survives visibility and WebGL recovery, remount disposes handlers', 
     await page.click('#explore');
     await expect(page.locator('#gift')).toBeVisible();
   }
-})
+});

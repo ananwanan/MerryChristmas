@@ -4,13 +4,14 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { requireHardware, withEvidence } from './render-evidence-shared.mjs';
 
 const performanceRun = process.argv.includes('--hardware');
-const baseline = process.env.M10_BASELINE_DIST ?? 'output/base10';
-const port = performanceRun ? 4230 : 4232;
+const baseline = process.env.M10_BASELINE_DIST ?? 'output/m10/base10';
+const soakOnly = performanceRun && process.argv.includes('--soak-only');
+const port = soakOnly ? 4234 : performanceRun ? 4230 : 4232;
 const server = await preview({ build: { outDir: baseline }, preview: { host: '127.0.0.1', port: port + 1, strictPort: true } });
-await mkdir('output', { recursive: true });
+await mkdir('output/m10', { recursive: true });
 try {
   await withEvidence({ port, gpu: true, gpuArgs: ['--disable-backgrounding-occluded-windows',
-    '--disable-background-timer-throttling','--disable-features=CalculateNativeWinOcclusion'],
+    '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-features=CalculateNativeWinOcclusion'],
   async run({ browser, platform, errors }) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
     page.on('pageerror', error => { console.error(error); errors.push(error.message); });
@@ -65,7 +66,7 @@ try {
         }), [1920,1080]);
         exports.push({selector,width,height,bytes:bytes.length});
         if (selector === '#save-card' || width === 3840)
-          await download.saveAs('output/' + (selector === '#save-card' ? 'card' : 'photo') + '.png');
+          await download.saveAs('output/m10/' + (selector === '#save-card' ? 'card' : 'photo') + '.png');
       };
       for (const size of ['','1920x1080','2560x1440','3840x2160','1080x1920']) {
         await page.selectOption('#size',size);
@@ -77,7 +78,7 @@ try {
       await shot('greeting');
       await checkDownload(1920,1080,'#save-card');
       console.log(exports);
-      await writeFile('output/downloads.json',JSON.stringify(exports,null,2));
+      await writeFile('output/m10/downloads.json',JSON.stringify(exports,null,2));
       await click('#return');
       await click('#play-film');
       await click('[data-film=skip]');
@@ -88,10 +89,18 @@ try {
       await click('#explore');
       await page.setViewportSize({ width: 390, height: 844 });
       await shot('mobile-overview');
+      await page.setViewportSize({ width: 360, height: 640 });
+      await click('#photo');
+      await page.screenshot({ path: 'output/m10/phone-photo.png' });
+      await click('#back');
+      await page.setViewportSize({ width: 640, height: 360 });
+      await click('#lab-panel > summary');
+      await page.screenshot({ path: 'output/m10/landscape-settings.png' });
       return;
     }
     const report = { platform, errors, measurements: [], observations: [] };
-    const flush = () => writeFile('docs/validation/m10-rtx4060ti.json', JSON.stringify(report,null,2) + '\n');
+    const cdp = await page.context().newCDPSession(page);
+    const flush = () => writeFile(soakOnly ? 'docs/validation/m10-soak.json' : 'docs/validation/m10-rtx4060ti.json', JSON.stringify(report,null,2) + '\n');
     const sample = async ms => {
       await page.evaluate(() => window.renderLab.engine.statistics.beginSample());
       await page.waitForTimeout(ms);
@@ -99,11 +108,11 @@ try {
         const { engine } = window.renderLab;
         const { gl } = engine.renderer;
         const { active,buffers,bytes } = engine.audio.diagnostics();
-        return { gpu: engine.renderer.capabilities.gpu, drawingBuffer: [gl.drawingBufferWidth,gl.drawingBufferHeight],
+        return { visibility: document.visibilityState, focused: document.hasFocus(), gpu: engine.renderer.capabilities.gpu, drawingBuffer: [gl.drawingBufferWidth,gl.drawingBufferHeight],
           stats: engine.statistics.endSample(), nodes: document.getElementsByTagName('*').length, active,buffers,bytes };
       });
     };
-    for (const [width,height,quality] of [[1920,1080,'High'],[2560,1440,'High'],[3840,2160,'Ultra']]) {
+    for (const [width,height,quality] of soakOnly ? [] : [[1920,1080,'High'],[2560,1440,'High'],[3840,2160,'Ultra']]) {
       for (const mode of ['explore','film']) for (const old of [true,false]) {
         await page.setViewportSize({width,height});
         await open(old,'?capture&captureAudio&scene=winter&quality=' + quality);
@@ -127,11 +136,13 @@ try {
     await page.evaluate(() => window.renderLab.engine.resume('capture'));
     const start = Date.now();
     while (Date.now()-start < 1800000) {
+      await page.bringToFront();
       for (const selector of ['#lab-panel > summary','#lab-panel > summary','#photo','#freeze','#back','#card','#return','#play-film'])
         await click(selector);
       const result = await sample(25000);
       await click('[data-film=exit]');
-      report.observations.push({ elapsed: (Date.now()-start)/1000,...result });
+      const counters = await cdp.send('Memory.getDOMCounters');
+      report.observations.push({ elapsed: (Date.now()-start)/1000,counters,...result });
       await flush();
     }
   } });
