@@ -2,13 +2,17 @@
 
 **A Little Magic for the Winter Night.**
 
-电影级实时三维圣诞场景与交互式数字贺卡项目，计划包含程序化圣诞树、GPU 魔法粒子、冬夜森林、暖窗木屋、互动礼物、动画奶牛猫、背景音乐及个性化祝福。
+电影级实时三维圣诞场景与交互式数字贺卡项目，包含程序化圣诞树、GPU 魔法粒子、冬夜森林、暖窗木屋、互动礼物、动画奶牛猫、背景音乐及可下载的节日祝福。
 
 ## 当前状态
 
-默认冬日场景在雪地空地上摆放了一棵完整装饰的圣诞树。拖动环绕可查看玻璃球、金属球、灯串和立体金星，点击礼物可开启盒盖。**Camera view** 提供彩球、星星、礼物和丝带特写，**Rendering settings → Christmas decorations** 可调整主题、灯光和装饰开关。
+[M10 交互候选版本](docs/milestones/M10.md)默认打开冬夜森林。选择 **Play Film** 观看七章短片，选择 **Explore** 和 Coco 打招呼或打开礼物，选择 **Greeting Card** 保存片尾祝福。声音需要用户操作后才会开启，个性化贺卡留到 M11。
 
-![M6 装饰冬景由 RTX 4060 Ti 实时渲染](docs/screenshots/m6-overview.png)
+拖动旋转，滚轮或双指缩放，在相机菜单选择特写。**Settings** 集中管理节日氛围和渲染参数。**Photo Mode** 可以冻结场景并导出最高 3840 × 2160 的 PNG。按 H 隐藏界面，再按 H 或轻触画面恢复。查看[桌面截图](docs/screenshots/m10-desktop-overview.png)和[竖屏截图](docs/screenshots/m10-mobile-overview.png)。
+
+![M10 冬夜森林](docs/screenshots/m10-desktop-overview.png)
+
+按 [M10 验证说明](docs/milestones/M10.md)准备 M9 生产构建后，可运行 `npm run evidence:m10` 和 `npm run perf:m10`。M7.1 角色视觉审批和 M9 人工试听仍待完成。
 
 `?scene=tree` 打开 Tree Only，`?scene=lab` 打开 Christmas Rendering Lab。参见 [M6 实现与验收报告](docs/milestones/M6.md)、[装饰系统架构](docs/architecture/decoration-system.md)和[冬日环境架构](docs/architecture/winter-environment.md)。
 

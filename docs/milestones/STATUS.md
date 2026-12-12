@@ -14,7 +14,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M7 | Animated tuxedo cat | Merged candidate, M7.1 visual approval pending |
 | M8 | Cinematic camera and timeline | Maintainer confirmed mobile verification and visual approval. Post-merge CI passed |
 | M9 | Music and sound effects | [Audio candidate and acceptance](M9.md). CI and RTX 4060 Ti soak verified. Maintainer listening approval pending |
-| M10 | UI and interaction | Pending |
+| M10 | UI and interaction | [Experience candidate and validation](M10.md). Physical mobile and maintainer review pending |
 | M11 | Personalized greeting cards | Pending |
 | M12 | Performance and artistic refinement | Pending |
 | M13 | Release | Pending |
