@@ -23,6 +23,7 @@ export interface CameraProfile {
   readonly maxPolarAngle: number;
   readonly near: number;
   readonly far: number;
+  avoidObstacles?(position: Vector3): void;
   constrain?(position: Vector3, preset: string): void;
 }
 
@@ -43,12 +44,16 @@ export class CameraManager {
   readonly controls: OrbitControls;
   private profile = fallbackCamera;
   private preset = fallbackCamera.defaultPreset;
+  private orbiting = false;
+  private flight?: { start: number; eye: Vector3; aim: Vector3 };
   private fittedDistance = 0;
   private filmLens?: { focus: number; focusScale: number };
 
   constructor(canvas: HTMLCanvasElement) {
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
+    const stop = () => { this.flight = undefined; this.orbiting = true; };
+    this.controls.addEventListener('start', stop);
     this.controls.enablePan = false;
     this.setProfile();
   }
@@ -60,6 +65,7 @@ export class CameraManager {
 
   applyFilm(frame: { position: Vector3; target: Vector3; fov: number; near: number; far: number;
     focus: number; focusScale: number }) {
+    this.flight = undefined;
     if (!this.filmLens) this.clearMomentum();
     this.filmLens = frame;
     this.controls.enabled = false;
@@ -83,6 +89,8 @@ export class CameraManager {
   }
 
   setProfile(profile = fallbackCamera, preservePose = false) {
+    this.flight = undefined;
+    this.orbiting = false;
     this.profile = profile;
     Object.assign(this.controls, {
       minDistance: profile.minDistance, maxDistance: profile.maxDistance,
@@ -114,12 +122,18 @@ export class CameraManager {
     this.selectPreset(this.profile.defaultPreset);
   }
 
-  selectPreset(name: string) {
+  selectPreset(name: string, animate = false) {
+    this.flight = undefined;
     if (!Object.hasOwn(this.profile.presets, name)) throw new Error('Unknown camera preset: ' + name);
+    this.orbiting = false;
     this.preset = name;
     const { target, direction } = this.profile.presets[name];
     this.fittedDistance = this.distance();
     this.clearMomentum();
+    if (animate) {
+      this.flight = { start: performance.now(), eye: this.camera.position.clone(), aim: this.controls.target.clone() };
+      return;
+    }
     this.controls.target.copy(target);
     this.camera.position.copy(target).addScaledVector(direction, this.fittedDistance);
     this.update(0);
@@ -142,7 +156,34 @@ export class CameraManager {
 
   update(delta: number) {
     if (this.filmLens) return;
+    if (this.flight) {
+      const { start, eye, aim } = this.flight;
+      const t = Math.min(1, (performance.now() - start) / 1100);
+      const u = t * t * (3 - 2 * t);
+      const { target, direction } = this.profile.presets[this.preset];
+      this.controls.target.lerpVectors(aim, target, u);
+      const destination = target.clone().addScaledVector(direction, this.fittedDistance);
+      const position = this.camera.position.lerpVectors(eye, destination, u);
+      position.y += Math.sin(Math.PI * u) * Math.min(2, eye.distanceTo(destination) * .28);
+      // Swing around the trunk on cross-tree moves instead of crossing its axis.
+      if (eye.x * destination.x + eye.z * destination.z < 0) {
+        const from = Math.atan2(eye.x, eye.z);
+        const arc = Math.atan2(destination.x, destination.z) - from;
+        const angle = from + u * Math.atan2(Math.sin(arc), Math.cos(arc));
+        const distance = (1 - u) * Math.hypot(eye.x, eye.z) + u * Math.hypot(destination.x, destination.z);
+        position.x = Math.sin(angle) * distance;
+        position.z = Math.cos(angle) * distance;
+      }
+      const radius = Math.hypot(position.x, position.z);
+      const clearance = Math.max(0, 2.2 - position.y * .35) * Math.min(1, 8 * u, 8 * (1 - u));
+      if (radius < clearance && radius > 0) {
+        position.x *= clearance / radius;
+        position.z *= clearance / radius;
+      }
+      if (t === 1) this.flight = undefined;
+    }
     this.controls.update(delta);
+    if (this.orbiting || this.flight) this.profile.avoidObstacles?.(this.camera.position);
     if (this.profile.constrain) {
       this.profile.constrain(this.camera.position, this.preset);
       this.camera.lookAt(this.controls.target);

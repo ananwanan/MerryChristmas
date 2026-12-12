@@ -311,7 +311,12 @@ export class DecorationSystem {
       pose('snowman', this.snowmanPosition.clone().add(new Vector3(0, 0.30, 0)), new Vector3(-0.16, 0.14, 1), 1.31);
       pose('props', new Vector3(-0.87, 0.23, 1.28), new Vector3(-0.23, 0.29, 1), 2.06);
     }
-    return { ...profile, presets };
+    const boxes = this.layout.gifts.map(gift => gift.bounds.clone().expandByScalar(.08));
+    return { ...profile, presets, avoidObstacles: position => {
+      profile.avoidObstacles?.(position);
+      if (!this.groundGroup.visible || !this.settings.giftsEnabled) return;
+      for (const box of boxes) if (box.containsPoint(position)) position.y = box.max.y;
+    } };
   }
 
   get statistics() {
