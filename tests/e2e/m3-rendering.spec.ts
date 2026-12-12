@@ -83,6 +83,9 @@ test('PBR views, lighting, AO, bloom, DOF and grading change framebuffer pixels'
 });
 
 test('foliage transmission shares material programs and the shadow map invalidates only when needed', async ({ page }) => {
+  // Both attempts in Linux CI run 48984163581 exceeded 90 s in the second
+  // phase. Budget a separate 90 s for the shadow sequence and regeneration.
+  if (process.env.CI) test.setTimeout(180_000);
   const errors = await open(page, 'tree');
   await page.evaluate(() => window.renderLab!.camera('macro'));
   const on = await pixels(page, { lightingPreset: 'Moonlit Forest' });
@@ -96,7 +99,15 @@ test('foliage transmission shares material programs and the shadow map invalidat
     const lab = window.renderLab!;
     const { camera } = lab.engine;
     const tree = lab.engine.scenes.current as ChristmasTreeScene;
-    const read = () => tree.lighting.diagnostics();
+    // Drain each submitted shadow pass before replacing its targets. On Windows
+    // SwiftShader, queuing all passes and the replacement tree together exhausted
+    // the test budget during the final evaluation.
+    const { gl } = lab.engine.renderer;
+    const pixel = new Uint8Array(4);
+    const read = () => {
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return tree.lighting.diagnostics();
+    };
     lab.camera('three-quarter');
     const baseline = read();
     lab.capture(1.25);

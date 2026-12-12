@@ -29,7 +29,7 @@ export class Renderer {
     this.environment = new EnvironmentLighting(this);
   }
 
-  resize(width: number, height: number, preset: QualityPreset) {
+  resize(width: number, height: number, preset: QualityPreset, exact = false) {
     const gl = this.gl;
     // The context can be lost between a layout notification and the loss event.
     const viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array | null;
@@ -38,7 +38,7 @@ export class Renderer {
     const { maxTextureSize, maxRenderbufferSize } = this.capabilities;
     const limit = Math.min(maxTextureSize, maxRenderbufferSize);
     this.pixelRatio = Math.min(
-      Math.min(window.devicePixelRatio, preset.maxPixelRatio) * preset.renderScale,
+      exact ? 1 : Math.min(window.devicePixelRatio, preset.maxPixelRatio) * preset.renderScale,
       Math.min(limit, maxWidth) / width, Math.min(limit, maxHeight) / height,
     );
     this.width = Math.max(1, Math.floor(width * this.pixelRatio));

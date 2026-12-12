@@ -165,6 +165,47 @@ export class Engine {
     this.owner.dispose();
   }
 
+  // Keep resize, draw and readback in one task, before the compositor clears WebGL.
+  photograph(width: number, height: number) {
+    const { renderer, camera, pipeline } = this;
+    const { gl } = renderer;
+    const preset = qualityPresets[this.settings.quality];
+    const viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+    const limit = Math.min(renderer.capabilities.maxTextureSize, renderer.capabilities.maxRenderbufferSize);
+    if (!viewport || this.contextLost || this.disposed || !this.canvas.dataset.rendered ||
+        this.scenes.current?.ready === false || width < 1 || height < 1 ||
+        width * height > 3840 * 2160 || width > Math.min(limit, viewport[0]) || height > Math.min(limit, viewport[1])) {
+      throw new Error('Unsupported capture size or graphics unavailable');
+    }
+    const image = document.createElement('canvas');
+    image.width = width;
+    image.height = height;
+    const ctx = image.getContext('2d');
+    if (!ctx) throw new Error('No image buffer');
+    const aspect = camera.camera.aspect;
+    const hdr = pipeline.hdr;
+    try {
+      renderer.resize(width, height, preset, true);
+      if (gl.drawingBufferWidth !== width || gl.drawingBufferHeight !== height) throw new Error('Buffer allocation failed');
+      camera.camera.aspect = width / height;
+      camera.camera.updateProjectionMatrix();
+      pipeline.resize(preset);
+      this.draw(0, this.loop.time.elapsedTime, true, 0, true);
+      if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR || pipeline.hdr !== hdr) throw new Error('Rendering failed');
+      ctx.drawImage(this.canvas, 0, 0);
+      return ctx;
+    } finally {
+      camera.camera.aspect = aspect;
+      camera.camera.updateProjectionMatrix();
+      if (!gl.isContextLost()) {
+        this.resize(false);
+        if (hdr && !pipeline.hdr) pipeline.dispose();
+        pipeline.configure(this.settings, preset);
+        this.draw(0, this.loop.time.elapsedTime, true, 0, true);
+      }
+    }
+  }
+
   private resize(redraw = true) {
     if (this.disposed || this.contextLost || this.renderer.gl.isContextLost()) return;
     const { clientWidth: width, clientHeight: height } = this.canvas;
@@ -206,7 +247,7 @@ export class Engine {
       winter ? scene.environment?.hearthPosition : undefined, coco?.audioPosition, coco?.sleeping);
   }
 
-  private draw(delta: number, elapsed: number, force: boolean, filmDelta = 0) {
+  private draw(delta: number, elapsed: number, force: boolean, filmDelta = 0, still = false) {
     const current = this.scenes.current;
     if (this.contextLost || this.disposed || !this.width || !this.height || current?.ready === false || this.renderer.gl.isContextLost()) return;
     if (this.film.active && this.film.timeline.state !== 'playing' && !force && !this.needsDraw) {
@@ -216,7 +257,7 @@ export class Engine {
     const now = performance.now();
     const film = this.film.sample(this.camera, filmDelta);
     this.renderer.three.toneMappingExposure = this.settings.exposure * (film?.exposure ?? 1);
-    this.camera.update(delta);
+    if (!still) this.camera.update(delta);
     const focusing = this.pipeline.updateFocus(this.camera.focusDistance, film ? 0 : delta, !!film);
     const animated = current?.continuous !== false && this.loop.time.timeScale > 0;
     if (!force && !film && !this.renderContinuously && !animated && !this.needsDraw && !focusing) return;

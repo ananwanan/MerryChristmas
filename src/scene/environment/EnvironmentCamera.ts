@@ -40,6 +40,15 @@ export function environmentCamera(layout: EnvironmentLayout, tree: CameraProfile
       terrain: pose(point(0.1, 0.22, 4.7), point(-0.7, 0.89, 7.1), 0.5, 0.75),
       sky: pose(point(-2.1, 9.6, -16.5), point(0, 1.87, 1.6), 0.43),
     },
+    avoidObstacles(position) {
+      const clearance = Math.max(0, 1.72 - position.y * .31);
+      const radius = Math.hypot(position.x, position.z);
+      if (radius < clearance) {
+        const angle = Math.atan2(position.x, position.z);
+        position.x = Math.sin(angle) * clearance;
+        position.z = Math.cos(angle) * clearance;
+      }
+    },
     constrain(position) {
       const { x, z } = position;
       const floor = layout.terrain.heightAt(x, z) + 0.33;

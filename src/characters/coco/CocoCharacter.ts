@@ -279,7 +279,13 @@ export class CocoCharacter {
     pose('coco-sleeping',[.06,.125,.015],[-.84,.79,1],1.45);
     pose('coco-gifts',[-.6,.23,-.37],[.55,.28,1],2.52);
     pose('coco-tree',[-.8,1.77,-.86],[.17,.08,1],8.4);
-    return { ...profile,presets, constrain: (position: Vector3, preset: string) => {
+    return { ...profile, presets, avoidObstacles: (position: Vector3) => {
+      profile.avoidObstacles?.(position);
+      const cat = this.audioPosition;
+      if (cat && position.y < cat.y + .62 && Math.hypot(position.x - cat.x, position.z - cat.z) < .38) {
+        position.y = cat.y + .62;
+      }
+    }, constrain: (position: Vector3, preset: string) => {
       const y = position.y;
       profile.constrain?.(position,preset);
       if (preset.startsWith('coco-') && position.distanceToSquared(home) < 2.8 && Math.abs(position.y-y)<.33) {

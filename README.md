@@ -2,13 +2,17 @@
 
 **A Little Magic for the Winter Night.**
 
-A cinematic, real-time 3D Christmas experience featuring procedural Christmas trees, magical GPU particles, snowy winter landscapes, interactive gifts, animated characters, and personalized digital greetings.
+A cinematic, real-time 3D Christmas experience featuring procedural Christmas trees, magical GPU particles, snowy winter landscapes, interactive gifts, animated characters, and a downloadable winter greeting.
 
 ## Project status
 
-The default Winter Scene places a decorated fir in a snowy forest clearing. Orbit to see the glass and metal ornaments, follow the fairy lights to the golden star, or click a gift to open it. **Camera view** includes ornament, star, gift and ribbon close-ups. **Rendering settings → Christmas decorations** controls the theme, lights and decoration visibility.
+The [M10 interaction candidate](docs/milestones/M10.md) opens in the winter clearing. Select **Play Film** for the seven-chapter film, **Explore** to greet Coco or open a present, or **Greeting Card** to save the final blessing. Sound starts only after a gesture. Personalized messages belong to M11.
 
-![M6 decorated winter scene rendered on an RTX 4060 Ti](docs/screenshots/m6-overview.png)
+Drag to orbit, pinch or scroll to zoom and use **Camera** to choose a close-up. **Settings** groups atmosphere and rendering controls. **Photo Mode** freezes scene time on request and exports PNGs up to 3840 × 2160. Press H or tap the hidden interface's scene to restore controls. See [desktop](docs/screenshots/m10-desktop-overview.png) and [portrait](docs/screenshots/m10-mobile-overview.png) captures.
+
+![The M10 winter clearing](docs/screenshots/m10-desktop-overview.png)
+
+Run `npm run evidence:m10` or `npm run perf:m10` after preparing the M9 production build as described in [M10 validation](docs/milestones/M10.md). The maintainer approved M9 audio and M10 visuals on 2026-12-13. M7.1 character review and physical mobile checks remain open.
 
 Use `?scene=tree` for Tree Only and `?scene=lab` for the Christmas Rendering Lab. See the [M6 implementation and acceptance report](docs/milestones/M6.md), [decoration architecture](docs/architecture/decoration-system.md) and [winter environment architecture](docs/architecture/winter-environment.md).
 

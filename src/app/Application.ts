@@ -1,3 +1,4 @@
+import { ExperienceController } from '../ui/ExperienceController';
 import { cocoCameras } from '../characters/coco/CocoCharacter';
 import { Vector3 } from 'three';
 import { Engine } from '../core/Engine';
@@ -26,6 +27,7 @@ const scenes = {
 type SceneId = keyof typeof scenes;
 
 export class Application {
+  private readonly experience: ExperienceController;
   private engine?: Engine;
   private readonly listeners = new AbortController();
   private readonly motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -77,6 +79,8 @@ export class Application {
     const options = { signal: this.listeners.signal };
     this.audioControls = new AudioControls(root, this.settings, () => this.engine, this.captureMode && !this.captureAudio, options.signal);
     this.filmControls = new CinematicControls(root, () => this.engine, options.signal, () => this.audioControls.resumePreferred());
+    this.experience = new ExperienceController(root, () => this.engine, this.filmControls, options.signal,
+      this.captureMode, () => this.updateMotion(), id => this.interact(id));
     let press: { id: number; x: number; y: number } | undefined;
     const pickAt = (event: PointerEvent) => {
       const engine = this.engine;
@@ -87,20 +91,25 @@ export class Application {
         1 - (event.clientY - bounds.top) / bounds.height * 2, engine.camera.camera);
     };
     root.addEventListener('pointerdown', event => {
+      press = undefined;
+      if (root.hasAttribute('data-clean') || !['welcome', 'explore', 'cinema'].includes(this.experience.mode)) return;
       if (event.target instanceof HTMLCanvasElement && event.isPrimary && event.button === 0) {
         press = { id: event.pointerId, x: event.clientX, y: event.clientY };
       }
     }, options);
     root.addEventListener('pointermove', event => {
       const engine = this.engine;
-      if (press?.id === event.pointerId && engine?.film.active &&
+      if (press?.id === event.pointerId &&
           Math.hypot(press.x - event.clientX, press.y - event.clientY) > 6) {
+        press = undefined;
+        if (!engine?.film.active) return;
         engine.film.exit(engine.camera, engine.loop.time.elapsedTime, true);
         engine.requestRender();
         this.filmControls.update();
       }
       const scene = this.engine?.scenes.current;
-      if (press || !(scene instanceof ChristmasTreeScene)) return;
+      if (press || event.buttons || event.pointerType === 'touch' || this.experience.mode !== 'explore' ||
+          !(scene instanceof ChristmasTreeScene)) return;
       const id = pickAt(event);
       const changed = scene.decorations?.hover(id === 'coco' ? undefined : id);
       const canvas = root.querySelector('canvas')!;
@@ -112,14 +121,7 @@ export class Application {
       press = undefined;
       if (start?.id !== event.pointerId || Math.hypot(start.x - event.clientX, start.y - event.clientY) > 6) return;
       const id = pickAt(event);
-      if (id === 'coco') {
-        const engine = this.engine;
-        const scene = engine?.scenes.current;
-        if (scene instanceof ChristmasTreeScene && engine && scene.coco?.click(engine.camera.camera)) {
-          root.dispatchEvent(new CustomEvent('christmas-coco', { detail: { kind: 'greeting' }, bubbles:true }));
-          engine.requestRender();
-        }
-      } else if (id) this.toggleGift(id);
+      if (id) this.interact(id);
     }, options);
     root.addEventListener('christmas-gift', event => {
       const detail = (event as CustomEvent).detail;
@@ -173,7 +175,10 @@ export class Application {
       this.apply();
     }, options);
     this.treeCamera.addEventListener('change', () => {
-      if (this.engine?.scenes.current?.cameraProfile) this.engine.setCameraPreset(this.treeCamera.value);
+      const engine = this.engine;
+      if (!engine?.scenes.current?.cameraProfile) return;
+      if (engine.loop.time.paused || this.reduced || this.sceneId !== 'winter') engine.setCameraPreset(this.treeCamera.value);
+      else engine.camera.selectPreset(this.treeCamera.value, true);
     }, options);
     this.treeForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -212,8 +217,10 @@ export class Application {
   private initialize(replace = false) {
     this.engine?.dispose();
     this.engine = undefined;
+    this.root.setAttribute('aria-busy', 'true');
     let canvas = this.root.querySelector('canvas')!;
     if (replace) {
+      this.experience.reset();
       const replacement = canvas.cloneNode() as HTMLCanvasElement;
       canvas.replaceWith(replacement);
       canvas = replacement;
@@ -223,7 +230,12 @@ export class Application {
     try {
       const engine = new Engine(canvas, this.settings.current, (message, failed) => {
         this.showStatus(message, failed);
-      }, () => { this.refreshDebug(); this.filmControls.update(); this.audioControls.refresh(); }, scenes, this.sceneId, this.captureMode);
+      }, () => {
+        if (this.root.ariaBusy === 'true') this.root.ariaBusy = 'false';
+        this.refreshDebug();
+        this.filmControls.update();
+        this.audioControls.refresh();
+      }, scenes, this.sceneId, this.captureMode);
       this.engine = engine;
       this.updateSceneUI();
       if (this.sceneId !== 'lab') void this.treeScene.settled().then(() => this.syncTreeControls(), () => {});
@@ -295,10 +307,25 @@ export class Application {
     }
   }
 
+  private lastPet = -Infinity;
+
+  private interact(id: string) {
+    const engine = this.engine;
+    const scene = engine?.scenes.current;
+    if (!engine || engine.film.active || !(scene instanceof ChristmasTreeScene)) return;
+    if (id === 'coco') {
+      if (performance.now() - this.lastPet < 950 || !scene.coco?.click(engine.camera.camera)) return;
+      this.lastPet = performance.now();
+      this.root.dispatchEvent(new CustomEvent('christmas-coco', { detail: { kind: 'greeting' }, bubbles: true }));
+      this.experience.notify('Coco says hello');
+      engine.requestRender();
+    } else this.toggleGift(id === 'gift' ? scene.decorations?.heroGift?.id ?? '' : id);
+  }
+
   private toggleGift(id: string) {
     const scene = this.engine?.scenes.current;
     if (!(scene instanceof ChristmasTreeScene)) return;
-    const event = scene.decorations?.toggleGift(id, this.motion.matches && !this.captureMode);
+    const event = scene.decorations?.toggleGift(id, this.reduced);
     if (!event) return;
     const greeting = this.root.querySelector<HTMLElement>('#gift-greeting')!;
     greeting.textContent = event.opened ? event.greeting : '';
@@ -309,6 +336,9 @@ export class Application {
   }
 
   private showStatus(message: string, failed = false) {
+    this.root.toggleAttribute('data-recovery', !!message);
+    if (message) this.root.ariaBusy = 'false';
+    this.root.querySelector<HTMLElement>('.dock')!.inert = !!message;
     this.message.textContent = message;
     this.message.hidden = !message;
     this.retry.hidden = !failed;
@@ -319,19 +349,25 @@ export class Application {
     else this.engine?.resume('visibility');
   }
 
+  private get reduced() {
+    return this.settings.current.reducedMotion || (this.motion.matches && !this.captureMode);
+  }
+
   private updateMotion() {
     const engine = this.engine;
     if (!engine) return;
     // Keep the loop available for interactive orbit controls while freezing scene time.
-    const reduced = this.motion.matches && !this.captureMode;
-    engine.loop.time.timeScale = reduced ? 0 : 1;
+    const reduced = this.reduced;
+    this.experience.motion(reduced);
   }
 
   private apply() {
     const settings = this.settings.current;
+    this.experience.sync(settings);
+    this.updateMotion();
     this.engine?.configure(settings);
     this.audioControls.refresh(true);
-    for (const input of this.form.querySelectorAll('input, select')) {
+    for (const input of this.form.querySelectorAll('input[name], select[name]')) {
       const control = input as HTMLInputElement | HTMLSelectElement;
       const value = settings[control.name as keyof Settings];
       if (control instanceof HTMLInputElement && control.type === 'checkbox') control.checked = Boolean(value);
@@ -373,6 +409,11 @@ export class Application {
   private updateSceneUI() {
     const tree = this.sceneId !== 'lab';
     this.root.dataset.scene = this.sceneId;
+    this.root.querySelector<HTMLDetailsElement>('#particle-controls')!.open = this.sceneId === 'tree';
+    if (this.sceneId !== 'winter') {
+      this.experience.reset();
+      this.updateMotion();
+    }
     this.filmControls.update();
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-lab]')) element.hidden = tree;
     for (const element of this.root.querySelectorAll<HTMLElement>('[data-tree]')) element.hidden = !tree;
@@ -397,6 +438,10 @@ export class Application {
   private syncCameraOptions() {
     const profile = this.engine?.scenes.current?.cameraProfile;
     const options: Record<string, string> = { ...environmentCameraPresets, ...treeCameraPresets, ...decorationCameras, ...cocoCameras };
+    if (this.sceneId === 'winter') Object.assign(options, {
+      winter: 'Winter', decorated: 'Christmas Tree', 'star-front': 'Golden Star', ornament: 'Ornaments',
+      'coco-overview': 'Coco', gifts: 'Christmas Gifts', cottage: 'Winter Cottage',
+    });
     const names = profile ? Object.keys(profile.presets) : this.sceneId === 'winter' && this.settings.current.environmentEnabled
       ? Object.keys(options) : Object.keys(treeCameraPresets);
     if (Array.from(this.treeCamera.options, option => option.value).join() !== names.join()) {
