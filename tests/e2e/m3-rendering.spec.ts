@@ -96,7 +96,15 @@ test('foliage transmission shares material programs and the shadow map invalidat
     const lab = window.renderLab!;
     const { camera } = lab.engine;
     const tree = lab.engine.scenes.current as ChristmasTreeScene;
-    const read = () => tree.lighting.diagnostics();
+    // Drain each submitted shadow pass before replacing its targets. On Windows
+    // SwiftShader, queuing all passes and the replacement tree together exhausted
+    // the test budget during the final evaluation.
+    const { gl } = lab.engine.renderer;
+    const pixel = new Uint8Array(4);
+    const read = () => {
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return tree.lighting.diagnostics();
+    };
     lab.camera('three-quarter');
     const baseline = read();
     lab.capture(1.25);
