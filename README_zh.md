@@ -12,7 +12,7 @@
 
 ![M10 冬夜森林](docs/screenshots/m10-desktop-overview.png)
 
-按 [M10 验证说明](docs/milestones/M10.md)准备 M9 生产构建后，可运行 `npm run evidence:m10` 和 `npm run perf:m10`。M7.1 角色视觉审批和 M9 人工试听仍待完成。
+按 [M10 验证说明](docs/milestones/M10.md)准备 M9 生产构建后，可运行 `npm run evidence:m10` 和 `npm run perf:m10`。维护者已于 2026 年 12 月 13 日确认 M9 人工试听和 M10 画面验收通过。M7.1 角色外观专项审批和实体手机验证仍待完成。
 
 `?scene=tree` 打开 Tree Only，`?scene=lab` 打开 Christmas Rendering Lab。参见 [M6 实现与验收报告](docs/milestones/M6.md)、[装饰系统架构](docs/architecture/decoration-system.md)和[冬日环境架构](docs/architecture/winter-environment.md)。
 

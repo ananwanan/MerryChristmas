@@ -12,7 +12,7 @@ Drag to orbit, pinch or scroll to zoom and use **Camera** to choose a close-up. 
 
 ![The M10 winter clearing](docs/screenshots/m10-desktop-overview.png)
 
-Run `npm run evidence:m10` or `npm run perf:m10` after preparing the M9 production build as described in [M10 validation](docs/milestones/M10.md). M7.1 visual approval and M9 listening approval remain open.
+Run `npm run evidence:m10` or `npm run perf:m10` after preparing the M9 production build as described in [M10 validation](docs/milestones/M10.md). The maintainer approved M9 audio and M10 visuals on 2026-12-13. M7.1 character review and physical mobile checks remain open.
 
 Use `?scene=tree` for Tree Only and `?scene=lab` for the Christmas Rendering Lab. See the [M6 implementation and acceptance report](docs/milestones/M6.md), [decoration architecture](docs/architecture/decoration-system.md) and [winter environment architecture](docs/architecture/winter-environment.md).
 
