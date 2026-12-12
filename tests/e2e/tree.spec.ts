@@ -113,12 +113,14 @@ test('tree buffers and the current pose survive real WebGL context loss', async 
     const extension = engine.renderer.gl.getExtension('WEBGL_lose_context');
     if (!extension) return null;
     const original = { camera: engine.camera.state.position, signature: (engine.scenes.current as ChristmasTreeScene).model!.signature };
-    engine.renderer.canvas.addEventListener('webglcontextlost', () => setTimeout(() => extension.restoreContext(), 500), { once: true });
+    // Restore only after the loss announcement has actually been observed by the test.
+    Object.assign(window, { restoreTreeContext: () => extension.restoreContext() });
     extension.loseContext();
     return original;
   });
   test.skip(!before, 'WEBGL_lose_context unavailable');
   await expect(page.getByRole('status')).toContainText('connection lost', { timeout: 5000 });
+  await page.evaluate(() => Reflect.get(window, 'restoreTreeContext')());
   await expect(page.locator('canvas')).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
   await expect(page.getByRole('status')).toBeHidden();
   const after = await page.evaluate(() => {

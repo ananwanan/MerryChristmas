@@ -7,6 +7,8 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "evidence:m10": "npm run build && node tests/m10.mjs",
+    "perf:m10": "npm run build && node tests/m10.mjs --hardware",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
