@@ -48,7 +48,8 @@ export class CinematicControls {
       if (target?.closest('textarea, input:not([type=range]), [contenteditable]')) return;
       if (event.key !== 'Escape' && target?.closest('input[type=range], select, button')) return;
       const engine = this.engine();
-      if (!engine?.film.active) return;
+      if (!engine?.film.active || root.dataset.mode === 'greeting') return;
+      this.wake();
       switch (event.key) {
         case ' ': this.command('toggle'); break;
         case 'Escape': if (document.fullscreenElement) return; this.command('exit'); break;
@@ -94,16 +95,26 @@ export class CinematicControls {
         else { this.onPlay(); engine.resume('capture'); timeline.play(); }
         break;
       case 'restart': this.onPlay(); engine.resume('capture'); timeline.restart(); break;
+      case 'previous':
+      case 'next': {
+        const index = chapters.findIndex(chapter => chapter.time === timeline.chapter.time);
+        this.seek(chapters[Math.max(0, index + (action === 'next' ? 1 : -1))]?.time ?? timeline.duration);
+        break;
+      }
       case 'skip': timeline.skip(); break;
       case 'card': timeline.pause(); this.seek(timeline.duration); break;
-      case 'exit': film.exit(camera, loop.time.elapsedTime); break;
+      case 'exit':
+        film.exit(camera, loop.time.elapsedTime);
+        this.update();
+        this.launch.focus();
+        break;
       case 'loop':
         timeline.loop = !timeline.loop;
         this.bar.querySelector('[data-film=loop]')?.setAttribute('aria-pressed', String(timeline.loop));
         break;
       case 'hide': this.hidden = true; break;
       case 'fullscreen':
-        void (document.fullscreenElement ? document.exitFullscreen() : this.root.requestFullscreen()).catch(() => {});
+        this.root.dispatchEvent(new Event('toggle-fullscreen'));
         break;
     }
     engine.requestRender();
@@ -115,13 +126,18 @@ export class CinematicControls {
     const film = engine?.film;
     const active = film?.active ?? false;
     this.panel.hidden = !active;
+    this.root.toggleAttribute('data-cinema', active);
     this.launch.hidden = active || engine?.scenes.current?.id !== 'winter';
-    if (!film || !active) return;
+    if (!film || !active) {
+      this.lastTime = -1;
+      return;
+    }
     const { timeline } = film;
     const playing = timeline.state === 'playing';
-    this.bar.classList.toggle('film-idle', playing && performance.now() > this.idleAt);
+    this.bar.classList.toggle('film-idle', playing && !this.bar.matches(':focus-within, :has(:active)') && performance.now() > this.idleAt);
     this.bar.classList.toggle('film-user-hidden', this.hidden);
-    this.toggle.textContent = playing ? 'Pause' : timeline.time === timeline.duration ? 'Replay' : 'Resume';
+    const label = playing ? 'Pause' : timeline.time === timeline.duration ? 'Replay' : 'Resume';
+    if (this.toggle.textContent !== label) this.toggle.textContent = label;
     this.fade.style.opacity = String(film.fade);
     this.greeting.style.opacity = String(film.greeting);
     if (timeline.time === this.lastTime) return;

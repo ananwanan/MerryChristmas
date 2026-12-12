@@ -1,0 +1,138 @@
+main:not([data-scene=winter]) .winter { display: none; }
+main[data-scene=winter] {
+  --gold: #d8b77a;
+  --ivory: #f5e9d5;
+  --glass: #081222ef;
+  --line: 1px solid #d8b77a59;
+  --shadow: 0 12px 42px #02091566;
+  --edge: max(16px, 2vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(18px, env(safe-area-inset-top));
+  --bottom: max(18px, env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  color: var(--ivory);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+main[data-scene=winter] header { inset: var(--top) auto auto var(--edge); padding: 0; text-align: left; }
+main[data-scene=winter] h1 { font: 400 clamp(25px,2.5vw,48px)/1.2 Georgia,serif; letter-spacing: -.03em; }
+header .winter, small.winter, .welcome small, legend { color: var(--gold); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+header .winter { text-shadow: 0 1px 4px #081222; }
+[data-scene=winter] :is(button,summary,select) {
+  border: var(--line); background: #081222dd; color: var(--ivory);
+  min-height: 44px; padding: 0 15px; border-radius: 24px;
+  font: 500 13px/1.3 "Segoe UI", system-ui, sans-serif;
+  transition: background .2s, color .2s, border-color .2s;
+}
+[data-scene=winter] summary { display: flex; align-items: center; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+[data-scene=winter] :is(button,summary,select):hover { background: #152b42; border-color: var(--gold); }
+[data-scene=winter] :is(button:active,button[aria-pressed=true],summary:active,details[open]>summary) { background: #23483d; }
+button:disabled { opacity: .5; cursor: default; }
+[data-scene=winter] :focus-visible { outline: 2px solid #ffda96; outline-offset: 2px; }
+[data-scene=winter] :is(#audio-panel,#lab-panel,#full) { position: fixed; top: var(--top); right: var(--edge); z-index: 6; }
+[data-scene=winter] #audio-panel { right: calc(var(--edge) + 154px); }
+[data-scene=winter] #lab-panel { right: calc(var(--edge) + 52px); }
+[data-scene=winter] #lab-panel > summary { font-size: 0; width: 94px; justify-content: center; }
+[data-scene=winter] #lab-panel > summary::after { content: "Settings"; font-size: 13px; }
+#full { width: 44px; display: grid; place-content: center; }
+[data-scene=winter] :is(#lab-panel,#audio-panel) section, .welcome, dialog, #studio, .film-bar {
+  color: var(--ivory); border: var(--line); background: var(--glass); box-shadow: var(--shadow); border-radius: 18px;
+}
+[data-scene=winter] :is(#lab-panel,#audio-panel) section {
+  position: fixed; inset: calc(var(--top) + 54px) var(--edge) auto auto;
+  max-height: calc(100dvh - var(--top) - var(--bottom) - 58px);
+  width: min(355px, 100vw - 2 * var(--edge)); padding: 18px; overscroll-behavior: contain;
+}
+[data-scene=winter] :is(label,fieldset,select) { min-width: 0; }
+[data-scene=winter] section label { min-height: 32px; }
+[data-scene=winter] section select { max-width: 58%; padding: 0 6px; }
+[data-scene=winter] input[type=checkbox] { width: 18px; height: 18px; }
+[data-scene=winter] :is(.dock,.tools,.encounters,#studio,#postcard) { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.dock, #postcard, #studio, #notice { position: fixed; bottom: var(--bottom); left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.dock, #postcard { background: #081222dc; border: var(--line); padding: 5px; border-radius: 30px; box-shadow: var(--shadow); }
+[data-scene=winter] .dock button { border: 0; background: transparent; padding-inline: 22px; font: 17px Georgia,serif; }
+[data-scene=winter] .dock button:hover { color: var(--gold); }
+[data-scene=winter] #play-film, [data-scene=winter] :is(#save,#save-card) { position: static; background: var(--gold); color: #081222; }
+#play-film::before { content: ""; display: inline-block; border: 5px solid transparent; border-left: 8px solid; }
+[data-scene=winter] #play-film:hover, [data-scene=winter] :is(#save,#save-card):hover { background: var(--ivory); }
+.tools { position: fixed; right: var(--edge); bottom: calc(var(--bottom) + 6px); }
+main[data-scene=winter] .toolbar { left: var(--edge); right: auto; bottom: calc(var(--bottom) + 6px); padding: 0; }
+.view select { max-width: 170px; }
+.encounters { position: absolute; bottom: 54px; left: 0; white-space: nowrap; }
+.welcome, dialog { padding: 24px; width: min(304px, 90vw); text-align: left; }
+.welcome { position: absolute; left: var(--edge); bottom: calc(var(--bottom) + 86px); }
+h2 { font: 26px Georgia,serif; margin: 10px 0; }
+dialog::backdrop { background: #040c1d99; }
+#studio { padding: 10px; flex-wrap: wrap; width: min(780px,94vw); }
+#studio label { display: flex; align-items: center; gap: 5px; }
+#postcard { z-index: 5; }
+[data-scene=winter] .status, #notice { pointer-events: none; position: fixed; top: 17%; left: 50%; transform: translateX(-50%); z-index: 8; max-width: 92vw; }
+#notice { top: auto; bottom: 24%; white-space: normal; }
+#notice, #gift-greeting { padding: 10px 18px; color: var(--gold); background: var(--glass); border: var(--line); border-radius: 16px; }
+#retry { pointer-events: auto; }
+[data-cinema] :is(.winter,#gift-greeting), [data-mode=greeting] .film-bar,
+[data-mode=photo] :is(.winter,header,#lab-panel,#audio-panel,#gift-greeting),
+[data-clean] > :not(canvas,#notice,.status,dialog), [data-clean] #gift-greeting { display: none !important; }
+[data-scene=winter][data-cinema] #audio-panel { right: var(--edge); }
+[data-scene=winter] .film-bar { width: min(980px,96vw); bottom: var(--bottom); }
+[data-scene=winter] .film-bar button { padding-inline: 9px; }
+[data-scene=winter] .film-bar input { width: 100%; height: 28px; }
+.film-bar output { color: var(--gold); }
+[data-reduced] * { transition: none !important; }
+@media (max-width: 1150px) {
+  main[data-scene=winter] .toolbar,.tools { bottom: calc(var(--bottom) + 68px); }
+  [data-mode=photo] .toolbar { bottom: calc(var(--bottom) + 150px) !important; }
+  .welcome { bottom: calc(var(--bottom) + 126px); }
+}
+@media (max-width: 680px) {
+  main[data-scene=winter] { --edge: max(10px,env(safe-area-inset-left),env(safe-area-inset-right)); --top: max(10px,env(safe-area-inset-top)); }
+  main[data-scene=winter] header { inset: var(--top) 0 auto; text-align: center; }
+  header .winter { font-size: 8px; margin-top: 2px; }
+  [data-scene=winter]:not([data-cinema]) :is(#lab-panel,#audio-panel,#full) { top: calc(var(--top) + 54px); }
+  [data-scene=winter] #audio-panel { right: auto; left: var(--edge); }
+  [data-scene=winter][data-cinema] #audio-panel { left: auto; }
+  [data-scene=winter] :is(#lab-panel,#audio-panel) section { inset: auto var(--edge) var(--bottom) auto; max-height: calc(100dvh - 136px - var(--bottom)); width: calc(100vw - 2 * var(--edge)); }
+  main[data-scene=winter] .dock button { font-size: 15px; padding-inline: 12px; }
+  .tools,main[data-scene=winter] .toolbar { gap: 3px; }
+  main[data-scene=winter] :is(.tools,.toolbar) :is(button,select) { font-size: 11px; padding-inline: 6px; }
+  .view select { max-width: 98px; }
+  .welcome { top: calc(var(--top) + 112px); bottom: auto; padding: 14px; width: calc(100% - 2 * var(--edge)); }
+  .welcome h2 { font-size: 20px; }
+  .welcome p { margin: 6px 0; }
+  #studio { font-size: 12px; }
+  .film-bar { padding: 8px; font-size: 12px; max-height: 48dvh; overflow: auto; }
+  main[data-scene=winter] .film-bar button { font-size: 11px; padding-inline: 6px; }
+  #notice { bottom: 32%; }
+}
+@media (max-height: 540px) {
+  .welcome { top: 66px; bottom: auto; padding: 12px; }
+  .welcome :is(small,p) { display: none; }
+  #studio { font-size: 11px; }
+}
+#loading { display: none; }
+main[aria-busy=true]:not(:has(canvas[data-rendered])) #loading,
+main:not([data-mode]):not(:has(canvas[hidden])) #loading {
+  position: fixed; display: block; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 9; background: #081222ee; padding: 12px 20px; border-radius: 30px; pointer-events: none;
+}
+[data-scene=winter] #atmosphere label input[type=checkbox] { order: 1; }
+[data-scene=winter] #audio-panel > summary { min-height: 44px; border-radius: 24px; background: #081222dd; }
+[data-scene=winter] #audio-panel > summary:hover { background: #152b42; }
+[data-scene=winter] #render-settings > details[data-tree] label:has(:is([name=snowEnabled],[name=snowDensity],[name=magicRibbonEnabled])),
+[data-scene=winter] [data-environment-settings] label:has(:is([name=cottageEnabled],[name=auroraEnabled])),
+[data-scene=winter] [data-decoration-settings] label:has([name=fairyLightsEnabled]) { display: none; }
+[data-scene=winter] #studio { max-height: 45dvh; overflow-y: auto; }
+@media (max-width: 380px) {
+  .view select { max-width: 76px; }
+  main[data-scene=winter] :is(.tools,.toolbar) :is(button,select) { padding-inline: 4px; }
+}
+@media (max-width: 680px) {
+  [data-scene=winter] .view { position: relative; }
+  [data-scene=winter] .view:after { content: 'Camera ▾'; pointer-events: none; position: absolute; inset: 14px 0; font-size: 11px; }
+  [data-scene=winter] .view select { color: transparent; appearance: none; width: 74px; }
+  [data-scene=winter] .view option { color: #f5e9d5; background: #081222; }
+}
+@media (min-width: 1151px) and (max-width: 1480px) {
+  main[data-scene=winter][data-mode=photo] .toolbar { bottom: calc(var(--bottom) + 86px); }
+}
+.shortcuts { display: flex; flex-wrap: wrap; gap: 5px; }
+[data-scene=winter] .shortcuts button { font-size: 12px; padding: 0 8px; }

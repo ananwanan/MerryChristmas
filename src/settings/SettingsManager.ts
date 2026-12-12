@@ -11,7 +11,7 @@ import { audioDefaults, validateAudio } from '../audio/AudioSettings';
 const key = 'merrychristmas.settings';
 const defaults = {
   ...audioDefaults,
-  version: 1, quality: 'High' as Quality, exposure: 1, postProcessing: true, bloom: true,
+  reducedMotion: false, version: 1, quality: 'High' as Quality, exposure: 1, postProcessing: true, bloom: true,
   threshold: 1.65, strength: 0.15, radius: 0.28, debug: false, keyIntensity: 2.15, shadows: true,
   lightingPreset: 'Winter Night' as LightingPreset, environmentIntensity: 0.34, foliageTransmission: true,
   ambientOcclusion: true, aoStrength: 0.62, aoRadius: 0.28, aoDetail: 'Preset' as 'Preset' | 'Low' | 'High',
@@ -59,7 +59,7 @@ export function validateSettings(value: unknown): Settings {
     strength: numeric('strength', 0, 1),
     radius: numeric('radius', 0, 1),
     keyIntensity: numeric('keyIntensity', 0, 6),
-    postProcessing: toggle('postProcessing'), bloom: toggle('bloom'), debug: toggle('debug'), shadows: toggle('shadows'),
+    postProcessing: toggle('postProcessing'), bloom: toggle('bloom'), reducedMotion: toggle('reducedMotion'), debug: toggle('debug'), shadows: toggle('shadows'),
     lightingPreset: typeof data.lightingPreset === 'string' && Object.hasOwn(lightingPresets, data.lightingPreset)
       ? data.lightingPreset as LightingPreset : defaults.lightingPreset,
     environmentIntensity: numeric('environmentIntensity', 0, 2),
