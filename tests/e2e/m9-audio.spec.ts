@@ -140,20 +140,30 @@ test('Coco and gift voices follow interactions and release with positioning and 
     await lab.ready();
     lab.capture(1.25);
     lab.camera('coco-overview');
+    // Keep the projected pick target at the known M7 pose while real audio
+    // decodes. A capture pause would also suspend the audio clock.
+    lab.engine.loop.time.timeScale = 0;
     lab.engine.resume('capture');
   });
-  await expect.poll(async () => (await snapshot(page)).loading, { timeout: 15_000 }).toBe(0);
+  // A zero pending count before the first Explore update is not readiness.
+  // The two long music buffers can still be decoding after 15 s on SwiftShader.
+  await expect.poll(() => snapshot(page), { timeout: 45_000 }).toMatchObject({
+    loading: 0, failed: 0, context: 'running', mode: 'explore', music: 'explore',
+  });
   const point = await page.evaluate(() => {
     const lab = window.renderLab!;
     const engine = lab.engine;
-    const coco = (engine.scenes.current as ChristmasTreeScene).coco!;
-    const point = coco.getWorldPosition();
+    const scene = engine.scenes.current as ChristmasTreeScene;
+    const point = scene.coco!.getWorldPosition();
     point.y += .23;
     point.project(engine.camera.camera);
     const bounds = engine.renderer.canvas.getBoundingClientRect();
-    return [bounds.left + (point.x + 1) * bounds.width / 2, bounds.top + (1 - point.y) * bounds.height / 2];
+    return { x: bounds.left + (point.x + 1) * bounds.width / 2, y: bounds.top + (1 - point.y) * bounds.height / 2,
+      hit: scene.pick(point.x, point.y, engine.camera.camera), mode: engine.audio.diagnostics().mode };
   });
-  await page.mouse.click(point[0], point[1]);
+  expect(point).toMatchObject({ hit: 'coco', mode: 'explore' });
+  await page.mouse.click(point.x, point.y);
+  await page.evaluate(() => { window.renderLab!.engine.loop.time.timeScale = 1; });
   const coco = (await snapshot(page)).effects;
   expect((coco.coco ?? 0) + (coco['coco-soft'] ?? 0)).toBe(1);
   const gifts = await page.evaluate(() => {
