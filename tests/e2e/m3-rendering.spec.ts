@@ -83,6 +83,9 @@ test('PBR views, lighting, AO, bloom, DOF and grading change framebuffer pixels'
 });
 
 test('foliage transmission shares material programs and the shadow map invalidates only when needed', async ({ page }) => {
+  // Both attempts in Linux CI run 48984163581 exceeded 90 s in the second
+  // phase. Budget a separate 90 s for the shadow sequence and regeneration.
+  if (process.env.CI) test.setTimeout(180_000);
   const errors = await open(page, 'tree');
   await page.evaluate(() => window.renderLab!.camera('macro'));
   const on = await pixels(page, { lightingPreset: 'Moonlit Forest' });
