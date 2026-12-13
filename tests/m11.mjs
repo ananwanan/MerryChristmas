@@ -1,3 +1,4 @@
+import { measureVisibility } from './m11-visibility.mjs';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -8,6 +9,7 @@ const performanceRun = process.argv.includes('--hardware');
 if (process.env.EVIDENCE_DIST) throw Error('Evidence requires the default public build');
 const baseline = 'output/m10/base11';
 
+const cyclesOnly = performanceRun && process.argv.includes('--cycles-only');
 const soakOnly = performanceRun && process.argv.includes('--soak-only');
 const port = soakOnly ? 4254 : performanceRun ? 4250 : 4252;
 const server = await preview({
@@ -26,7 +28,8 @@ try {
       '--disable-features=CalculateNativeWinOcclusion',
     ],
     async run({ browser, platform, errors }) {
-      const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+      const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+      const page = await context.newPage();
       page.on('pageerror', (error) => {
         console.error(error);
         errors.push(error.message);
@@ -66,10 +69,7 @@ try {
         await fill('recipient', '小雪');
         await fill('title', '圣诞快乐');
         await fill('subtitle', 'Under the same winter sky');
-        await fill(
-          'body',
-          '愿每一场雪，都落在你喜欢的屋檐。\n愿每一次归来，都有一盏灯为你而亮。',
-        );
+        await fill('body', '愿每一场雪，都落在你喜欢的屋檐。\n愿每一次归来，都有一盏灯为你而亮。');
         await shot('personalization-editor');
         await apply();
         await click('#explore');
@@ -126,7 +126,11 @@ try {
       const cdp = await page.context().newCDPSession(page);
       const flush = () =>
         writeFile(
-          soakOnly ? 'docs/validation/m11-soak.json' : 'docs/validation/m11-rtx4060ti.json',
+          cyclesOnly
+            ? 'docs/validation/m11-cycles.json'
+            : soakOnly
+              ? 'docs/validation/m11-soak.json'
+              : 'docs/validation/m11-rtx4060ti.json',
           JSON.stringify(report, null, 2) + '\n',
         );
       const sample = async (ms) => {
@@ -150,7 +154,7 @@ try {
           };
         });
       };
-      for (const [width, height, quality] of soakOnly
+      for (const [width, height, quality] of soakOnly || cyclesOnly
         ? []
         : [
             [1920, 1080, 'High'],
@@ -227,47 +231,22 @@ try {
           const durationMs = Date.now() - start;
           const stats = await sample(2000);
           const counters = await cdp.send('Memory.getDOMCounters');
-          report.cycles.push({ theme, durationMs, ...stats, counters });
+          await cdp.send('HeapProfiler.collectGarbage');
+          const retained = await cdp.send('Memory.getDOMCounters');
+          const heap = await cdp.send('Runtime.getHeapUsage');
+          report.cycles.push({ theme, durationMs, ...stats, counters, retained, heap });
           await flush();
         }
-        await click('#play-film');
-        await page.waitForTimeout(1800);
-        const state = () =>
-          page.evaluate(() => {
-            const { engine } = window.renderLab;
-            const { active, context } = engine.audio.diagnostics();
-            return {
-              hidden: document.hidden,
-              time: engine.film.timeline.time,
-              paused: engine.loop.time.paused,
-              frame: engine.statistics.snapshot().frame,
-              active,
-              context,
-              ...engine.renderer.three.info.memory,
-            };
-          });
-        const cover = await page.context().newPage();
-        await cover.bringToFront();
-        await page.waitForTimeout(900);
-        const hidden = await state();
-        await page.waitForTimeout(4000);
-        const after = await state();
-        await page.bringToFront();
-        await cover.close();
-        await page.waitForTimeout(1800);
-        const returned = await state();
-        await click('[data-film=exit]');
-        await click('#explore');
-        await click('#gift');
-        await page.locator('#gift-greeting').waitFor();
-        await click('#gift');
-        await click('#explore');
-        report.visibility = { hidden, after, returned };
+        await page.evaluate(() => window.renderLab.engine.pause('visibility-test'));
+        const { hidden, after, returned } = (report.visibility = await measureVisibility(port));
         await flush();
+        await page.bringToFront();
+        await page.evaluate(() => window.renderLab.engine.resume('visibility-test'));
+        assert(hidden.active === 0 && after.active === 0 && returned.active > 0);
         assert(hidden.hidden && hidden.paused && after.frame === hidden.frame && after.time === hidden.time);
         assert(!returned.hidden && !returned.paused && returned.time > after.time);
       }
-      if (process.argv.includes('--matrix-only')) return;
+      if (cyclesOnly || process.argv.includes('--matrix-only')) return;
       const start = Date.now();
       while (Date.now() - start < 1800000) {
         await page.bringToFront();
