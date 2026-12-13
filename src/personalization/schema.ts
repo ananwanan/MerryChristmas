@@ -1,5 +1,5 @@
 import example from '../../config/christmas.example.json' with { type: 'json' };
-import { decorationThemes, type DecorationTheme } from '../scene/decorations/DecorationTheme';
+import { decorationThemes, type DecorationTheme } from '../scene/decorations/DecorationTheme.ts';
 import type { Settings } from '../settings/SettingsManager';
 
 export const themes = {
@@ -12,7 +12,10 @@ export const themes = {
 export const layouts = ['Cinematic Landscape', 'Romantic Portrait', 'Minimal Gold', 'Winter Story'] as const;
 export const sizes = ['1920x1080', '2560x1440', '3840x2160', '1080x1920', '2160x3840', '1080x1080'] as const;
 export const languages = ['中文', 'English', 'Bilingual'] as const;
-export type Card = Omit<typeof example, 'theme' | 'lights' | 'ornaments' | 'layout' | 'size' | 'language'> & {
+type Gift<Id extends string> = Omit<(typeof example.gifts)[number], 'id'> & { id: Id };
+export type Card = Omit<typeof example, 'version' | 'gifts' | 'theme' | 'lights' | 'ornaments' | 'layout' | 'size' | 'language'> & {
+  version: 1;
+  gifts: [Gift<'gift-2'>, Gift<'gift-3'>, Gift<'gift-4'>];
   theme: keyof typeof themes;
   lights: DecorationTheme;
   ornaments: DecorationTheme;

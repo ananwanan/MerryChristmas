@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { parseCard, maxBytes } from './src/personalization/schema';
+import { parseCard, maxBytes } from './src/personalization/schema.ts';
 
 function readCard() {
   const path = 'config/christmas.local.json';

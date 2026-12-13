@@ -26,7 +26,7 @@ export class ExperienceController {
   private readonly welcome: HTMLElement;
 
   constructor(private root: HTMLElement, private engine: () => Engine | undefined, film: CinematicControls,
-    signal: AbortSignal, capture: boolean, motion: () => void, interact: (kind: string) => void, cards:Personalization) {
+    signal: AbortSignal, capture: boolean, motion: () => void, interact: (kind: string) => void, cards: Personalization) {
     const q = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
     const click = (selector: string, run: () => void) => q(selector).addEventListener('click', run, { signal });
 
@@ -54,7 +54,7 @@ export class ExperienceController {
         if (panel.open) (panel === this.panel ? this.sound : this.panel).open = false;
       }, { signal });
     }
-    let exporting:AbortController|undefined;
+    let exporting: AbortController | undefined;
     const close = () => { this.panel.open = this.sound.open = false; };
     const mode = (next: 'photo' | 'greeting' | 'explore') => {
       close();
@@ -65,21 +65,28 @@ export class ExperienceController {
       q('#postcard').hidden = next !== 'greeting';
       this.frozen = false;
       motion();
-      const proof=q<HTMLImageElement>('#proof');
-      proof.hidden=true;
-      proof.removeAttribute('src');proof.alt='';
+      const proof = q<HTMLImageElement>('#proof');
+      proof.hidden = true;
+      proof.removeAttribute('src');
+      proof.alt = '';
       exporting?.abort();
       if (next === 'greeting') {
         film.command('card');
-        const c=cards.current;
-        const [w,h]=c.size.split('x').map(Number);
-        const scale=Math.min(1,1920/Math.max(w,h));
+        const c = cards.current;
+        const [w, h] = c.size.split('x').map(Number);
+        const scale = Math.min(1, 1920 / Math.max(w, h));
         try {
-          const image=photograph(engine()!,c,Math.round(w*scale),Math.round(h*scale)).canvas;
-          try { proof.src=image.toDataURL(); } finally { image.width=0; }
-          proof.alt=[c.recipient,c.title,c.subtitle,c.body,c.signature,c.sender,c.pet,c.date].join(' ');
-          proof.hidden=false;
-        } catch { this.notify('Preview unavailable. Try again.'); }
+          const image = photograph(engine()!, c, Math.round(w * scale), Math.round(h * scale)).canvas;
+          try {
+            proof.src = image.toDataURL();
+          } finally {
+            image.width = 0;
+          }
+          proof.alt = [c.recipient, c.title, c.subtitle, c.body, c.signature, c.sender, c.pet, c.date].join(' ');
+          proof.hidden = false;
+        } catch {
+          this.notify('Preview unavailable. Try again.');
+        }
       }
       q(next === 'greeting' ? '#save-card' : next === 'photo' ? '#freeze' : '#explore').focus();
     };
@@ -108,8 +115,8 @@ export class ExperienceController {
       if (!q('.encounters').hidden) this.notify('Drag to orbit · Pinch or scroll to zoom');
     });
     click('#pet', () => interact('coco'));
-    click('#gift3',()=>interact('gift-3'));
-    click('#gift4',()=>interact('gift-4'));
+    click('#gift3', () => interact('gift-3'));
+    click('#gift4', () => interact('gift-4'));
     click('#gift', () => interact('gift'));
     click('#freeze', () => { this.frozen = !this.frozen; motion(); });
     const fullscreen = async () => {
@@ -181,14 +188,24 @@ export class ExperienceController {
       const current = engine();
       if (!current) return;
       const button = q<HTMLButtonElement>(card ? '#save-card' : '#save');
-      if(exporting) return;
-      exporting=new AbortController();
+      if (exporting) return;
+      exporting = new AbortController();
       button.disabled = true;
       try {
-        await downloadPhotograph(current, q<HTMLSelectElement>('#size').value, card,
-          q<HTMLInputElement>('#letter').checked, cards.current, AbortSignal.any([signal,exporting.signal]));
-      } catch { if (!signal.aborted) this.notify('Could not save. Try a smaller size in Photo Mode.'); }
-      finally { exporting=undefined; button.disabled = false; }
+        await downloadPhotograph(
+          current,
+          q<HTMLSelectElement>('#size').value,
+          card,
+          q<HTMLInputElement>('#letter').checked,
+          cards.current,
+          AbortSignal.any([signal, exporting.signal]),
+        );
+      } catch {
+        if (!signal.aborted) this.notify('Could not save. Try a smaller size in Photo Mode.');
+      } finally {
+        exporting = undefined;
+        button.disabled = false;
+      }
     };
     click('#save', () => void save(false));
     click('#save-card', () => void save(true));
@@ -198,9 +215,9 @@ export class ExperienceController {
     this.frozen = false;
     this.root.dataset.mode = this.surface = 'explore';
     this.root.removeAttribute('data-clean');
-    const proof=this.root.querySelector<HTMLImageElement>('#proof')!;
+    const proof = this.root.querySelector<HTMLImageElement>('#proof')!;
     proof.removeAttribute('src');
-    proof.alt='';
+    proof.alt = '';
     for (const element of this.root.querySelectorAll<HTMLElement>('#studio,#postcard,#proof,#notice,.encounters')) element.hidden = true;
     this.root.querySelector('#explore')!.setAttribute('aria-expanded','false');
   }
