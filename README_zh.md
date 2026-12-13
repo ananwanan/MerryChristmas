@@ -4,15 +4,21 @@
 
 电影级实时三维圣诞场景与交互式数字贺卡项目，包含程序化圣诞树、GPU 魔法粒子、冬夜森林、暖窗木屋、互动礼物、动画奶牛猫、背景音乐及可下载的节日祝福。
 
+## 只属于你的圣诞节
+
+点击 **Personalize**，写下祝福、宠物名和三份礼物的寄语，也可以设置场景、电影结尾、版式和尺寸。**Apply** 只应用当前草稿，**Save & apply** 还会保存到浏览器。按 **Escape** 放弃草稿。打开 **Greeting Card**，点击 **Save card** 导出 PNG。无字照片请用 **Photo Mode**。
+
+默认构建输出公共包 dist。将私人配置放到 config/christmas.local.json，用 npm run build:private 生成 dist-private。私人素材只放在 assets-private/，私人截图保存在 output/private/。请勿上传私人包或把私人文件放入 public。浏览器本地存储未加密。详见[私人构建指南](docs/architecture/public-private-builds.md)和 [M11 验收记录](docs/milestones/M11.md)。
+
 ## 当前状态
 
-[M10 交互候选版本](docs/milestones/M10.md)默认打开冬夜森林。选择 **Play Film** 观看七章短片，选择 **Explore** 和 Coco 打招呼或打开礼物，选择 **Greeting Card** 保存片尾祝福。声音需要用户操作后才会开启，个性化贺卡留到 M11。
+[M11 个性化版本](docs/milestones/M11.md)默认打开冬夜森林。选择 **Play Film** 观看七章短片，选择 **Explore** 和 Coco 打招呼或打开礼物，选择 **Greeting Card** 保存片尾祝福。声音需要用户操作后才会开启。
 
-拖动旋转，滚轮或双指缩放，在相机菜单选择特写。**Settings** 集中管理节日氛围和渲染参数。**Photo Mode** 可以冻结场景并导出最高 3840 × 2160 的 PNG。按 H 隐藏界面，再按 H 或轻触画面恢复。查看[桌面截图](docs/screenshots/m10-desktop-overview.png)和[竖屏截图](docs/screenshots/m10-mobile-overview.png)。
+拖动旋转，滚轮或双指缩放，在相机菜单选择特写。**Settings** 集中管理节日氛围和渲染参数。**Photo Mode** 可以冻结场景并导出最高 3840 × 2160 的 PNG。按 H 隐藏界面，再按 H 或轻触画面恢复。查看[桌面截图](docs/screenshots/m11-desktop.png)和[竖屏截图](docs/screenshots/m11-mobile.png)。
 
-![M10 冬夜森林](docs/screenshots/m10-desktop-overview.png)
+![M11 冬夜森林](docs/screenshots/m11-desktop.png)
 
-按 [M10 验证说明](docs/milestones/M10.md)准备 M9 生产构建后，可运行 `npm run evidence:m10` 和 `npm run perf:m10`。维护者已于 2026 年 12 月 13 日确认 M9 人工试听和 M10 画面验收通过。M7.1 角色外观专项审批和实体手机验证仍待完成。
+按 [M11 验证说明](docs/milestones/M11.md)准备 M10 生产构建后，可运行 `npm run evidence:m11` 和 `npm run perf:m11`。维护者已于 2026 年 12 月 13 日确认 M9 人工试听和 M10 画面验收通过。M7.1 角色外观专项审批和实体手机验证仍待完成。
 
 `?scene=tree` 打开 Tree Only，`?scene=lab` 打开 Christmas Rendering Lab。参见 [M6 实现与验收报告](docs/milestones/M6.md)、[装饰系统架构](docs/architecture/decoration-system.md)和[冬日环境架构](docs/architecture/winter-environment.md)。
 
@@ -20,11 +26,12 @@
 
 [完整项目开发提示词](PROJECT_PROMPT.md) 包含技术选型、艺术设计、渲染系统、性能目标、测试要求、M0–M13 里程碑及验收标准。当前技术栈为 TypeScript、Three.js、WebGL 2、Vite、npm 和 Playwright。
 
-## 三种模式
+## 体验模式
 
 - Cinema Mode：在冬日场景播放 90 秒实时短片。
 - Explore Mode：自由探索、相机控制、互动和截图。
-- Gift Mode：规划中的个性化数字贺卡。
+- Greeting Card 使用片尾镜头，提供四种贺卡版式。
+- Photo Mode 支持导出带字或无字照片。
 
 ## 开发路线
 

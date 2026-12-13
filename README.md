@@ -4,15 +4,21 @@
 
 A cinematic, real-time 3D Christmas experience featuring procedural Christmas trees, magical GPU particles, snowy winter landscapes, interactive gifts, animated characters, and a downloadable winter greeting.
 
+## A Christmas Just for You
+
+Open **Personalize** to write a letter, name your pet, edit three gifts and choose a scene. **Apply** uses the draft now. **Save & apply** also stores it in this browser. **Greeting Card → Save card** exports the selected PNG. Use **Photo Mode** for an unlettered view.
+
+Run `npm run build:public` for dist. For an offline personal package follow the [private build guide](docs/architecture/public-private-builds.md). Never put private files under public. Local storage is unencrypted. See the [M11 report](docs/milestones/M11.md).
+
 ## Project status
 
-The [M10 interaction candidate](docs/milestones/M10.md) opens in the winter clearing. Select **Play Film** for the seven-chapter film, **Explore** to greet Coco or open a present, or **Greeting Card** to save the final blessing. Sound starts only after a gesture. Personalized messages belong to M11.
+The [M11 experience](docs/milestones/M11.md) opens in the winter clearing. Select **Play Film** for the seven-chapter film, **Explore** to greet Coco or open a present, or **Greeting Card** to save the final blessing. Sound starts only after a gesture.
 
-Drag to orbit, pinch or scroll to zoom and use **Camera** to choose a close-up. **Settings** groups atmosphere and rendering controls. **Photo Mode** freezes scene time on request and exports PNGs up to 3840 × 2160. Press H or tap the hidden interface's scene to restore controls. See [desktop](docs/screenshots/m10-desktop-overview.png) and [portrait](docs/screenshots/m10-mobile-overview.png) captures.
+Drag to orbit, pinch or scroll to zoom and use **Camera** to choose a close-up. **Settings** groups atmosphere and rendering controls. **Photo Mode** freezes scene time on request and exports PNGs up to 3840 × 2160. Press H or tap the hidden interface's scene to restore controls. See [desktop](docs/screenshots/m11-desktop.png) and [portrait](docs/screenshots/m11-mobile.png) captures.
 
-![The M10 winter clearing](docs/screenshots/m10-desktop-overview.png)
+![The M11 winter clearing](docs/screenshots/m11-desktop.png)
 
-Run `npm run evidence:m10` or `npm run perf:m10` after preparing the M9 production build as described in [M10 validation](docs/milestones/M10.md). The maintainer approved M9 audio and M10 visuals on 2026-12-13. M7.1 character review and physical mobile checks remain open.
+Follow [M11 validation](docs/milestones/M11.md) to prepare the M10 baseline for `npm run evidence:m11` and `npm run perf:m11`. The maintainer approved M9 audio and M10 visuals on 2026-12-13. M7.1 character review and physical mobile checks remain open.
 
 Use `?scene=tree` for Tree Only and `?scene=lab` for the Christmas Rendering Lab. See the [M6 implementation and acceptance report](docs/milestones/M6.md), [decoration architecture](docs/architecture/decoration-system.md) and [winter environment architecture](docs/architecture/winter-environment.md).
 
@@ -26,7 +32,8 @@ The current stack is TypeScript, Three.js, WebGL 2, Vite, npm and Playwright.
 
 - **Cinema Mode:** a 90-second real-time film in Winter Scene.
 - **Explore Mode:** interactive camera, scene exploration and screenshots.
-- **Gift Mode:** planned personalized digital Christmas greetings.
+- **Greeting Card** uses the final film camera and four printable layouts.
+- **Photo Mode** exports the current view with or without lettering.
 
 ## Roadmap
 
