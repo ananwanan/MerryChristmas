@@ -194,6 +194,9 @@ export class Engine {
       if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR || pipeline.hdr !== hdr) throw new Error('Rendering failed');
       ctx.drawImage(this.canvas, 0, 0);
       return ctx;
+    } catch (error) {
+      image.width = 0;
+      throw error;
     } finally {
       camera.camera.aspect = aspect;
       camera.camera.updateProjectionMatrix();

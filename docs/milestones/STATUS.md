@@ -15,7 +15,7 @@ See [PROJECT_PROMPT.md](../../PROJECT_PROMPT.md) for scope and acceptance criter
 | M8 | Cinematic camera and timeline | Maintainer confirmed mobile verification and visual approval. Post-merge CI passed |
 | M9 | Music and sound effects | [Audio candidate and acceptance](M9.md). CI and RTX 4060 Ti soak verified. Maintainer listening approval passed on 2026-12-13 |
 | M10 | UI and interaction | [Experience candidate and validation](M10.md). Local 79/79 and foreground RTX verification complete. Maintainer visual review passed on 2026-12-13. Physical mobile and background pacing remain open |
-| M11 | Personalized greeting cards | Pending |
+| M11 | Personalized greeting cards | [Implementation and validation](M11.md). Physical mobile and owner review pending |
 | M12 | Performance and artistic refinement | Pending |
 | M13 | Release | Pending |
 

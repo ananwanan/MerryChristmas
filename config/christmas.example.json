@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "recipient": "You",
+  "sender": "A friend",
+  "pet": "Coco",
+  "title": "Merry Christmas",
+  "subtitle": "A Little Magic for the Winter Night.",
+  "body": "May the lights stay warm in your window\nand the snow fall softly on your way home.",
+  "signature": "With love",
+  "date": "2026-12-25",
+  "language": "Bilingual",
+  "theme": "Classic Christmas",
+  "lights": "Classic Christmas",
+  "ornaments": "Classic Christmas",
+  "snow": 0.85,
+  "music": true,
+  "effects": true,
+  "cat": true,
+  "cottage": true,
+  "aurora": true,
+  "ending": "Wherever you go, may you always find your way home.",
+  "layout": "Cinematic Landscape",
+  "size": "1920x1080",
+  "gifts": [
+    {
+      "id": "gift-2",
+      "name": "Starlight",
+      "title": "A wish for you",
+      "body": "May your winter be warm and bright.",
+      "signature": "",
+      "color": "#ffdc92",
+      "order": 0
+    },
+    {
+      "id": "gift-3",
+      "name": "Snowfall",
+      "title": "A moment of stillness",
+      "body": "愿每一片雪花，都捎来一份温柔。",
+      "signature": "",
+      "color": "#b8e2ff",
+      "order": 0
+    },
+    {
+      "id": "gift-4",
+      "name": "Hearth",
+      "title": "A light left on",
+      "body": "There is always a place for you by the fire.",
+      "signature": "",
+      "color": "#ffb299",
+      "order": 0
+    }
+  ]
+}

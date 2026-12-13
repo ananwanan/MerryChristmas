@@ -1,26 +1,38 @@
 import type { Engine } from '../core/Engine';
+import type { Card } from '../personalization/config';
+import { photograph } from '../greeting/GreetingRenderer';
 
-export async function downloadPhotograph(current: Engine, target: string, card: boolean,
-  includeGreeting: boolean, greeting: HTMLElement, signal: AbortSignal) {
-  const size = card ? (innerHeight > innerWidth ? '1080x1920' : '1920x1080') : target;
-  const [w, h] = size ? size.split('x').map(Number) : [current.renderer.width, current.renderer.height];
-  const ctx = current.photograph(w, h);
-  if (card || includeGreeting) {
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#fff2d8';
-    ctx.shadowColor = '#081222';
-    ctx.shadowBlur = 12;
-    for (const [index, node] of Array.from(greeting.children).entries()) {
-      ctx.font = Math.min(w * .086, h * .1) * (index ? .34 : 1) + 'px Georgia, serif';
-      ctx.fillText(node.textContent!, w / 2, h * .085 + Math.min(w, h) * (index ? .14 : .09), w * .9);
-    }
-  }
-  const blob = await new Promise<Blob | null>(resolve => ctx.canvas.toBlob(resolve));
-  if (!blob) throw new Error('PNG encoding failed');
-  if (signal.aborted) return;
+export function download(blob: Blob, name: string) {
   const link = document.createElement('a');
-  link.download = 'Christmas-' + w + 'x' + h + '.png';
+  link.download = name;
   link.href = URL.createObjectURL(blob);
   setTimeout(() => URL.revokeObjectURL(link.href), 3000);
   link.click();
+}
+
+let busy = false;
+export async function downloadPhotograph(
+  current: Engine,
+  target: string,
+  card: boolean,
+  includeGreeting: boolean,
+  c: Card,
+  signal: AbortSignal,
+) {
+  if (busy) throw Error('Export in progress');
+  busy = true;
+  let image: HTMLCanvasElement | undefined;
+  try {
+    const size = card ? c.size : target;
+    const [w, h] = size ? size.split('x').map(Number) : [current.renderer.width, current.renderer.height];
+    await document.fonts?.ready.catch(() => undefined);
+    if (signal.aborted) return;
+    image = (card || includeGreeting ? photograph(current, c, w, h) : current.photograph(w, h)).canvas;
+    const blob = await new Promise<Blob | null>((resolve) => image!.toBlob(resolve, 'image/png'));
+    if (!blob) throw Error('PNG encoding failed');
+    if (!signal.aborted) download(blob, 'Christmas-' + w + 'x' + h + '.png');
+  } finally {
+    if (image) image.width = 0;
+    busy = false;
+  }
 }

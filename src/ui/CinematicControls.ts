@@ -1,4 +1,6 @@
 import type { Engine } from '../core/Engine';
+import { defaults } from '../personalization/config';
+import { dedication, sign } from '../greeting/GreetingLayout';
 import { chapters } from '../cinematic/CinematicTimeline';
 
 const clock = (seconds: number) => {
@@ -17,6 +19,8 @@ export class CinematicControls {
   private readonly launch: HTMLButtonElement;
   private idleAt = 0;
   private hidden = false;
+  card = defaults;
+  private phase = 'inactive';
   private lastTime = -1;
 
   constructor(private readonly root: HTMLElement, private readonly engine: () => Engine | undefined, signal: AbortSignal,
@@ -30,6 +34,11 @@ export class CinematicControls {
     this.fade = this.panel.querySelector('.film-fade')!;
     this.launch = root.querySelector('#play-film')!;
     const options = { signal };
+    window.addEventListener('resize', () => {
+      this.phase = 'inactive';
+      this.lastTime = -1;
+      this.update();
+    }, options);
     this.launch.addEventListener('click', () => this.command('play'), options);
     this.bar.addEventListener('click', event => {
       const action = (event.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.film;
@@ -72,8 +81,9 @@ export class CinematicControls {
   }
 
   setGreeting(title: string, subtitle: string) {
-    this.greeting.querySelector('strong')!.textContent = title;
-    this.greeting.querySelector('span')!.textContent = subtitle;
+    this.card = { ...this.card, title, subtitle };
+    this.phase = 'inactive';
+    this.lastTime = -1;
   }
 
   command(action: string) {
@@ -92,17 +102,30 @@ export class CinematicControls {
         break;
       case 'toggle':
         if (timeline.state === 'playing') timeline.pause();
-        else { this.onPlay(); engine.resume('capture'); timeline.play(); }
+        else {
+          this.onPlay();
+          engine.resume('capture');
+          timeline.play();
+        }
         break;
-      case 'restart': this.onPlay(); engine.resume('capture'); timeline.restart(); break;
+      case 'restart':
+        this.onPlay();
+        engine.resume('capture');
+        timeline.restart();
+        break;
       case 'previous':
       case 'next': {
-        const index = chapters.findIndex(chapter => chapter.time === timeline.chapter.time);
+        const index = chapters.findIndex((chapter) => chapter.time === timeline.chapter.time);
         this.seek(chapters[Math.max(0, index + (action === 'next' ? 1 : -1))]?.time ?? timeline.duration);
         break;
       }
-      case 'skip': timeline.skip(); break;
-      case 'card': timeline.pause(); this.seek(timeline.duration); break;
+      case 'skip':
+        timeline.skip();
+        break;
+      case 'card':
+        timeline.pause();
+        this.seek(timeline.duration);
+        break;
       case 'exit':
         film.exit(camera, loop.time.elapsedTime);
         this.update();
@@ -112,7 +135,9 @@ export class CinematicControls {
         timeline.loop = !timeline.loop;
         this.bar.querySelector('[data-film=loop]')?.setAttribute('aria-pressed', String(timeline.loop));
         break;
-      case 'hide': this.hidden = true; break;
+      case 'hide':
+        this.hidden = true;
+        break;
       case 'fullscreen':
         this.root.dispatchEvent(new Event('toggle-fullscreen'));
         break;
@@ -129,22 +154,67 @@ export class CinematicControls {
     this.root.toggleAttribute('data-cinema', active);
     this.launch.hidden = active || engine?.scenes.current?.id !== 'winter';
     if (!film || !active) {
+      this.phase = 'inactive';
       this.lastTime = -1;
       return;
     }
     const { timeline } = film;
     const playing = timeline.state === 'playing';
-    this.bar.classList.toggle('film-idle', playing && !this.bar.matches(':focus-within, :has(:active)') && performance.now() > this.idleAt);
+    this.bar.classList.toggle(
+      'film-idle',
+      playing && !this.bar.matches(':focus-within, :has(:active)') && performance.now() > this.idleAt,
+    );
     this.bar.classList.toggle('film-user-hidden', this.hidden);
     const label = playing ? 'Pause' : timeline.time === timeline.duration ? 'Replay' : 'Resume';
     if (this.toggle.textContent !== label) this.toggle.textContent = label;
     this.fade.style.opacity = String(film.fade);
-    this.greeting.style.opacity = String(film.greeting);
+
     if (timeline.time === this.lastTime) return;
-    this.lastTime = timeline.time;
+    const t = (this.lastTime = timeline.time);
+    const phase = t < 9 ? 'intro' : t >= 68 && t < 76 ? 'gift' : t >= 82 ? 'ending' : '';
+    const c = this.card;
+    if (phase !== this.phase) {
+      this.phase = phase;
+      const g = c.gifts[0];
+      const lines =
+        phase === 'intro'
+          ? [c.title, dedication(c)]
+          : phase === 'gift'
+            ? [g.title, g.body, g.signature]
+            : phase === 'ending'
+              ? [c.title, c.subtitle, c.ending, sign(c)]
+              : [];
+      Array.from(this.greeting.children).forEach((el, i) => (el.textContent = lines[i] ?? ''));
+      this.greeting.style.fontSize = '';
+      const title = this.greeting.querySelector('strong')!;
+      title.style.fontSize = '';
+      if (phase) {
+        let size = parseFloat(getComputedStyle(this.greeting).fontSize);
+        let heading = parseFloat(getComputedStyle(title).fontSize);
+        while (this.greeting.scrollHeight > innerHeight * 0.58 && size > 10) {
+          size *= 0.92;
+          heading *= 0.92;
+          this.greeting.style.fontSize = size + 'px';
+          title.style.fontSize = heading + 'px';
+        }
+      }
+    }
+    const local = t - (phase === 'intro' ? 0 : phase === 'gift' ? 68 : 82);
+    const reduced = this.root.hasAttribute('data-reduced');
+    const fade = (n: number) => String(Math.min(1, Math.max(0, n)));
+    this.greeting.style.opacity = phase
+      ? reduced
+        ? '1'
+        : fade(phase === 'ending' ? local : Math.min(local, (phase === 'intro' ? 9 : 8) - local))
+      : '0';
+    if (phase)
+      Array.from(this.greeting.children).forEach((el, i) => {
+        (el as HTMLElement).style.opacity = reduced ? '1' : fade(local - i * (phase === 'ending' ? 1.4 : 0.7));
+      });
+    const chapter = timeline.chapter.title.replace('Coco', () => c.pet);
     this.range.valueAsNumber = timeline.time;
-    this.range.setAttribute('aria-valuetext', clock(timeline.time) + ' · ' + timeline.chapter.title);
-    this.chapter.textContent = timeline.chapter.title + ' · ' + clock(timeline.time) + ' / ' + clock(timeline.duration);
+    this.range.setAttribute('aria-valuetext', clock(timeline.time) + ' · ' + chapter);
+    this.chapter.textContent = chapter + ' · ' + clock(timeline.time) + ' / ' + clock(timeline.duration);
   }
 
   private wake() {

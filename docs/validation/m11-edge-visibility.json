@@ -1,0 +1,36 @@
+{
+  "browser": "Edge via Playwright",
+  "result": "Visibility assertion failed",
+  "visibility": {
+    "hidden": {
+      "hidden": false,
+      "time": 2.178899999999995,
+      "paused": false,
+      "frame": 22572,
+      "active": 3,
+      "context": "running",
+      "geometries": 129,
+      "textures": 25
+    },
+    "after": {
+      "hidden": false,
+      "time": 2.5788999999999955,
+      "paused": false,
+      "frame": 22596,
+      "active": 3,
+      "context": "running",
+      "geometries": 129,
+      "textures": 25
+    },
+    "returned": {
+      "hidden": false,
+      "time": 4.485899999999994,
+      "paused": false,
+      "frame": 24114,
+      "active": 3,
+      "context": "running",
+      "geometries": 129,
+      "textures": 25
+    }
+  }
+}

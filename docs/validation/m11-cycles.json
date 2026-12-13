@@ -1,0 +1,716 @@
+{
+  "platform": "win32 10.0.26300",
+  "errors": [],
+  "measurements": [],
+  "observations": [],
+  "cycles": [
+    {
+      "theme": "Classic Christmas",
+      "durationMs": 1571,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 179.98200179971946,
+        "frameMs": 5.556111111114215,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.900000000372529,
+        "p99Ms": 6.400000000372529,
+        "cpuMs": 2.7864265927730174,
+        "gpuMs": 3.569663999999999,
+        "frame": 2496,
+        "calls": 233,
+        "triangles": 2043892,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 360,
+        "gpuSamples": 147,
+        "maxFrameMs": 7.700000001117587,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.599999999627471,
+          "p95Ms": 4.400000000372529,
+          "p99Ms": 5.599999999627471
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.665472,
+          "p95Ms": 5.497856,
+          "p99Ms": 6.217728
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 5,
+        "nodes": 3295,
+        "jsEventListeners": 208
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1797,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 22792332,
+        "totalSize": 24489984,
+        "embedderHeapUsedSize": 2979464,
+        "backingStorageSize": 62357127
+      }
+    },
+    {
+      "theme": "Golden Romance",
+      "durationMs": 971,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 179.9920445504171,
+        "frameMs": 5.555801104975463,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.799999998882413,
+        "p99Ms": 5.900000000372529,
+        "cpuMs": 2.152066115726083,
+        "gpuMs": 4.412879746031747,
+        "frame": 4974,
+        "calls": 233,
+        "triangles": 2038562,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 362,
+        "gpuSamples": 189,
+        "maxFrameMs": 6,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2,
+          "p95Ms": 3.099999999627471,
+          "p99Ms": 4
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.707328,
+          "p95Ms": 5.175296,
+          "p99Ms": 5.410816
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1842,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1797,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23223568,
+        "totalSize": 24227840,
+        "embedderHeapUsedSize": 2904232,
+        "backingStorageSize": 62357255
+      }
+    },
+    {
+      "theme": "Winter Wonderland",
+      "durationMs": 925,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.0630220576531,
+        "frameMs": 5.553611111113181,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.800000000745058,
+        "p99Ms": 6.599999999627471,
+        "cpuMs": 2.625484764596597,
+        "gpuMs": 3.4311610810810804,
+        "frame": 7440,
+        "calls": 233,
+        "triangles": 2045592,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 360,
+        "gpuSamples": 148,
+        "maxFrameMs": 8.099999999627471,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.399999998509884,
+          "p95Ms": 4.200000001117587,
+          "p99Ms": 5.900000000372529
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.39104,
+          "p95Ms": 5.541888,
+          "p99Ms": 5.993472
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1840,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1799,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23445936,
+        "totalSize": 23965696,
+        "embedderHeapUsedSize": 2940616,
+        "backingStorageSize": 62357280
+      }
+    },
+    {
+      "theme": "Cozy Christmas",
+      "durationMs": 913,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 179.98703694477442,
+        "frameMs": 5.555955678668297,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.899999998509884,
+        "p99Ms": 6.5,
+        "cpuMs": 2.7748618784376022,
+        "gpuMs": 4.255591248618785,
+        "frame": 9918,
+        "calls": 233,
+        "triangles": 2041624,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 361,
+        "gpuSamples": 181,
+        "maxFrameMs": 8.5,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.5,
+          "p95Ms": 4.400000000372529,
+          "p99Ms": 6.199999999254942
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.15744,
+          "p95Ms": 5.562368,
+          "p99Ms": 6.706176
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1828,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1797,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23630056,
+        "totalSize": 24489984,
+        "embedderHeapUsedSize": 2853720,
+        "backingStorageSize": 62357289
+      }
+    },
+    {
+      "theme": "Silent Night",
+      "durationMs": 959,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.01800180011296,
+        "frameMs": 5.555000000002069,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.799999998882413,
+        "p99Ms": 6,
+        "cpuMs": 2.4867036011575663,
+        "gpuMs": 4.1468994782608695,
+        "frame": 12384,
+        "calls": 233,
+        "triangles": 2037088,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 360,
+        "gpuSamples": 184,
+        "maxFrameMs": 7,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.200000001117587,
+          "p95Ms": 4.099999999627471,
+          "p99Ms": 5
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.192256,
+          "p95Ms": 5.310464,
+          "p99Ms": 5.676032
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1826,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1799,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23632376,
+        "totalSize": 24752128,
+        "embedderHeapUsedSize": 2909464,
+        "backingStorageSize": 62357306
+      }
+    },
+    {
+      "theme": "Classic Christmas",
+      "durationMs": 866,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 179.6077646588957,
+        "frameMs": 5.5676880222810095,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.799999998882413,
+        "p99Ms": 6.700000001117587,
+        "cpuMs": 2.436944444410296,
+        "gpuMs": 4.346954956521739,
+        "frame": 14820,
+        "calls": 233,
+        "triangles": 2043892,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 359,
+        "gpuSamples": 184,
+        "maxFrameMs": 9.699999999254942,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.199999999254942,
+          "p95Ms": 3.699999999254942,
+          "p99Ms": 6.100000001490116
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.722688,
+          "p95Ms": 5.598208,
+          "p99Ms": 6.961152
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1826,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1799,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23799932,
+        "totalSize": 24489984,
+        "embedderHeapUsedSize": 2888576,
+        "backingStorageSize": 62357306
+      }
+    },
+    {
+      "theme": "Golden Romance",
+      "durationMs": 903,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.01396230175175,
+        "frameMs": 5.555124653740644,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.800000000745058,
+        "p99Ms": 6,
+        "cpuMs": 2.591436464087369,
+        "gpuMs": 3.261005986754967,
+        "frame": 17280,
+        "calls": 233,
+        "triangles": 2038562,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 361,
+        "gpuSamples": 151,
+        "maxFrameMs": 7.299999998882413,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.400000000372529,
+          "p95Ms": 3.899999998509884,
+          "p99Ms": 4.900000000372529
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.340864,
+          "p95Ms": 5.50912,
+          "p99Ms": 6.503424
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1828,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1797,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23810892,
+        "totalSize": 24489984,
+        "embedderHeapUsedSize": 2809576,
+        "backingStorageSize": 62357306
+      }
+    },
+    {
+      "theme": "Winter Wonderland",
+      "durationMs": 928,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.01800180028062,
+        "frameMs": 5.5549999999968955,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.800000000745058,
+        "p99Ms": 6,
+        "cpuMs": 2.614958448743143,
+        "gpuMs": 4.110508521739131,
+        "frame": 19752,
+        "calls": 233,
+        "triangles": 2045592,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 360,
+        "gpuSamples": 184,
+        "maxFrameMs": 7.099999999627471,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.400000000372529,
+          "p95Ms": 4.300000000745058,
+          "p99Ms": 5.400000000372529
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.174848,
+          "p95Ms": 5.378048,
+          "p99Ms": 6.045696
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1826,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1799,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 23990956,
+        "totalSize": 24752128,
+        "embedderHeapUsedSize": 2881504,
+        "backingStorageSize": 62357306
+      }
+    },
+    {
+      "theme": "Cozy Christmas",
+      "durationMs": 959,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.02293921102373,
+        "frameMs": 5.554847645431427,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.900000000372529,
+        "p99Ms": 6.300000000745058,
+        "cpuMs": 2.664364640837669,
+        "gpuMs": 3.3669119999999984,
+        "frame": 22248,
+        "calls": 233,
+        "triangles": 2041624,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 361,
+        "gpuSamples": 152,
+        "maxFrameMs": 9.900000000372529,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.400000000372529,
+          "p95Ms": 4.199999999254942,
+          "p99Ms": 5.900000000372529
+        },
+        "gpuPercentiles": {
+          "p50Ms": 2.410496,
+          "p95Ms": 5.702656,
+          "p99Ms": 5.936128
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1842,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1797,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 24014744,
+        "totalSize": 24752128,
+        "embedderHeapUsedSize": 2864400,
+        "backingStorageSize": 62357306
+      }
+    },
+    {
+      "theme": "Silent Night",
+      "durationMs": 856,
+      "programs": 43,
+      "visibility": "visible",
+      "focused": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1920,
+        1080
+      ],
+      "stats": {
+        "fps": 180.01800180011296,
+        "frameMs": 5.555000000002069,
+        "p50Ms": 5.599999999627471,
+        "p95Ms": 5.800000000745058,
+        "p99Ms": 6.100000001490116,
+        "cpuMs": 2.6717451524061673,
+        "gpuMs": 4.171394075675675,
+        "frame": 24684,
+        "calls": 233,
+        "triangles": 2037088,
+        "points": 1034,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 25,
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.0000000149011612,
+        "samples": 360,
+        "gpuSamples": 185,
+        "maxFrameMs": 8.099999999627471,
+        "longFrameRatio": 0,
+        "cpuPercentiles": {
+          "p50Ms": 2.5,
+          "p95Ms": 4.099999999627471,
+          "p99Ms": 5.300000000745058
+        },
+        "gpuPercentiles": {
+          "p50Ms": 4.192256,
+          "p95Ms": 5.481472,
+          "p99Ms": 6.298624
+        }
+      },
+      "nodes": 465,
+      "active": 4,
+      "buffers": 15,
+      "bytes": 73424640,
+      "counters": {
+        "documents": 3,
+        "nodes": 1826,
+        "jsEventListeners": 130
+      },
+      "retained": {
+        "documents": 3,
+        "nodes": 1799,
+        "jsEventListeners": 128
+      },
+      "heap": {
+        "usedSize": 24094460,
+        "totalSize": 25014272,
+        "embedderHeapUsedSize": 2881752,
+        "backingStorageSize": 62357306
+      }
+    }
+  ],
+  "visibility": {
+    "browser": "159.0.8154.6",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "events": [
+      [
+        8374.299999998882,
+        "hidden"
+      ],
+      [
+        13367,
+        "visible"
+      ]
+    ],
+    "before": {
+      "hidden": false,
+      "focused": true,
+      "time": 1.7554999999999987,
+      "paused": false,
+      "frame": 1782,
+      "active": 3,
+      "context": "running",
+      "geometries": 128,
+      "textures": 25
+    },
+    "hidden": {
+      "hidden": true,
+      "focused": false,
+      "time": 1.7666999999999975,
+      "paused": true,
+      "frame": 1794,
+      "active": 0,
+      "context": "running",
+      "geometries": 128,
+      "textures": 25
+    },
+    "after": {
+      "hidden": true,
+      "focused": false,
+      "time": 1.7666999999999975,
+      "paused": true,
+      "frame": 1794,
+      "active": 0,
+      "context": "running",
+      "geometries": 128,
+      "textures": 25
+    },
+    "returned": {
+      "hidden": false,
+      "focused": true,
+      "time": 3.5888999999999975,
+      "paused": false,
+      "frame": 3576,
+      "active": 3,
+      "context": "running",
+      "geometries": 128,
+      "textures": 25
+    }
+  }
+}

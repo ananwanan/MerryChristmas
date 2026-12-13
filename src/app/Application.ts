@@ -1,4 +1,6 @@
 import { ExperienceController } from '../ui/ExperienceController';
+import { Personalization, sceneSettings, defaults } from '../personalization/config';
+import { editor } from '../ui/PersonalizationEditor';
 import { cocoCameras } from '../characters/coco/CocoCharacter';
 import { Vector3 } from 'three';
 import { Engine } from '../core/Engine';
@@ -44,6 +46,8 @@ export class Application {
   private readonly treeDebug: HTMLFormElement;
   private readonly params = new URLSearchParams(location.search);
   private readonly captureMode = this.params.has('capture');
+  private readonly cards = new Personalization(!this.captureMode);
+  private readonly opened = new Set<string>();
   private readonly captureAudio = this.captureMode && this.params.has('captureAudio');
   private sceneId: SceneId;
 
@@ -80,7 +84,32 @@ export class Application {
     this.audioControls = new AudioControls(root, this.settings, () => this.engine, this.captureMode && !this.captureAudio, options.signal);
     this.filmControls = new CinematicControls(root, () => this.engine, options.signal, () => this.audioControls.resumePreferred());
     this.experience = new ExperienceController(root, () => this.engine, this.filmControls, options.signal,
-      this.captureMode, () => this.updateMotion(), id => this.interact(id));
+      this.captureMode, () => this.updateMotion(), id => this.interact(id), this.cards);
+    const refreshLetter = () => {
+      const c = this.cards.current;
+      this.opened.clear();
+      this.filmControls.card = c;
+      const greeting = root.querySelector<HTMLElement>('#gift-greeting')!;
+      greeting.hidden = true;
+      greeting.replaceChildren();
+      for (const field of root.querySelectorAll('.film-greeting > *, .film-bar output')) field.textContent = '';
+      for (const label of root.querySelectorAll('.pet-name')) label.textContent = c.pet;
+      c.gifts.forEach((gift, i) => (root.querySelector(['#gift', '#gift3', '#gift4'][i])!.textContent = gift.name));
+      if (this.cards.saved || c !== defaults) this.settings.update(sceneSettings(c), false);
+    };
+    refreshLetter();
+    editor(
+      root,
+      this.cards,
+      () => this.engine,
+      (message) => {
+        refreshLetter();
+        if (this.cards.current === defaults) this.settings.update(sceneSettings(defaults));
+        this.apply();
+        this.experience.notify(message);
+      },
+      options.signal,
+    );
     let press: { id: number; x: number; y: number } | undefined;
     const pickAt = (event: PointerEvent) => {
       const engine = this.engine;
@@ -170,7 +199,7 @@ export class Application {
       const input = event.target as HTMLInputElement | HTMLSelectElement;
       if (input === seed) return;
       const value = input instanceof HTMLSelectElement ? input.value : input.type === 'checkbox' ? input.checked : input.valueAsNumber;
-      const patch = { [input.name]: value };
+      const patch = { [input.name]: value, ...(input.name === 'decorationTheme' ? { bulbTheme: '' as const } : {}) };
       this.settings.update(patch);
       this.apply();
     }, options);
@@ -317,7 +346,7 @@ export class Application {
       if (performance.now() - this.lastPet < 950 || !scene.coco?.click(engine.camera.camera)) return;
       this.lastPet = performance.now();
       this.root.dispatchEvent(new CustomEvent('christmas-coco', { detail: { kind: 'greeting' }, bubbles: true }));
-      this.experience.notify('Coco says hello');
+      this.experience.notify(this.cards.current.pet+' says hello');
       engine.requestRender();
     } else this.toggleGift(id === 'gift' ? scene.decorations?.heroGift?.id ?? '' : id);
   }
@@ -325,10 +354,24 @@ export class Application {
   private toggleGift(id: string) {
     const scene = this.engine?.scenes.current;
     if (!(scene instanceof ChristmasTreeScene)) return;
+    const gifts = this.cards.current.gifts;
+    const gift = gifts.find((g) => g.id === id) ?? gifts[0];
+    const earlier = gifts.find((g) => g.order && g.order < gift.order && !this.opened.has(g.id));
+    if (earlier) {
+      this.experience.notify('Open ' + earlier.name + ' first');
+      return;
+    }
     const event = scene.decorations?.toggleGift(id, this.reduced);
     if (!event) return;
     const greeting = this.root.querySelector<HTMLElement>('#gift-greeting')!;
-    greeting.textContent = event.opened ? event.greeting : '';
+    if (event.opened) this.opened.add(gift.id);
+    event.greeting = gift.body;
+    greeting.style.borderColor = gift.color;
+    const heading = document.createElement('strong');
+    heading.style.color = gift.color;
+    heading.textContent = gift.title;
+    greeting.replaceChildren(heading, gift.body);
+    if (gift.signature) greeting.append('\n— ' + gift.signature);
     greeting.hidden = !event.opened;
     this.root.dispatchEvent(new CustomEvent('christmas-gift', { detail: event, bubbles: true }));
     this.engine?.requestRender();
@@ -442,10 +485,21 @@ export class Application {
       winter: 'Winter', decorated: 'Christmas Tree', 'star-front': 'Golden Star', ornament: 'Ornaments',
       'coco-overview': 'Coco', gifts: 'Christmas Gifts', cottage: 'Winter Cottage',
     });
-    const names = profile ? Object.keys(profile.presets) : this.sceneId === 'winter' && this.settings.current.environmentEnabled
-      ? Object.keys(options) : Object.keys(treeCameraPresets);
-    if (Array.from(this.treeCamera.options, option => option.value).join() !== names.join()) {
-      this.treeCamera.replaceChildren(...names.map(id => new Option(options[id as keyof typeof options], id)));
+    for (const id of Object.keys(cocoCameras))
+      options[id] = options[id].replace('Coco', () => this.cards.current.pet);
+    const names = profile
+      ? Object.keys(profile.presets)
+      : this.sceneId === 'winter' && this.settings.current.environmentEnabled
+        ? Object.keys(options)
+        : Object.keys(treeCameraPresets);
+    if (
+      this.treeCamera.options.length !== names.length ||
+      names.some((id, i) => {
+        const option = this.treeCamera.options[i];
+        return option.value !== id || option.text !== options[id];
+      })
+    ) {
+      this.treeCamera.replaceChildren(...names.map((id) => new Option(options[id as keyof typeof options], id)));
     }
     if (profile && this.engine) this.treeCamera.value = this.engine.camera.presetName;
   }
