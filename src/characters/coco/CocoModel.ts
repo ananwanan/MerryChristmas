@@ -11,7 +11,7 @@ import { SeededRandom } from '../../scene/tree/SeededRandom';
 import { createCocoEyes } from './CocoEyes';
 
 const assets = import.meta.env.BASE_URL + 'models/';
-export const privateCocoUrl = import.meta.env.VITE_PRIVATE_COCO_URL as string | undefined;
+export const privateCocoUrl = import.meta.env.COCO_OVERRIDE as string | undefined;
 const required = ['Pelvis','Spine','Chest','Neck','Head','Ear_L','Ear_R',
   ...['FrontL','FrontR','HindL','HindR'].flatMap(leg => ['Upper','Lower','Paw'].map(part => leg+part)),
   ...Array.from({ length: 6 }, (_, i) => 'Tail'+(i+1))];

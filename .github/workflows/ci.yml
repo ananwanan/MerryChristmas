@@ -16,5 +16,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - if: matrix.shard == 1
+        run: npm run test:privacy
       - run: npx playwright install --with-deps chromium
       - run: npm test -- --shard=${{ matrix.shard }}/3
