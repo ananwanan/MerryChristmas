@@ -4,6 +4,7 @@ import {
 } from 'three';
 import type { CameraProfile } from '../../camera/CameraManager';
 import { ResourceManager } from '../../resources/ResourceManager';
+import { defaults } from '../../personalization/schema';
 import { qualityPresets } from '../../settings/QualityPreset';
 import type { Settings } from '../../settings/SettingsManager';
 import type { WinterEnvironment } from '../environment/WinterEnvironment';
@@ -52,7 +53,7 @@ export class DecorationSystem {
   private hovered?: string;
   private unregister: (() => void)[] = [];
   private readonly particleCapacity: number;
-  private blessing = 'May your winter be warm and bright.';
+  private blessing = defaults.gifts[0].body;
 
   constructor(tree: TreeModel, private readonly environment: WinterEnvironment | undefined, settings: Readonly<Settings>,
     previous?: DecorationSystem) {
@@ -64,7 +65,7 @@ export class DecorationSystem {
         new DecorationLayout(tree, settings.decorationSeed, settings.decorationTheme, environment?.layout);
       this.key = DecorationSystem.key(tree, environment, settings);
       this.ornaments = ornaments(this.owner, this.layout, q);
-      this.bulbs = fairyLights(this.owner, this.layout, q);
+      this.bulbs = fairyLights(this.owner, this.layout, q, settings.bulbTheme || settings.decorationTheme);
       this.top = star(this.owner, q.detail);
       this.top.frame.position.copy(this.layout.star).add(new Vector3(0, 0.19, 0));
       this.top.frame.rotation.y = -0.24;
@@ -131,7 +132,7 @@ export class DecorationSystem {
 
   private readonly key: string;
   static key(tree: TreeModel, environment: WinterEnvironment | undefined, settings: Readonly<Settings>) {
-    return [tree.signature, environment?.layout?.signature, settings.decorationSeed, settings.decorationTheme].join('|');
+    return [tree.signature, environment?.layout?.signature, settings.decorationSeed, settings.decorationTheme, settings.bulbTheme].join('|');
   }
   matches(tree: TreeModel, settings: Readonly<Settings>) {
     return this.key === DecorationSystem.key(tree, this.environment, settings) && this.settings.quality === settings.quality;

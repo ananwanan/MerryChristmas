@@ -26,7 +26,7 @@ const defaults = {
   chimneySmoke: true, starsEnabled: true, moonEnabled: true, auroraEnabled: true,
   auroraIntensity: defaultEnvironmentConfig.auroraIntensity, cloudEnabled: true,
   fogDensity: defaultEnvironmentConfig.fogDensity, lanternsEnabled: true,
-  decorationsEnabled: true, decorationSeed: 20261206, decorationTheme: 'Classic Christmas' as DecorationTheme,
+  decorationsEnabled: true, decorationSeed: 20261206, bulbTheme: '' as DecorationTheme | '', decorationTheme: 'Classic Christmas' as DecorationTheme,
   ornamentsEnabled: true, fairyLightsEnabled: true, fairyLightAnimation: 'Gentle Breathing' as LightAnimation,
   fairyLightIntensity: 1, practicalLightsEnabled: true, starEnabled: true, giftsEnabled: true, propsEnabled: true,
   decorationBounds: false,
@@ -83,6 +83,7 @@ export function validateSettings(value: unknown): Settings {
     auroraIntensity: numeric('auroraIntensity', 0, 2), cloudEnabled: toggle('cloudEnabled'),
     fogDensity: numeric('fogDensity', 0, 0.085), lanternsEnabled: toggle('lanternsEnabled'),
     decorationsEnabled: toggle('decorationsEnabled'), decorationSeed: Math.round(numeric('decorationSeed', 0, 0xffffffff)),
+    bulbTheme: decorationThemes.find(theme => theme === data.bulbTheme) ?? '',
     decorationTheme: decorationThemes.find(theme => theme === data.decorationTheme) ?? defaults.decorationTheme,
     ornamentsEnabled: toggle('ornamentsEnabled'), fairyLightsEnabled: toggle('fairyLightsEnabled'),
     fairyLightAnimation: lightAnimations.find(animation => animation === data.fairyLightAnimation) ?? defaults.fairyLightAnimation,
@@ -111,9 +112,9 @@ export class SettingsManager {
 
   get current(): Readonly<Settings> { return this.settings; }
 
-  update(patch: Partial<Settings>) {
+  update(patch: Partial<Settings>, persist = true) {
     this.settings = validateSettings({ ...this.settings, ...patch });
-    this.save();
+    if (persist) this.save();
   }
 
   reset() {

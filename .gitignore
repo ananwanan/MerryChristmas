@@ -22,3 +22,7 @@ dist-m8/
 dist-m9/
 output/m9/
 output/m10/
+output/m11/
+output/private/
+dist-private/
+.privacy-test-*/

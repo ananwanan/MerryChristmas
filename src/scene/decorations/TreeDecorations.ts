@@ -70,11 +70,11 @@ export function ornaments(owner: ResourceManager, layout: DecorationLayout, budg
   return parent;
 }
 
-export function fairyLights(owner: ResourceManager, layout: DecorationLayout, budget: QualityPreset['decorations']) {
+export function fairyLights(owner: ResourceManager, layout: DecorationLayout, budget: QualityPreset['decorations'], theme = layout.theme) {
   const group = new Group();
   const points = layout.bulbs.filter((_, i) => Math.floor((i + 1) * budget.bulbs / layout.bulbs.length) >
     Math.floor(i * budget.bulbs / layout.bulbs.length));
-  const palette = palettes[layout.theme].bulbs;
+  const palette = palettes[theme].bulbs;
   const colorFor = (value: number) => palette[value < 0.76 ? Math.floor(value / 0.76 * Math.min(3, palette.length)) :
     Math.min(palette.length - 1, 3 + Math.floor((value - 0.76) / 0.24 * Math.max(1, palette.length - 3)))];
   const uniforms = { clock: { value: 0 }, mode: { value: 1 }, intensity: { value: 1 }, sequence: { value: 1 } };
