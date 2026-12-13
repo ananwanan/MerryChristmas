@@ -1,0 +1,229 @@
+#personal {
+  width: min(970px, 94vw);
+  max-height: 94dvh;
+  color: var(--ivory);
+  background: linear-gradient(125deg, #142840fa, #071324fa);
+  border: var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+#personal h2 {
+  color: var(--gold);
+  margin: 0 0 20px;
+  font-size: 30px;
+}
+#personal .spread {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+#personal img {
+  width: 100%;
+  height: min(41vh, 340px);
+  object-fit: contain;
+}
+#personal .pages {
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 4px;
+  scrollbar-color: #b79a66 #102035;
+}
+#personal details {
+  margin-bottom: 8px;
+}
+#personal summary {
+  color: var(--gold);
+  font:
+    18px Georgia,
+    serif;
+  border-radius: 10px;
+  background: #162c44;
+}
+#personal summary::after {
+  content: '+';
+  margin-left: auto;
+}
+#personal details[open] summary::after {
+  content: '−';
+}
+#personal label {
+  display: block;
+  margin: 12px 6px;
+  color: #f6e8cd;
+  font-size: 13px;
+}
+#personal small {
+  float: right;
+  color: #c5cbd2;
+}
+#personal :is(input:not([type='checkbox']), textarea, select) {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  min-height: 38px;
+  border-radius: 8px;
+  border: var(--line);
+  background: #081627;
+  color: #fff5de;
+  font: 15px/1.5 system-ui;
+  padding: 6px 10px;
+}
+#personal textarea {
+  height: 110px;
+  resize: vertical;
+}
+#personal input[type='checkbox'] {
+  float: right;
+}
+#personal footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+#personal footer button:first-child {
+  background: var(--gold);
+  color: #101728;
+}
+#personal footer button:last-child {
+  margin-left: auto;
+}
+#personal output,
+#swatches {
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  min-height: 22px;
+}
+#swatches i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-left: 5px;
+}
+#proof:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  padding: 2vh 2vw 96px;
+  object-fit: contain;
+  background: #050c18;
+}
+[data-mode='greeting'] :is(.film-greeting, #audio-panel) {
+  display: none !important;
+}
+main[data-scene='winter'] #gift-greeting {
+  max-width: min(345px, 85vw);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 35vh;
+  overflow: auto;
+  text-align: center;
+  font:
+    16px/1.55 Georgia,
+    serif;
+  padding: 20px;
+}
+main[data-scene='winter'] .status:has(#gift-greeting:not([hidden])) {
+  top: 28%;
+  left: 5%;
+  transform: none;
+  pointer-events: auto;
+}
+@media (max-width: 740px) {
+  main[data-scene='winter'] .status:has(#gift-greeting:not([hidden])) {
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84vw;
+  }
+  main[data-scene='winter'] #gift-greeting {
+    margin: 0;
+    padding: 12px;
+    max-height: 19vh;
+  }
+}
+#gift-greeting strong {
+  display: block;
+  font:
+    24px Georgia,
+    serif;
+  margin-bottom: 8px;
+}
+main .encounters {
+  width: max-content;
+  max-width: min(90vw, 450px);
+  flex-wrap: wrap;
+}
+main .encounters button {
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main .film-greeting {
+  pointer-events: auto;
+  max-height: 62dvh;
+  overflow: auto;
+  text-wrap: balance;
+  padding: 1.2em;
+  background: radial-gradient(ellipse, #06152abf, transparent 72%);
+  inset: 15% auto auto 4%;
+  width: 33%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    clamp(14px, 1.4vw, 30px) / 1.55 Georgia,
+    serif;
+}
+main .film-greeting strong {
+  color: #ffdfa4;
+  font-size: clamp(24px, 3.4vw, 72px);
+}
+main .film-greeting div {
+  margin: 1em 0;
+}
+@media (max-width: 1390px) {
+  main[data-scene='winter'] .toolbar,
+  main .tools {
+    bottom: calc(var(--bottom) + 68px);
+  }
+}
+@media (max-width: 740px) {
+  #personal {
+    padding: 14px;
+  }
+  #personal h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  #personal .spread {
+    display: block;
+  }
+  #personal img {
+    height: 21dvh;
+  }
+  #personal .pages {
+    max-height: 34dvh;
+  }
+  #personal footer {
+    margin-top: 6px;
+  }
+  #personal footer button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  main[data-scene='winter'] nav.dock button {
+    padding-inline: 6px;
+    font-size: clamp(11px, 3.55vw, 15px);
+  }
+  main .film-greeting {
+    inset: 12% 6% auto;
+    width: auto;
+    font-size: 14px;
+  }
+}

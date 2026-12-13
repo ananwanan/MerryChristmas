@@ -14,12 +14,12 @@
       <nav class="winter dock" aria-label="Christmas experience">
         <button id="play-film" hidden>Play Film</button>
         <button id="explore" aria-expanded="false">Explore</button>
-        <button id="card">Greeting Card</button>
+        <button id="personalize">Personalize</button><button id="card">Greeting Card</button>
       </nav>
       <aside class="winter welcome" hidden>
         <small>THE WINTER COLLECTION</small>
         <h2>Welcome to the clearing</h2>
-        <p>Follow the lights, meet Coco or settle in for a 90-second film.</p>
+        <p>Follow the lights, meet <span class="pet-name">Coco</span> or settle in for a 90-second film.</p>
         <button id="skip">Skip welcome</button>
       </aside>
       <div class="winter tools">
@@ -27,7 +27,7 @@
       </div>
       <button id="full" class="winter" aria-label="Fullscreen" title="Fullscreen"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
       <dialog aria-labelledby="guide"><h2 id="guide">Around the tree</h2>
-        <p>Drag to orbit. Scroll or pinch to zoom. Tap Coco or a wrapped gift, or use Explore for keyboard controls.</p>
+        <p>Drag to orbit. Scroll or pinch to zoom. Tap <span class="pet-name">Coco</span> or a wrapped gift, or use Explore for keyboard controls.</p>
         <p>H hides or restores the interface. Tap the scene to bring it back. In the film, use Space to pause, arrows to seek and Escape to leave.</p>
         <form method="dialog"><button autofocus>Close</button></form>
       </dialog>
@@ -36,10 +36,10 @@
         <label>Depth of field <input data-setting="depthOfField" type="checkbox"></label>
         <label>Blur <input data-setting="aperture" type="range" min="0" max="1" step=".01"></label>
         <label>Greeting <input id="letter" type="checkbox"></label>
-        <select id="size" aria-label="Output size"><option value="">Viewport</option><option>1920x1080</option><option>2560x1440</option><option>3840x2160</option><option>1080x1920</option></select>
+        <select id="size" aria-label="Output size"><option value="">Viewport</option><option>1920x1080</option><option>2560x1440</option><option>3840x2160</option><option>1080x1920</option><option>2160x3840</option><option>1080x1080</option></select>
         <button id="freeze">Freeze</button><button id="save">Save PNG</button><button id="back">Back</button>
       </section>
-      <div id="postcard" hidden><button id="save-card">Save card</button><button id="return">Return to scene</button></div>
+      <img id="proof" hidden alt="Greeting card"><div id="postcard" hidden><button id="save-card">Save card</button><button id="return">Return to scene</button></div>
       <p id="notice" aria-live="polite" hidden></p>
       <details id="audio-panel" hidden>
         <summary>Sound</summary>
@@ -53,7 +53,7 @@
       </details>
       <section id="film" aria-label="Film playback" hidden>
         <div class="film-fade"></div>
-        <div class="film-greeting"><strong>Merry Christmas</strong><span>A Little Magic for the Winter Night.</span></div>
+        <div class="film-greeting"><strong></strong><span></span><div></div><em></em></div>
         <div class="film-bar">
           <output></output>
           <input type="range" min="0" max="90" step="0.01" value="0" aria-label="Film timeline">
@@ -85,7 +85,7 @@
       <div class="toolbar">
         <label data-tree class="view"><span class="visually-hidden">Camera view</span><select id="tree-camera"></select></label>
         <button id="reset-camera" type="button">Reset view</button>
-        <div class="winter encounters" hidden><button id="pet">Greet Coco</button><button id="gift">Toggle gift</button></div>
+        <div class="winter encounters" hidden><button id="pet">Greet <span class="pet-name">Coco</span></button><button id="gift">Toggle gift</button><button id="gift3"></button><button id="gift4"></button></div>
         <details id="lab-panel">
           <summary>Rendering settings</summary>
           <section aria-label="Rendering settings">
@@ -180,8 +180,8 @@
               </fieldset>
               <button id="reset-settings" type="button">Restore defaults</button>
               <details class="advanced" data-coco-settings hidden>
-                <summary>Coco</summary>
-                <label><input name="cocoEnabled" type="checkbox"> Show Coco</label>
+                <summary><span class="pet-name">Coco</span></summary>
+                <label><input name="cocoEnabled" type="checkbox"> Show <span class="pet-name">Coco</span></label>
                 <label><input name="cocoAutonomousBehavior" type="checkbox"> Autonomous behavior</label>
                 <label><input name="cocoInteractionEnabled" type="checkbox"> Interactions</label>
                 <label><input name="cocoAnimationEnabled" type="checkbox"> Animation</label>
