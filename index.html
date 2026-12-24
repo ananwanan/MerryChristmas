@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101a30">
+    <title>MerryChristmas</title>
+    <link rel="icon" href="data:,">
+    <script type="module" crossorigin src="./assets/index-BlzHXv7A.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BrrR3pYH.css">
+  </head>
+  <body>
+    <main data-scene="winter">
+      <span id="loading" aria-live="polite">Preparing the winter night…</span>
+      <canvas aria-label="A procedural fir tree rendered in 3D"></canvas>
+      <nav class="winter dock" aria-label="Christmas experience">
+        <button id="play-film" hidden>Play Film</button>
+        <button id="explore" aria-expanded="false">Explore</button>
+        <button id="personalize">Personalize</button><button id="card">Greeting Card</button>
+      </nav>
+      <aside class="winter welcome" hidden>
+        <small>THE WINTER COLLECTION</small>
+        <h2>Welcome to the clearing</h2>
+        <p>Follow the lights, meet <span class="pet-name">Coco</span> or settle in for a 90-second film.</p>
+        <button id="skip">Skip welcome</button>
+      </aside>
+      <div class="winter tools">
+        <button id="photo">Photo Mode</button><button id="hide">Hide UI</button><button id="help">Help</button>
+      </div>
+      <button id="full" class="winter" aria-label="Fullscreen" title="Fullscreen"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+      <dialog aria-labelledby="guide"><h2 id="guide">Around the tree</h2>
+        <p>Drag to orbit. Scroll or pinch to zoom. Tap <span class="pet-name">Coco</span> or a wrapped gift, or use Explore for keyboard controls.</p>
+        <p>H hides or restores the interface. Tap the scene to bring it back. In the film, use Space to pause, arrows to seek and Escape to leave.</p>
+        <form method="dialog"><button autofocus>Close</button></form>
+      </dialog>
+      <section id="studio" aria-label="Photo Mode" hidden>
+        <label>Light level <input data-setting="exposure" type="range" min=".25" max="2" step=".05"></label>
+        <label>Depth of field <input data-setting="depthOfField" type="checkbox"></label>
+        <label>Blur <input data-setting="aperture" type="range" min="0" max="1" step=".01"></label>
+        <label>Greeting <input id="letter" type="checkbox"></label>
+        <select id="size" aria-label="Output size"><option value="">Viewport</option><option>1920x1080</option><option>2560x1440</option><option>3840x2160</option><option>1080x1920</option><option>2160x3840</option><option>1080x1080</option></select>
+        <button id="freeze">Freeze</button><button id="save">Save PNG</button><button id="back">Back</button>
+      </section>
+      <img id="proof" hidden alt="Greeting card"><div id="postcard" hidden><button id="save-card">Save card</button><button id="return">Return to scene</button></div>
+      <p id="notice" aria-live="polite" hidden></p>
+      <details id="audio-panel" hidden>
+        <summary>Sound</summary>
+        <section aria-label="Sound settings">
+          <button id="enable-sound" type="button">Enable Sound</button>
+          <button id="mute-sound" type="button" aria-pressed="false">Mute</button>
+          <p id="audio-status" role="status"></p>
+          <form id="audio-settings"></form>
+          <button id="reset-audio" type="button">Restore sound defaults</button>
+        </section>
+      </details>
+      <section id="film" aria-label="Film playback" hidden>
+        <div class="film-fade"></div>
+        <div class="film-greeting"><strong></strong><span></span><div></div><em></em></div>
+        <div class="film-bar">
+          <output></output>
+          <input type="range" min="0" max="90" step="0.01" value="0" aria-label="Film timeline">
+          <div>
+            <button type="button" data-film="toggle">Pause</button>
+            <button type="button" data-film="restart">Restart</button>
+            <button data-film="previous">Previous chapter</button>
+            <button data-film="next">Next chapter</button>
+            <button type="button" data-film="skip">Skip Intro</button>
+            <button type="button" data-film="card">Greeting Card</button>
+            <button type="button" data-film="loop" aria-pressed="false">Loop</button>
+            <button type="button" data-film="fullscreen">Fullscreen</button>
+            <button type="button" data-film="hide">Hide Controls</button>
+            <button type="button" data-film="exit">Exit Film</button>
+          </div>
+        </div>
+      </section>
+      <header>
+        <p class="eyebrow" data-lab hidden>Christmas Rendering Lab</p>
+        <h1>Merry Christmas</h1>
+        <p class="winter">A little magic for the winter night</p>
+        <p data-lab hidden>A Little Magic for the Winter Night.</p>
+      </header>
+      <div class="status">
+        <p id="gift-greeting" role="status" hidden></p>
+        <p id="render-status" role="status" hidden></p>
+        <button id="retry" type="button" hidden>Restart renderer</button>
+      </div>
+      <div class="toolbar">
+        <label data-tree class="view"><span class="visually-hidden">Camera view</span><select id="tree-camera"></select></label>
+        <button id="reset-camera" type="button">Reset view</button>
+        <div class="winter encounters" hidden><button id="pet">Greet <span class="pet-name">Coco</span></button><button id="gift">Toggle gift</button><button id="gift3"></button><button id="gift4"></button></div>
+        <details id="lab-panel">
+          <summary>Rendering settings</summary>
+          <section aria-label="Rendering settings">
+            <form id="render-settings">
+              <small class="winter">Display</small>
+              <div class="winter shortcuts">
+                <button type="button" data-action="full">Full screen</button>
+                <button type="button" data-action="hide">Hide interface</button>
+                <button type="button" data-action="audio">Audio</button>
+                <button type="button" data-action="camera">Camera presets</button>
+                <button type="button" data-action="reset">Reset camera</button>
+              </div>
+              <label class="winter">Reduced motion <input type="checkbox" name="reducedMotion"></label>
+              <label>Quality <select name="quality">
+                <option>Low</option><option>Medium</option><option>High</option><option>Ultra</option>
+              </select></label>
+              <fieldset class="winter" id="atmosphere"><legend>Christmas atmosphere</legend></fieldset>
+              <label>Lighting <select name="lightingPreset"></select></label>
+              <label>Exposure <input name="exposure" type="range" min="0.25" max="2" step="0.05"></label>
+              <label>Depth of field <input name="depthOfField" type="checkbox"></label>
+              <details class="advanced">
+                <summary>Advanced rendering</summary>
+                <div>
+                  <label>Key light <input name="keyIntensity" type="range" min="0" max="6" step="0.1"></label>
+                  <label>Environment intensity <input name="environmentIntensity" type="range" min="0" max="2" step="0.01"></label>
+                  <label>Shadows <input name="shadows" type="checkbox"></label>
+                  <label>Needle transmission <input name="foliageTransmission" type="checkbox"></label>
+                  <label>HDR post-processing <input name="postProcessing" type="checkbox"></label>
+                  <label>Ambient occlusion <input name="ambientOcclusion" type="checkbox"></label>
+                  <label>AO strength <input name="aoStrength" type="range" min="0" max="1" step="0.01"></label>
+                  <label>AO radius <input name="aoRadius" type="range" min="0.06" max="0.8" step="0.01"></label>
+                  <label>AO detail <select name="aoDetail"><option>Preset</option><option>Low</option><option>High</option></select></label>
+                  <label>Bloom <input name="bloom" type="checkbox"></label>
+                  <label>Bloom threshold <input name="threshold" type="range" min="0.5" max="3" step="0.05"></label>
+                  <label>Bloom strength <input name="strength" type="range" min="0" max="1" step="0.01"></label>
+                  <label>Bloom radius <input name="radius" type="range" min="0" max="1" step="0.01"></label>
+                  <label>Auto focus <input name="autoFocus" type="checkbox"></label>
+                  <label>Focus distance (m) <input name="focusDistance" type="number" min="0.08" max="100" step="0.01"></label>
+                  <label>Aperture <input name="aperture" type="range" min="0" max="1" step="0.01"></label>
+                  <label>Maximum blur (px) <input name="maxBlur" type="number" min="0" max="22" step="1"></label>
+                  <label>Color grading <input name="colorGrading" type="checkbox"></label>
+                  <label>HDR anti-aliasing <input name="antialiasing" type="checkbox"></label>
+                  <label>Render view <select name="renderView">
+                    <option value="beauty">Beauty</option><option value="base-color">Base color</option>
+                    <option value="world-normal">World normal</option><option value="roughness">Roughness</option>
+                    <option value="depth">Depth</option><option value="ao">AO only</option><option value="shadow">Shadow map influence</option>
+                  </select></label>
+                </div>
+              </details>
+              <label>Show diagnostics <input name="debug" type="checkbox"></label>
+              <details class="advanced" id="particle-controls" data-tree>
+                <summary>Particles</summary><div>
+                <label><input type="checkbox" name="particlesEnabled"> Enable particles</label>
+                <label><input type="checkbox" name="magicRibbonEnabled"> Magic ribbon</label>
+                <label><input type="checkbox" name="sparklesEnabled"> Sparkles</label>
+                <label><input type="checkbox" name="snowEnabled"> Falling snow</label>
+                <label>Falling snow density <input type="range" name="snowDensity" min="0" max="1" step="0.05"></label>
+                <label>Magic intensity <input type="range" name="magicIntensity" min="0" max="2" step="0.05"></label>
+                <label>Wind <input type="range" name="windStrength" min="0" max="2" step="0.05" list="wind-presets"></label>
+                <datalist id="wind-presets"><option value="0" label="Calm"></option><option value="0.55" label="Breeze"></option><option value="1.55" label="Flurry"></option></datalist>
+                <label>Particle speed <input type="range" name="particleSpeed" min="0" max="2" step="0.05"></label>
+                <label data-particle-debug hidden>Particle view
+                  <select name="particleView">
+                    <option value="beauty">Beauty</option><option value="volumes">Paths, bounds and wind</option>
+                    <option value="color">Particle color</option><option value="alpha">Particle opacity</option>
+                    <option value="depth">Particle view depth</option>
+                  </select>
+                </label>
+                </div>
+              </details>
+              <fieldset data-environment-settings hidden>
+                <legend>Winter environment</legend>
+                <label>Environment enabled <input name="environmentEnabled" type="checkbox"></label>
+                <label>Environment seed <input name="environmentSeed" type="number" min="0" max="4294967295" step="1"></label>
+                <button id="regenerate-environment" type="button">Regenerate environment</button>
+                <label>Terrain <input name="terrainEnabled" type="checkbox"></label>
+                <label>Terrain wireframe <input name="terrainWireframe" type="checkbox"></label>
+                <label>Forest <input name="forestEnabled" type="checkbox"></label>
+                <label>Forest LOD colors <input name="forestLodDebug" type="checkbox"></label>
+                <label>Forest bounds <input name="forestBounds" type="checkbox"></label>
+                <label>Cottage <input name="cottageEnabled" type="checkbox"></label>
+                <label>Cottage lighting <input name="cottageLighting" type="checkbox"></label>
+                <label>Window intensity <input name="cottageWindowIntensity" type="range" min="0" max="2" step="0.05"></label>
+                <label>Chimney smoke <input name="chimneySmoke" type="checkbox"></label>
+                <label>Stars <input name="starsEnabled" type="checkbox"></label>
+                <label>Moon <input name="moonEnabled" type="checkbox"></label>
+                <label>Aurora <input name="auroraEnabled" type="checkbox"></label>
+                <label>Aurora intensity <input name="auroraIntensity" type="range" min="0" max="2" step="0.05"></label>
+                <label>Clouds <input name="cloudEnabled" type="checkbox"></label>
+                <label>Fog density <input name="fogDensity" type="range" min="0" max="0.085" step="0.001"></label>
+                <label>Lanterns <input name="lanternsEnabled" type="checkbox"></label>
+              </fieldset>
+              <button id="reset-settings" type="button">Restore defaults</button>
+              <details class="advanced" data-coco-settings hidden>
+                <summary><span class="pet-name">Coco</span></summary>
+                <label><input name="cocoEnabled" type="checkbox"> Show <span class="pet-name">Coco</span></label>
+                <label><input name="cocoAutonomousBehavior" type="checkbox"> Autonomous behavior</label>
+                <label><input name="cocoInteractionEnabled" type="checkbox"> Interactions</label>
+                <label><input name="cocoAnimationEnabled" type="checkbox"> Animation</label>
+                <label><input name="cocoFurEnabled" type="checkbox"> Fur detail</label>
+                <label>Appearance <select name="cocoAppearance"><option>Public</option><option>Private</option></select></label>
+                <div data-coco-debug hidden>
+                  <label><input name="cocoDebugBounds" type="checkbox"> Bounds</label>
+                  <label><input name="cocoDebugSkeleton" type="checkbox"> Skeleton</label>
+                </div>
+              </details>
+              <details class="advanced" data-decoration-settings hidden>
+                <summary>Christmas decorations</summary>
+                <label><input type="checkbox" name="decorationsEnabled"> Decorations</label>
+                <label>Theme <select name="decorationTheme"></select></label>
+                <label>Arrangement seed <input type="number" name="decorationSeed" min="0" max="4294967295" step="1"></label>
+                <label><input type="checkbox" name="ornamentsEnabled"> Ornaments</label>
+                <label><input type="checkbox" name="fairyLightsEnabled"> Fairy lights</label>
+                <label>Light animation <select name="fairyLightAnimation"></select></label>
+                <label>Light intensity <input type="range" name="fairyLightIntensity" min="0" max="2" step="0.05"></label>
+                <label><input type="checkbox" name="practicalLightsEnabled"> Local light spill</label>
+                <label><input type="checkbox" name="starEnabled"> Star</label>
+                <label><input type="checkbox" name="giftsEnabled"> Gifts</label>
+                <label><input type="checkbox" name="propsEnabled"> Christmas props</label>
+                <label data-decoration-debug hidden><input type="checkbox" name="decorationBounds"> Ornament clearance</label>
+              </details>
+            </form>
+            <form id="tree-options" data-tree>
+              <fieldset>
+                <legend>Procedural tree</legend>
+                <label>Seed <input name="seed" type="number" min="0" max="4294967295" step="1" required></label>
+                <label>Crown <select name="profile"><option>Natural</option><option>Classic</option><option>Slender</option></select></label>
+                <label>Snow <select name="snow"><option value="0">None</option><option value="0.24">Thin</option><option value="0.41">Winter</option><option value="0.52">Moderate</option></select></label>
+                <button type="submit">Regenerate tree</button>
+              </fieldset>
+            </form>
+            <form id="tree-debug" data-tree hidden>
+              <fieldset>
+                <legend>Tree diagnostics</legend>
+                <label>Overlay <select name="overlay">
+                  <option value="none">None</option><option value="skeleton">Skeleton</option>
+                  <option value="bounds">Primary bounds</option><option value="crown">Crown envelope</option>
+                  <option value="attachments">Attachment points</option><option value="lod">LOD regions</option>
+                </select></label>
+                <label>Show wood <input name="wood" type="checkbox" checked></label>
+                <label>Show needles <input name="needles" type="checkbox" checked></label>
+                <label>Show snow <input name="snow" type="checkbox" checked></label>
+              </fieldset>
+            </form>
+            <dl id="statistics" hidden aria-label="Renderer statistics"></dl>
+            <a data-tree href="?scene=lab">Open Christmas Rendering Lab</a>
+            <a data-other-scene="tree" href="?scene=tree">Open Tree Only</a>
+            <a data-other-scene="winter" href="?scene=winter" hidden>Open Winter Environment</a>
+          </section>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
